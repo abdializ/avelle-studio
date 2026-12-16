@@ -22,7 +22,16 @@ const DEFAULT_STUDIO_CONTENT = {
       'At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch \u2014 honouring natural proportion so nothing requires compromise.',
     footerTagline: 'Fashion & Design Studio \u2014 Considered Pieces, Perfectly Proportioned.',
     footerAddress:
-      '18 Rue Saint-Roch, Studio III\nParis \u2022 London \u2022 By Appointment\ninfo@avellestyle.com'
+      '18 Rue Saint-Roch, Studio III\nParis \u2022 London \u2022 By Appointment\ninfo@avellestyle.com',
+    images: {
+      heroEdit: './assets/images/hero-edit.jpg',
+      pillarKnits: './assets/images/cat-knits.jpg',
+      pillarEssentials: './assets/images/cat-essentials.jpg',
+      pillarTailoring: './assets/images/cat-tailoring.jpg',
+      wardrobeBanner: './assets/images/hero-wardrobe.jpg',
+      lookbookHero: './assets/images/hero-lookbook.jpg',
+      studioAtelier: './assets/images/atelier-studio.jpg'
+    }
   },
   products: [
     {
@@ -228,6 +237,7 @@ let adminSession = {
 };
 let pendingUploads = []; // { repoPath, base64, previewUrl }
 let hasUnpublishedDraft = false;
+let visualEditEnabled = true;
 
 // Helpers
 function escapeHtml(str) {
@@ -292,7 +302,14 @@ async function loadStudioContent() {
     if (res.ok) {
       const json = await res.json();
       studioContent = {
-        site: { ...DEFAULT_STUDIO_CONTENT.site, ...(json.site || {}) },
+        site: {
+          ...DEFAULT_STUDIO_CONTENT.site,
+          ...(json.site || {}),
+          images: {
+            ...DEFAULT_STUDIO_CONTENT.site.images,
+            ...((json.site && json.site.images) || {})
+          }
+        },
         products: Array.isArray(json.products) ? json.products : DEFAULT_STUDIO_CONTENT.products,
         posts: Array.isArray(json.posts) ? json.posts : DEFAULT_STUDIO_CONTENT.posts,
         videos: Array.isArray(json.videos) ? json.videos : [],
@@ -324,6 +341,16 @@ function renderSiteCopy() {
       el.innerHTML = escapeHtml(site[key]).replace(/\n/g, '<br />');
     }
   });
+
+  const images = site.images || DEFAULT_STUDIO_CONTENT.site.images;
+  document.querySelectorAll('[data-site-image]').forEach((img) => {
+    const key = img.dataset.siteImage;
+    if (images[key]) {
+      img.src = images[key];
+    }
+  });
+
+  syncVisualEditableState();
 }
 
 const productGrid = document.getElementById('productGrid');
@@ -342,10 +369,20 @@ function renderProducts(category = activeCategory) {
 
   productGrid.innerHTML = filtered
     .map(
-      (item) => `
+      (item) => {
+        const realIdx = products.indexOf(item);
+        return `
       <article class="product-card" data-product-id="${escapeHtml(item.id)}">
         <div class="product-media">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+          ${
+            adminSession.verified
+              ? `<div class="admin-inline-card-bar">
+                  <button type="button" class="admin-inline-pill" data-inline-edit-prod="${realIdx}">Edit</button>
+                  <button type="button" class="admin-inline-pill" data-del-prod="${realIdx}">Remove</button>
+                </div>`
+              : ''
+          }
           <div class="product-quick-bar">
             <button type="button" class="quick-btn" data-quick-view="${escapeHtml(item.id)}">Quick View</button>
             <button type="button" class="quick-btn" data-quick-add="${escapeHtml(item.id)}">Add to Bag</button>
@@ -357,7 +394,8 @@ function renderProducts(category = activeCategory) {
         </div>
         <p class="product-sub">${escapeHtml(item.subtitle)}</p>
       </article>
-    `
+    `;
+      }
     )
     .join('');
 
@@ -465,14 +503,23 @@ function renderEndorsed(type = activeEndorsedType) {
   countEl.textContent = `${filtered.length} Studio ${filtered.length === 1 ? 'Pick' : 'Picks'}`;
 
   grid.innerHTML = filtered
-    .map(
-      (item) => `
+    .map((item) => {
+      const realIdx = items.indexOf(item);
+      return `
       <article class="endorsed-card">
         <div class="endorsed-media">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
           <span class="endorsed-badge">${escapeHtml(
             item.typeLabel || ENDORSED_LABELS[item.type] || 'Studio Pick'
           )}</span>
+          ${
+            adminSession.verified
+              ? `<div class="admin-inline-card-bar">
+                  <button type="button" class="admin-inline-pill" data-inline-edit-end="${realIdx}">Edit</button>
+                  <button type="button" class="admin-inline-pill" data-del-end="${realIdx}">Remove</button>
+                </div>`
+              : ''
+          }
         </div>
         <div class="endorsed-body">
           <p class="endorsed-maker">${escapeHtml(item.maker || 'Partner House')}</p>
@@ -490,8 +537,8 @@ function renderEndorsed(type = activeEndorsedType) {
           }
         </div>
       </article>
-    `
-    )
+    `;
+    })
     .join('');
 
   document.querySelectorAll('.endorsed-tab').forEach((tab) => {
@@ -881,16 +928,49 @@ function clearAdminSession() {
   } catch {
     // Ignore
   }
+  document.body.classList.remove('is-visual-editing');
   adminBar.hidden = true;
   closeAdminPanel();
+  renderAllStudioSections();
 }
 
 function activateAdminUI() {
   if (!adminSession.verified) return;
   document.getElementById('adminUserHandle').textContent = `@${adminSession.login}`;
   adminBar.hidden = false;
+  visualEditEnabled = true;
+  updateVisualEditButton();
+  syncVisualEditableState();
   updatePendingStatus();
-  populateAdminForms();
+  renderAllStudioSections();
+}
+
+function updateVisualEditButton() {
+  const btn = document.getElementById('toggleInlineEditBtn');
+  if (!btn) return;
+  btn.classList.toggle('is-active', visualEditEnabled);
+  btn.textContent = visualEditEnabled ? 'Visual Edit: On' : 'Visual Edit: Off';
+}
+
+function syncVisualEditableState() {
+  const active = Boolean(adminSession.verified && visualEditEnabled);
+  document.body.classList.toggle('is-visual-editing', active);
+
+  document.querySelectorAll('[data-site], [data-site-multiline]').forEach((el) => {
+    if (active) {
+      el.setAttribute('contenteditable', 'true');
+      el.setAttribute('spellcheck', 'true');
+    } else {
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+    }
+  });
+}
+
+function openAdminTab(tabKey) {
+  openAdminPanel();
+  const targetTab = document.querySelector(`.admin-tab[data-admin-tab="${tabKey}"]`);
+  if (targetTab) targetTab.click();
 }
 
 function updatePendingStatus() {
@@ -1126,6 +1206,13 @@ async function publishToGitHub() {
       (studioContent.endorsed || []).forEach((end) => {
         if (end.image === upload.previewUrl) end.image = upload.publicPath;
       });
+      if (studioContent.site && studioContent.site.images) {
+        Object.keys(studioContent.site.images).forEach((k) => {
+          if (studioContent.site.images[k] === upload.previewUrl) {
+            studioContent.site.images[k] = upload.publicPath;
+          }
+        });
+      }
     }
 
     // 2. Commit data/studio-content.json
@@ -1160,12 +1247,49 @@ document.addEventListener('click', (e) => {
   const target = e.target;
 
   const filterTrigger = target.closest('[data-filter-trigger], .pillar-card');
-  if (filterTrigger && !target.closest('.product-card')) {
+  if (
+    filterTrigger &&
+    !target.closest('.product-card') &&
+    !(adminSession.verified && visualEditEnabled && target.closest('[data-site-image]'))
+  ) {
     const filter = filterTrigger.dataset.filterTrigger || filterTrigger.dataset.filter;
     if (filter) {
       renderProducts(filter);
       document.getElementById('wardrobe').scrollIntoView({ behavior: 'smooth' });
     }
+  }
+
+  // Click any section photo in Visual Edit mode to swap it without code
+  const siteImgTarget = target.closest('[data-site-image]');
+  if (siteImgTarget && adminSession.verified && visualEditEnabled) {
+    e.preventDefault();
+    e.stopPropagation();
+    const key = siteImgTarget.dataset.siteImage;
+    document.getElementById('imgSwapKey').value = key;
+    document.getElementById('imgSwapUrl').value =
+      (studioContent.site.images && studioContent.site.images[key]) || '';
+    document.getElementById('imgSwapFile').value = '';
+    openModal(document.getElementById('imageSwapModal'));
+    return;
+  }
+
+  // Inline Edit pills on Product and Endorsed cards
+  const inlineEditProd = target.closest('[data-inline-edit-prod]');
+  if (inlineEditProd && adminSession.verified) {
+    openAdminTab('products');
+    const idx = Number(inlineEditProd.dataset.inlineEditProd);
+    const btn = document.querySelector(`[data-edit-prod="${idx}"]`);
+    if (btn) btn.click();
+    return;
+  }
+
+  const inlineEditEnd = target.closest('[data-inline-edit-end]');
+  if (inlineEditEnd && adminSession.verified) {
+    openAdminTab('endorsed');
+    const idx = Number(inlineEditEnd.dataset.inlineEditEnd);
+    const btn = document.querySelector(`[data-edit-end="${idx}"]`);
+    if (btn) btn.click();
+    return;
   }
 
   const tab = target.closest('.filter-tab');
@@ -1545,15 +1669,85 @@ document.getElementById('adminVideoForm').addEventListener('submit', async (e) =
   adminPublishFeedback.textContent = 'Video added to draft. Publish to push live.';
 });
 
-// Admin Bar & Drawer Triggers
-document.getElementById('openAdminBtn').addEventListener('click', () => {
+// Inline Text Editing Save-on-Blur
+document.addEventListener(
+  'blur',
+  (e) => {
+    if (!adminSession.verified || !visualEditEnabled) return;
+    const el = e.target;
+    if (!el || !el.dataset) return;
+
+    if (el.dataset.site) {
+      const key = el.dataset.site;
+      const val = el.textContent.trim();
+      if (studioContent.site[key] !== val) {
+        studioContent.site[key] = val;
+        markDraftDirty();
+      }
+    } else if (el.dataset.siteMultiline) {
+      const key = el.dataset.siteMultiline;
+      const val = el.innerText.replace(/\r/g, '').trim();
+      if (studioContent.site[key] !== val) {
+        studioContent.site[key] = val;
+        markDraftDirty();
+      }
+    }
+  },
+  true
+);
+
+// Image Swapper Form
+const imageSwapModal = document.getElementById('imageSwapModal');
+document.getElementById('closeImageSwapModal').addEventListener('click', () => closeModal(imageSwapModal));
+document.getElementById('imageSwapForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!adminSession.verified) return;
+  const key = document.getElementById('imgSwapKey').value;
+  const fileInput = document.getElementById('imgSwapFile');
+  let url = document.getElementById('imgSwapUrl').value.trim();
+
+  if (fileInput.files && fileInput.files[0]) {
+    const staged = await stageMediaUpload(fileInput.files[0], 'site');
+    url = staged.previewUrl;
+  }
+  if (!url) return;
+
+  if (!studioContent.site.images) studioContent.site.images = {};
+  studioContent.site.images[key] = url;
+  closeModal(imageSwapModal);
+  markDraftDirty();
+});
+
+// Admin Bar & Drawer Triggers (Hidden from public; opened via /#admin, ?admin, or Alt+Shift+A)
+function triggerAdminAccess() {
   if (adminSession.verified) {
     openAdminPanel();
   } else {
     adminLoginFeedback.textContent = '';
     openModal(adminLoginModal);
   }
+}
+
+document.getElementById('toggleInlineEditBtn').addEventListener('click', () => {
+  if (!adminSession.verified) return;
+  visualEditEnabled = !visualEditEnabled;
+  updateVisualEditButton();
+  syncVisualEditableState();
 });
+document.getElementById('quickAddClothingBtn').addEventListener('click', () => {
+  resetProductForm();
+  openAdminTab('products');
+});
+document.getElementById('quickAddEndorsedBtn').addEventListener('click', () => {
+  resetEndorsedForm();
+  openAdminTab('endorsed');
+});
+document.getElementById('quickAddPostBtn').addEventListener('click', () => {
+  resetPostForm();
+  openAdminTab('posts');
+});
+document.getElementById('quickAddVideoBtn').addEventListener('click', () => openAdminTab('videos'));
+
 document.getElementById('closeAdminLoginModal').addEventListener('click', () => closeModal(adminLoginModal));
 document.getElementById('openAdminPanelBtn').addEventListener('click', openAdminPanel);
 document.getElementById('closeAdminPanelBtn').addEventListener('click', closeAdminPanel);
@@ -1620,17 +1814,36 @@ const atelierModal = document.getElementById('atelierModal');
 });
 document.getElementById('closeAtelierModal').addEventListener('click', () => closeModal(atelierModal));
 
-[searchModal, productModal, lookbookModal, journalModal, atelierModal, adminLoginModal].forEach((modal) => {
+[
+  searchModal,
+  productModal,
+  lookbookModal,
+  journalModal,
+  atelierModal,
+  adminLoginModal,
+  imageSwapModal
+].forEach((modal) => {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal(modal);
   });
 });
 
 document.addEventListener('keydown', (e) => {
+  if (e.altKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+    e.preventDefault();
+    triggerAdminAccess();
+    return;
+  }
   if (e.key === 'Escape') {
-    [searchModal, productModal, lookbookModal, journalModal, atelierModal, adminLoginModal].forEach(
-      closeModal
-    );
+    [
+      searchModal,
+      productModal,
+      lookbookModal,
+      journalModal,
+      atelierModal,
+      adminLoginModal,
+      imageSwapModal
+    ].forEach(closeModal);
     closeBagDrawer();
     closeMobileMenu();
     closeAdminPanel();
@@ -1689,11 +1902,13 @@ document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el))
 document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
 renderBag();
 loadStudioContent().then(() => {
+  if (window.location.hash === '#admin' || new URLSearchParams(window.location.search).has('admin')) {
+    triggerAdminAccess();
+  }
+});
+
+window.addEventListener('hashchange', () => {
   if (window.location.hash === '#admin') {
-    if (adminSession.verified) {
-      openAdminPanel();
-    } else {
-      openModal(adminLoginModal);
-    }
+    triggerAdminAccess();
   }
 });

@@ -14,7 +14,16 @@
     "studioHeadline": "Proportion as\nan exact art.",
     "studioProse": "At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch — honouring natural proportion so nothing requires compromise.",
     "footerTagline": "Fashion & Design Studio — Considered Pieces, Perfectly Proportioned.",
-    "footerAddress": "18 Rue Saint-Roch, Studio III\nParis • London • By Appointment\ninfo@avellestyle.com"
+    "footerAddress": "18 Rue Saint-Roch, Studio III\nParis • London • By Appointment\ninfo@avellestyle.com",
+    "images": {
+      "heroEdit": "./assets/images/hero-edit.jpg",
+      "pillarKnits": "./assets/images/cat-knits.jpg",
+      "pillarEssentials": "./assets/images/cat-essentials.jpg",
+      "pillarTailoring": "./assets/images/cat-tailoring.jpg",
+      "wardrobeBanner": "./assets/images/hero-wardrobe.jpg",
+      "lookbookHero": "./assets/images/hero-lookbook.jpg",
+      "studioAtelier": "./assets/images/atelier-studio.jpg"
+    }
   },
   "products": [
     {
