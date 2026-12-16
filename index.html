@@ -562,28 +562,26 @@
         </div>
       </header>
 
-      <!-- Markdown Formatting Toolbar -->
-      <div class="md-toolbar" role="toolbar" aria-label="Markdown formatting tools">
-        <button type="button" class="md-tool-btn" data-md="h1" title="Large Heading (#)">H1</button>
-        <button type="button" class="md-tool-btn" data-md="h2" title="Section Heading (##)">H2</button>
-        <button type="button" class="md-tool-btn" data-md="h3" title="Subheading (###)">H3</button>
+      <!-- Editorial Formatting Toolbar -->
+      <div class="md-toolbar" role="toolbar" aria-label="Editorial formatting tools">
+        <button type="button" class="md-tool-btn" data-md="h1" title="Large Heading">H1</button>
+        <button type="button" class="md-tool-btn" data-md="h2" title="Section Heading">H2</button>
+        <button type="button" class="md-tool-btn" data-md="h3" title="Subheading">H3</button>
         <span class="md-sep" aria-hidden="true"></span>
-        <button type="button" class="md-tool-btn" data-md="bold" title="Bold (Cmd/Ctrl+B)"><strong>B</strong></button>
-        <button type="button" class="md-tool-btn" data-md="italic" title="Italic (Cmd/Ctrl+I)"><em>I</em></button>
-        <button type="button" class="md-tool-btn" data-md="strike" title="Strikethrough (~~text~~)"><s>S</s></button>
+        <button type="button" class="md-tool-btn" data-md="bold" title="Bold"><strong>B</strong></button>
+        <button type="button" class="md-tool-btn" data-md="italic" title="Italic"><em>I</em></button>
+        <button type="button" class="md-tool-btn" data-md="strike" title="Strikethrough"><s>S</s></button>
         <span class="md-sep" aria-hidden="true"></span>
-        <button type="button" class="md-tool-btn" data-md="quote" title="Editorial Pull Quote (&gt;)">&ldquo;Quote&rdquo;</button>
-        <button type="button" class="md-tool-btn" data-md="ul" title="Bullet List (-)">&bull; List</button>
-        <button type="button" class="md-tool-btn" data-md="ol" title="Numbered List (1.)">1. List</button>
+        <button type="button" class="md-tool-btn" data-md="quote" title="Editorial Pull Quote">&ldquo;Quote&rdquo;</button>
+        <button type="button" class="md-tool-btn" data-md="ul" title="Bullet List">&bull; List</button>
+        <button type="button" class="md-tool-btn" data-md="ol" title="Numbered List">1. List</button>
         <span class="md-sep" aria-hidden="true"></span>
-        <button type="button" class="md-tool-btn" data-md="link" title="Insert Link (Cmd/Ctrl+K)">Link</button>
+        <button type="button" class="md-tool-btn" data-md="link" title="Insert Link">Link</button>
         <label class="md-tool-btn" title="Upload &amp; Insert Photo into Essay" style="cursor:pointer;">
           <input type="file" id="essayInlineImgFile" accept="image/*" class="sr-only" />
           + Photo
         </label>
-        <button type="button" class="md-tool-btn" data-md="hr" title="Section Divider (---)">&mdash;</button>
-        <button type="button" class="md-tool-btn" data-md="code" title="Inline Highlight (`text`)">&lt;/&gt;</button>
-        <span class="md-toolbar-hint">Supports full Markdown</span>
+        <button type="button" class="md-tool-btn" data-md="hr" title="Section Divider">&mdash;</button>
       </div>
 
       <div class="essay-studio-workspace is-split" id="essayWorkspace">
@@ -618,20 +616,11 @@
           <input type="text" id="essayTitleInput" class="essay-title-input" placeholder="Essay Headline..." />
           <textarea id="essayExcerptInput" class="essay-excerpt-input" rows="2" placeholder="Write a poetic 1–2 sentence summary for the Journal grid..."></textarea>
 
-          <textarea id="essayBodyInput" class="essay-body-textarea" placeholder="Write your full story using Markdown...
-
-## Begin with a section heading
-
-Write rich paragraphs, *italics*, **bold emphasis**, or a pull quote:
-
-> True elegance lies in proportion, never excess.
-
-- List atelier materials or styling notes
-- Insert photos anywhere with + Photo above"></textarea>
+          <textarea id="essayBodyInput" class="essay-body-textarea" placeholder="Begin writing your story here... Use the formatting bar above to style headings, bold or italic text, pull quotes, lists, or add photos directly into your essay."></textarea>
 
           <div class="essay-status-foot">
             <span id="essayWordStats">0 words &bull; 1 min read</span>
-            <span>Markdown syntax: # Heading, **bold**, *italic*, &gt; quote, - list, [link](url)</span>
+            <span>Changes preview live on the right</span>
           </div>
         </div>
 
