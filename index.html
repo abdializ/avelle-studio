@@ -33,17 +33,17 @@
             <path d="M20 20L16.5 16.5"></path>
           </svg>
         </button>
-        <button class="text-link-btn desktop-only" id="openAtelierBtn">Atelier</button>
+        <button class="text-link-btn desktop-only" id="openAtelierBtn" data-site="navAtelier">Atelier</button>
       </div>
 
       <a href="#top" class="brand-wordmark" aria-label="AVELLE Home">
         <span class="wordmark-rule" aria-hidden="true"></span>
-        <span>AVELLE</span>
+        <span data-site="brandName">AVELLE</span>
         <span class="wordmark-rule" aria-hidden="true"></span>
       </a>
 
       <div class="header-right">
-        <a href="#lookbook" class="text-link-btn desktop-only">Lookbook</a>
+        <a href="#lookbook" class="text-link-btn desktop-only" data-site="navTopLookbook">Lookbook</a>
         <button class="icon-btn bag-btn" id="openBagBtn" aria-label="Open shopping bag">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 8h12l1 12H5L6 8z"></path>
@@ -61,12 +61,12 @@
 
     <nav class="main-nav" aria-label="Main navigation">
       <div class="container nav-links">
-        <a href="#the-edit" class="nav-link">The Edit</a>
-        <a href="#wardrobe" class="nav-link">Clothing</a>
-        <a href="#endorsed" class="nav-link">Endorsed</a>
-        <a href="#lookbook" class="nav-link">Lookbook</a>
-        <a href="#journal" class="nav-link">Journal &amp; Film</a>
-        <a href="#studio" class="nav-link">Design Studio</a>
+        <a href="#the-edit" class="nav-link" data-site="navEdit">The Edit</a>
+        <a href="#wardrobe" class="nav-link" data-site="navClothing">Clothing</a>
+        <a href="#endorsed" class="nav-link" data-site="navEndorsed">Endorsed</a>
+        <a href="#lookbook" class="nav-link" data-site="navLookbook">Lookbook</a>
+        <a href="#journal" class="nav-link" data-site="navJournal">Journal &amp; Film</a>
+        <a href="#studio" class="nav-link" data-site="navStudio">Design Studio</a>
       </div>
     </nav>
   </header>
@@ -108,8 +108,8 @@
             Architectural tailoring and tactile natural fibres, sculpted from our design studio for frames 5&prime;4&Prime; and under.
           </p>
           <div class="hero-actions">
-            <a href="#wardrobe" class="btn btn-primary">Explore the Edit</a>
-            <a href="#lookbook" class="btn btn-ghost">View Lookbook</a>
+            <a href="#wardrobe" class="btn btn-primary" data-site="editCtaPrimary">Explore the Edit</a>
+            <a href="#lookbook" class="btn btn-ghost" data-site="editCtaSecondary">View Lookbook</a>
           </div>
         </div>
       </div>
@@ -178,10 +178,10 @@
       <div class="container">
         <div class="collection-toolbar">
           <div class="filter-tabs" role="tablist" aria-label="Filter wardrobe pieces">
-            <button class="filter-tab is-active" data-category="all" role="tab" aria-selected="true">All Pieces</button>
-            <button class="filter-tab" data-category="tailoring" role="tab" aria-selected="false">Tailoring</button>
-            <button class="filter-tab" data-category="knitwear" role="tab" aria-selected="false">Refined Knits</button>
-            <button class="filter-tab" data-category="essentials" role="tab" aria-selected="false">Dresses &amp; Essentials</button>
+            <button class="filter-tab is-active" data-category="all" role="tab" aria-selected="true" data-site="filterAll">All Pieces</button>
+            <button class="filter-tab" data-category="tailoring" role="tab" aria-selected="false" data-site="filterTailoring">Tailoring</button>
+            <button class="filter-tab" data-category="knitwear" role="tab" aria-selected="false" data-site="filterKnitwear">Refined Knits</button>
+            <button class="filter-tab" data-category="essentials" role="tab" aria-selected="false" data-site="filterEssentials">Dresses &amp; Essentials</button>
           </div>
           <p class="collection-count" id="collectionCount">6 Signature Pieces</p>
         </div>
@@ -207,9 +207,9 @@
 
         <div class="collection-toolbar endorsed-toolbar">
           <div class="filter-tabs" role="tablist" aria-label="Filter endorsed items">
-            <button class="endorsed-tab is-active" data-endorsed-type="all" role="tab" aria-selected="true">All Suggestions</button>
-            <button class="endorsed-tab" data-endorsed-type="watches" role="tab" aria-selected="false">Watches &amp; Timepieces</button>
-            <button class="endorsed-tab" data-endorsed-type="clothing" role="tab" aria-selected="false">Companion Clothing</button>
+            <button class="endorsed-tab is-active" data-endorsed-type="all" role="tab" aria-selected="true" data-site="endorsedFilterAll">All Suggestions</button>
+            <button class="endorsed-tab" data-endorsed-type="watches" role="tab" aria-selected="false" data-site="endorsedFilterWatches">Watches &amp; Timepieces</button>
+            <button class="endorsed-tab" data-endorsed-type="clothing" role="tab" aria-selected="false" data-site="endorsedFilterClothing">Companion Clothing</button>
           </div>
           <p class="collection-count" id="endorsedCount">4 Studio Picks</p>
         </div>
@@ -233,7 +233,7 @@
             <p class="lookbook-lead" data-site="lookbookLead">
               From sunlit boulevards to candlelit salons &mdash; silhouettes balanced for effortless movement and quiet presence.
             </p>
-            <button class="btn btn-light-outline" id="openFullLookbookBtn" type="button">
+            <button class="btn btn-light-outline" id="openFullLookbookBtn" type="button" data-site="lookbookCta">
               Inspect Editorial Notes
             </button>
           </div>
@@ -273,8 +273,8 @@
             <img src="./assets/images/atelier-studio.jpg" data-site-image="studioAtelier" alt="AVELLE Parisian design atelier table with silk swatches, patterns, and draped burgundy wool form" loading="lazy" />
             <button type="button" class="admin-photo-badge" data-swap-site-image="studioAtelier" hidden>Change Studio Photo</button>
             <div class="studio-badge">
-              <span>ATELIER EDITION</span>
-              <strong>5&prime;0&Prime; &ndash; 5&prime;4&Prime; CALIBRATION</strong>
+              <span data-site="studioBadgeEyebrow">ATELIER EDITION</span>
+              <strong data-site="studioBadgeTitle">5&prime;0&Prime; &ndash; 5&prime;4&Prime; CALIBRATION</strong>
             </div>
           </div>
 
@@ -289,29 +289,29 @@
               <div class="proportion-item">
                 <span class="prop-num">01</span>
                 <div>
-                  <h3>Elevated Waist &amp; Rise Geometry</h3>
-                  <p>Tailored trousers engineered with a calibrated 10.5&Prime; front rise and clean leg line to elongate without hemming distortion.</p>
+                  <h3 data-site="prop1Title">Elevated Waist &amp; Rise Geometry</h3>
+                  <p data-site="prop1Body">Tailored trousers engineered with a calibrated 10.5&Prime; front rise and clean leg line to elongate without hemming distortion.</p>
                 </div>
               </div>
               <div class="proportion-item">
                 <span class="prop-num">02</span>
                 <div>
-                  <h3>Sculpted Shoulder &amp; Sleeve Pitch</h3>
-                  <p>Blazers cut with refined armhole depth and balanced lapel stance so ivory wool and silk drape cleanly over the frame.</p>
+                  <h3 data-site="prop2Title">Sculpted Shoulder &amp; Sleeve Pitch</h3>
+                  <p data-site="prop2Body">Blazers cut with refined armhole depth and balanced lapel stance so ivory wool and silk drape cleanly over the frame.</p>
                 </div>
               </div>
               <div class="proportion-item">
                 <span class="prop-num">03</span>
                 <div>
-                  <h3>Private Studio Fittings</h3>
-                  <p>Complimentary in-atelier and virtual proportion consultations with our head patternmaker for every wardrobe piece.</p>
+                  <h3 data-site="prop3Title">Private Studio Fittings</h3>
+                  <p data-site="prop3Body">Complimentary in-atelier and virtual proportion consultations with our head patternmaker for every wardrobe piece.</p>
                 </div>
               </div>
             </div>
 
             <div class="studio-actions">
-              <button class="btn btn-primary" id="studioBookBtn" type="button">Request Studio Fitting</button>
-              <a href="#wardrobe" class="btn btn-text">Browse Petite Fit Pieces &rarr;</a>
+              <button class="btn btn-primary" id="studioBookBtn" type="button" data-site="studioCtaPrimary">Request Studio Fitting</button>
+              <a href="#wardrobe" class="btn btn-text" data-site="studioCtaSecondary">Browse Petite Fit Pieces &rarr;</a>
             </div>
           </div>
         </div>
@@ -335,8 +335,8 @@
 
         <div class="video-showcase-wrap" id="videoShowcaseWrap" hidden>
           <div class="video-header-row">
-            <p class="eyebrow">STUDIO MOTION</p>
-            <h3 class="display-md" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Runway &amp; Atelier Films</h3>
+            <p class="eyebrow" data-site="videoEyebrow">STUDIO MOTION</p>
+            <h3 class="display-md" data-site="videoTitle" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Runway &amp; Atelier Films</h3>
           </div>
           <div class="video-grid" id="videoGrid"></div>
         </div>
@@ -346,12 +346,12 @@
     <!-- SECTION 7: PRIVATE INVITATION / NEWSLETTER -->
     <section class="section invitation-section">
       <div class="container invitation-box reveal">
-        <p class="eyebrow">THE PRIVATE LIST</p>
-        <h2 class="display-md">Receive seasonal lookbooks<br />&amp; atelier previews.</h2>
+        <p class="eyebrow" data-site="inviteEyebrow">THE PRIVATE LIST</p>
+        <h2 class="display-md" data-site-multiline="inviteHeadline">Receive seasonal lookbooks<br />&amp; atelier previews.</h2>
         <form class="invitation-form" id="newsletterForm">
           <label for="newsletterEmail" class="sr-only">Email address</label>
           <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
-          <button type="submit" class="btn btn-primary">Join the Studio</button>
+          <button type="submit" class="btn btn-primary" data-site="inviteButton">Join the Studio</button>
         </form>
         <p class="form-feedback" id="newsletterFeedback" aria-live="polite"></p>
       </div>
@@ -363,7 +363,7 @@
     <div class="container footer-top">
       <div class="footer-brand-row">
         <span class="footer-rule" aria-hidden="true"></span>
-        <span class="footer-wordmark">AVELLE</span>
+        <span class="footer-wordmark" data-site="brandName">AVELLE</span>
         <span class="footer-rule" aria-hidden="true"></span>
       </div>
       <p class="footer-tagline" data-site="footerTagline">Fashion &amp; Design Studio &mdash; Considered Pieces, Perfectly Proportioned.</p>
@@ -371,25 +371,25 @@
 
     <div class="container footer-columns">
       <div class="footer-col">
-        <h4>Collections</h4>
+        <h4 data-site="footerCol1Title">Collections</h4>
         <ul>
-          <li><a href="#the-edit">The Avelle Edit</a></li>
+          <li><a href="#the-edit" data-site="navEdit">The Avelle Edit</a></li>
           <li><a href="#wardrobe">The Petite Wardrobe</a></li>
-          <li><a href="#endorsed">Endorsed by AVELLE</a></li>
-          <li><a href="#lookbook">Seasonal Lookbook</a></li>
-          <li><a href="#journal">Journal &amp; Films</a></li>
+          <li><a href="#endorsed" data-site="navEndorsed">Endorsed by AVELLE</a></li>
+          <li><a href="#lookbook" data-site="navLookbook">Seasonal Lookbook</a></li>
+          <li><a href="#journal" data-site="navJournal">Journal &amp; Films</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Design Studio</h4>
+        <h4 data-site="footerCol2Title">Design Studio</h4>
         <ul>
-          <li><a href="#studio">Atelier Philosophy</a></li>
+          <li><a href="#studio" data-site="navStudio">Atelier Philosophy</a></li>
           <li><button type="button" class="footer-link-btn" id="footerAtelierBtn">Book a Consultation</button></li>
           <li><a href="#lookbook">Day &amp; Evening Styling</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>Atelier Salons</h4>
+        <h4 data-site="footerCol3Title">Atelier Salons</h4>
         <p class="footer-address" data-site-multiline="footerAddress">
           18 Rue Saint-Roch, Studio III<br />
           Paris &bull; London &bull; By Appointment<br />
@@ -400,8 +400,8 @@
     </div>
 
     <div class="container footer-bottom">
-      <p>&copy; <span id="yearSpan">2026</span> AVELLE Fashion &amp; Design Studio. All rights reserved.</p>
-      <p class="footer-note">Crafted with quiet precision.</p>
+      <p>&copy; <span id="yearSpan">2026</span> <span data-site="brandName">AVELLE</span> Fashion &amp; Design Studio. All rights reserved.</p>
+      <p class="footer-note" data-site="footerNote">Crafted with quiet precision.</p>
     </div>
   </footer>
 
@@ -697,10 +697,91 @@
         <button type="button" class="admin-bar-btn" id="quickAddEndorsedBtn">+ Endorsed</button>
         <button type="button" class="admin-bar-btn" id="quickAddPostBtn">+ Write Post</button>
         <button type="button" class="admin-bar-btn" id="quickAddVideoBtn">+ Post Video</button>
+        <button type="button" class="admin-bar-btn" id="openThemeModalBtn">Colors</button>
         <button type="button" class="admin-bar-btn" id="openAdminPanelBtn">Studio Manager</button>
         <button type="button" class="btn btn-sm btn-primary-light" id="publishLiveBtn">Save &amp; Publish Live</button>
         <button type="button" class="admin-signout-btn" id="adminSignOutBtn">Sign Out</button>
       </div>
+    </div>
+  </div>
+
+  <!-- WEBSITE COLORS & PALETTE STUDIO MODAL -->
+  <div class="modal-backdrop" id="themeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+    <div class="modal-card atelier-modal-card theme-modal-card">
+      <button class="modal-close" id="closeThemeModal" aria-label="Close colors editor">&times;</button>
+      <p class="eyebrow">BRAND IDENTITY</p>
+      <h3 class="display-md" id="themeModalTitle">Website Colors &amp; Palette</h3>
+      <p class="atelier-modal-lead">Choose a curated studio palette or pick your own custom colors—changes preview live across the entire website.</p>
+
+      <div class="theme-presets-wrap">
+        <span class="comp-label">Curated Studio Palettes</span>
+        <div class="theme-preset-grid" id="themePresetGrid">
+          <button type="button" class="theme-preset-btn" data-preset="avelle">
+            <span class="preset-dots"><i style="background:#4D1119"></i><i style="background:#F7F3EE"></i><i style="background:#231A17"></i></span>
+            <strong>AVELLE Classic</strong>
+          </button>
+          <button type="button" class="theme-preset-btn" data-preset="espresso">
+            <span class="preset-dots"><i style="background:#1C1917"></i><i style="background:#FAF7F2"></i><i style="background:#44403C"></i></span>
+            <strong>Midnight Espresso</strong>
+          </button>
+          <button type="button" class="theme-preset-btn" data-preset="champagne">
+            <span class="preset-dots"><i style="background:#6E4E37"></i><i style="background:#F9F5EF"></i><i style="background:#2D221B"></i></span>
+            <strong>Champagne &amp; Ivory</strong>
+          </button>
+          <button type="button" class="theme-preset-btn" data-preset="emerald">
+            <span class="preset-dots"><i style="background:#16382E"></i><i style="background:#F6F4EF"></i><i style="background:#1A2420"></i></span>
+            <strong>Emerald Atelier</strong>
+          </button>
+          <button type="button" class="theme-preset-btn" data-preset="slate">
+            <span class="preset-dots"><i style="background:#1E293B"></i><i style="background:#F5F4F1"></i><i style="background:#0F172A"></i></span>
+            <strong>Parisian Slate</strong>
+          </button>
+        </div>
+      </div>
+
+      <form id="themeColorForm" class="atelier-form" style="margin-top: 1.25rem;">
+        <div class="color-picker-grid">
+          <label class="color-swatch-card">
+            <span>Signature Accent &amp; Buttons</span>
+            <div class="color-input-row">
+              <input type="color" id="colorOxblood" value="#4D1119" />
+              <code id="hexOxblood">#4D1119</code>
+            </div>
+          </label>
+          <label class="color-swatch-card">
+            <span>Main Page Background</span>
+            <div class="color-input-row">
+              <input type="color" id="colorAlabaster" value="#F7F3EE" />
+              <code id="hexAlabaster">#F7F3EE</code>
+            </div>
+          </label>
+          <label class="color-swatch-card">
+            <span>Section &amp; Card Surface</span>
+            <div class="color-input-row">
+              <input type="color" id="colorStone" value="#EFEAE3" />
+              <code id="hexStone">#EFEAE3</code>
+            </div>
+          </label>
+          <label class="color-swatch-card">
+            <span>Primary Text Ink</span>
+            <div class="color-input-row">
+              <input type="color" id="colorEspresso" value="#231A17" />
+              <code id="hexEspresso">#231A17</code>
+            </div>
+          </label>
+          <label class="color-swatch-card">
+            <span>Secondary Labels &amp; Notes</span>
+            <div class="color-input-row">
+              <input type="color" id="colorMutedInk" value="#6A5D58" />
+              <code id="hexMutedInk">#6A5D58</code>
+            </div>
+          </label>
+        </div>
+        <div class="composer-actions" style="margin-top: 0.75rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Keep These Colors</button>
+          <button type="button" class="btn btn-ghost" id="resetThemeBtn">Reset Classic</button>
+        </div>
+      </form>
     </div>
   </div>
 

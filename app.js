@@ -4,18 +4,37 @@
 
 const DEFAULT_STUDIO_CONTENT = {
   site: {
+    brandName: 'AVELLE',
+    navAtelier: 'Atelier',
+    navTopLookbook: 'Lookbook',
+    navEdit: 'The Edit',
+    navClothing: 'Clothing',
+    navEndorsed: 'Endorsed',
+    navLookbook: 'Lookbook',
+    navJournal: 'Journal & Film',
+    navStudio: 'Design Studio',
     ribbonText: 'AVELLE DESIGN STUDIO — AUTUMN / WINTER PETITE COLLECTION & BESPOKE ATELIER',
     editEyebrow: 'THE AVELLE EDIT',
     editHeadline: 'Polished\npetite style',
     editLead:
       'Architectural tailoring and tactile natural fibres, sculpted from our design studio for frames 5\u20324\u2033 and under.',
+    editCtaPrimary: 'Explore the Edit',
+    editCtaSecondary: 'View Lookbook',
     wardrobeEyebrow: 'CURATED CAPSULE',
     wardrobeHeadline: 'The Petite\nWardrobe',
     wardrobeSubtitle: 'Considered pieces, perfectly proportioned.',
+    filterAll: 'All Pieces',
+    filterTailoring: 'Tailoring',
+    filterKnitwear: 'Refined Knits',
+    filterEssentials: 'Dresses & Essentials',
+    endorsedFilterAll: 'All Suggestions',
+    endorsedFilterWatches: 'Watches & Timepieces',
+    endorsedFilterClothing: 'Companion Clothing',
     lookbookEyebrow: 'THE SEASONAL',
     lookbookHeadline: 'Lookbook',
     lookbookLead:
       'From sunlit boulevards to candlelit salons \u2014 silhouettes balanced for effortless movement and quiet presence.',
+    lookbookCta: 'Inspect Editorial Notes',
     pillarKnitsLabel: 'Refined Knits',
     pillarEssentialsLabel: 'Modern Essentials',
     pillarTailoringLabel: 'Petite Tailoring',
@@ -30,13 +49,43 @@ const DEFAULT_STUDIO_CONTENT = {
     journalEyebrow: 'ATELIER DISPATCH',
     journalTitle: 'Journal & Studio Films',
     journalNote: 'Essays on proportion, fabric provenance, and seasonal runway motion.',
+    videoEyebrow: 'STUDIO MOTION',
+    videoTitle: 'Runway & Atelier Films',
+    studioBadgeEyebrow: 'ATELIER EDITION',
+    studioBadgeTitle: '5\u20320\u2033 \u2013 5\u20324\u2033 CALIBRATION',
     studioEyebrow: 'FASHION & DESIGN STUDIO',
     studioHeadline: 'Proportion as\nan exact art.',
     studioProse:
       'At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch \u2014 honouring natural proportion so nothing requires compromise.',
+    prop1Title: 'Elevated Waist & Rise Geometry',
+    prop1Body:
+      'Tailored trousers engineered with a calibrated 10.5\u2033 front rise and clean leg line to elongate without hemming distortion.',
+    prop2Title: 'Sculpted Shoulder & Sleeve Pitch',
+    prop2Body:
+      'Blazers cut with refined armhole depth and balanced lapel stance so ivory wool and silk drape cleanly over the frame.',
+    prop3Title: 'Private Studio Fittings',
+    prop3Body:
+      'Complimentary in-atelier and virtual proportion consultations with our head patternmaker for every wardrobe piece.',
+    studioCtaPrimary: 'Request Studio Fitting',
+    studioCtaSecondary: 'Browse Petite Fit Pieces \u2192',
+    inviteEyebrow: 'THE PRIVATE LIST',
+    inviteHeadline: 'Receive seasonal lookbooks\n& atelier previews.',
+    inviteButton: 'Join the Studio',
+    footerCol1Title: 'Collections',
+    footerCol2Title: 'Design Studio',
+    footerCol3Title: 'Atelier Salons',
     footerTagline: 'Fashion & Design Studio \u2014 Considered Pieces, Perfectly Proportioned.',
     footerAddress:
       '18 Rue Saint-Roch, Studio III\nParis \u2022 London \u2022 By Appointment\ninfo@avellestyle.com',
+    footerNote: 'Crafted with quiet precision.',
+    theme: {
+      oxblood: '#4D1119',
+      oxbloodDeep: '#380A10',
+      alabaster: '#F7F3EE',
+      stone: '#EFEAE3',
+      espresso: '#231A17',
+      mutedInk: '#6A5D58'
+    },
     images: {
       heroEdit: './assets/images/hero-edit.jpg',
       pillarKnits: './assets/images/cat-knits.jpg',
@@ -490,6 +539,10 @@ async function loadStudioContent() {
           images: {
             ...DEFAULT_STUDIO_CONTENT.site.images,
             ...((json.site && json.site.images) || {})
+          },
+          theme: {
+            ...DEFAULT_STUDIO_CONTENT.site.theme,
+            ...((json.site && json.site.theme) || {})
           }
         },
         products: Array.isArray(json.products) ? json.products : DEFAULT_STUDIO_CONTENT.products,
@@ -507,8 +560,34 @@ async function loadStudioContent() {
   renderAllStudioSections();
 }
 
+function darkenHex(hex, factor = 0.72) {
+  const clean = String(hex || '').replace('#', '');
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '#380A10';
+  const r = Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor));
+  const g = Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor));
+  const b = Math.max(0, Math.round(parseInt(clean.slice(4, 6), 16) * factor));
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function applyThemeColors(themeOverride) {
+  const t = {
+    ...DEFAULT_STUDIO_CONTENT.site.theme,
+    ...((studioContent.site && studioContent.site.theme) || {}),
+    ...(themeOverride || {})
+  };
+  const root = document.documentElement.style;
+  root.setProperty('--oxblood', t.oxblood);
+  root.setProperty('--oxblood-deep', t.oxbloodDeep || darkenHex(t.oxblood));
+  root.setProperty('--alabaster', t.alabaster);
+  root.setProperty('--stone', t.stone);
+  root.setProperty('--stone-card', t.stone);
+  root.setProperty('--espresso', t.espresso);
+  root.setProperty('--muted-ink', t.mutedInk);
+}
+
 function renderSiteCopy() {
   const site = studioContent.site || DEFAULT_STUDIO_CONTENT.site;
+  applyThemeColors(site.theme);
 
   document.querySelectorAll('[data-site]').forEach((el) => {
     const key = el.dataset.site;
@@ -1508,6 +1587,18 @@ document.addEventListener('click', (e) => {
     }
   }
 
+  // Let staff edit header nav links, brand wordmark, filter tabs, and buttons directly without triggering navigation
+  if (
+    adminSession.verified &&
+    visualEditEnabled &&
+    (target.closest('[data-site]') || target.closest('[data-site-multiline]'))
+  ) {
+    if (target.closest('a[href], button[data-site]')) {
+      e.preventDefault();
+    }
+    return;
+  }
+
   // Click any section photo or card photo in Editing mode to swap it without code
   const swapSiteBtn = target.closest('[data-swap-site-image]');
   const siteImgTarget = target.closest('[data-site-image]');
@@ -1963,6 +2054,11 @@ document.addEventListener(
       const val = el.textContent.trim();
       if (studioContent.site[key] !== val) {
         studioContent.site[key] = val;
+        if (key === 'brandName') {
+          document.querySelectorAll('[data-site="brandName"]').forEach((node) => {
+            if (node !== el) node.textContent = val;
+          });
+        }
         markDraftDirty();
         showStudioToast('Text updated — click "Save & Publish Live" when finished.');
       }
@@ -2109,6 +2205,130 @@ document.getElementById('quickAddPostBtn').addEventListener('click', () => {
 });
 document.getElementById('quickAddVideoBtn').addEventListener('click', () => {
   openVisualComposer('video', -1);
+});
+
+// ==========================================================================
+// WEBSITE COLORS & PALETTE STUDIO
+// ==========================================================================
+
+const THEME_PRESETS = {
+  avelle: {
+    oxblood: '#4D1119',
+    oxbloodDeep: '#380A10',
+    alabaster: '#F7F3EE',
+    stone: '#EFEAE3',
+    espresso: '#231A17',
+    mutedInk: '#6A5D58'
+  },
+  espresso: {
+    oxblood: '#1C1917',
+    oxbloodDeep: '#0C0A09',
+    alabaster: '#FAF7F2',
+    stone: '#EFECE6',
+    espresso: '#1C1917',
+    mutedInk: '#57534E'
+  },
+  champagne: {
+    oxblood: '#6E4E37',
+    oxbloodDeep: '#4E3524',
+    alabaster: '#F9F5EF',
+    stone: '#F0E9DF',
+    espresso: '#2D221B',
+    mutedInk: '#78665A'
+  },
+  emerald: {
+    oxblood: '#16382E',
+    oxbloodDeep: '#0E241E',
+    alabaster: '#F6F4EF',
+    stone: '#EAE7DF',
+    espresso: '#1A2420',
+    mutedInk: '#5A6962'
+  },
+  slate: {
+    oxblood: '#1E293B',
+    oxbloodDeep: '#0F172A',
+    alabaster: '#F5F4F1',
+    stone: '#EAE8E3',
+    espresso: '#0F172A',
+    mutedInk: '#5B6472'
+  }
+};
+
+const themeModal = document.getElementById('themeModal');
+let tempThemeDraft = null;
+
+function syncColorModalInputs(theme) {
+  const t = { ...DEFAULT_STUDIO_CONTENT.site.theme, ...(theme || {}) };
+  document.getElementById('colorOxblood').value = t.oxblood;
+  document.getElementById('hexOxblood').textContent = t.oxblood.toUpperCase();
+  document.getElementById('colorAlabaster').value = t.alabaster;
+  document.getElementById('hexAlabaster').textContent = t.alabaster.toUpperCase();
+  document.getElementById('colorStone').value = t.stone;
+  document.getElementById('hexStone').textContent = t.stone.toUpperCase();
+  document.getElementById('colorEspresso').value = t.espresso;
+  document.getElementById('hexEspresso').textContent = t.espresso.toUpperCase();
+  document.getElementById('colorMutedInk').value = t.mutedInk;
+  document.getElementById('hexMutedInk').textContent = t.mutedInk.toUpperCase();
+}
+
+document.getElementById('openThemeModalBtn').addEventListener('click', () => {
+  if (!adminSession.verified) return;
+  tempThemeDraft = {
+    ...DEFAULT_STUDIO_CONTENT.site.theme,
+    ...((studioContent.site && studioContent.site.theme) || {})
+  };
+  syncColorModalInputs(tempThemeDraft);
+  openModal(themeModal);
+});
+
+document.getElementById('closeThemeModal').addEventListener('click', () => {
+  applyThemeColors();
+  closeModal(themeModal);
+});
+
+document.querySelectorAll('.theme-preset-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const preset = THEME_PRESETS[btn.dataset.preset];
+    if (!preset) return;
+    tempThemeDraft = { ...preset };
+    syncColorModalInputs(tempThemeDraft);
+    applyThemeColors(tempThemeDraft);
+    document.querySelectorAll('.theme-preset-btn').forEach((b) => {
+      b.classList.toggle('is-active', b === btn);
+    });
+  });
+});
+
+[
+  ['colorOxblood', 'oxblood', 'hexOxblood'],
+  ['colorAlabaster', 'alabaster', 'hexAlabaster'],
+  ['colorStone', 'stone', 'hexStone'],
+  ['colorEspresso', 'espresso', 'hexEspresso'],
+  ['colorMutedInk', 'mutedInk', 'hexMutedInk']
+].forEach(([inputId, key, hexId]) => {
+  document.getElementById(inputId).addEventListener('input', (e) => {
+    if (!tempThemeDraft) tempThemeDraft = { ...DEFAULT_STUDIO_CONTENT.site.theme };
+    const val = e.target.value;
+    tempThemeDraft[key] = val;
+    if (key === 'oxblood') tempThemeDraft.oxbloodDeep = darkenHex(val);
+    document.getElementById(hexId).textContent = val.toUpperCase();
+    applyThemeColors(tempThemeDraft);
+  });
+});
+
+document.getElementById('resetThemeBtn').addEventListener('click', () => {
+  tempThemeDraft = { ...THEME_PRESETS.avelle };
+  syncColorModalInputs(tempThemeDraft);
+  applyThemeColors(tempThemeDraft);
+});
+
+document.getElementById('themeColorForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!adminSession.verified || !tempThemeDraft) return;
+  studioContent.site.theme = { ...tempThemeDraft };
+  closeModal(themeModal);
+  markDraftDirty();
+  showStudioToast('Website colors updated! Click "Save & Publish Live" when ready.');
 });
 
 // ==========================================================================
@@ -2863,10 +3083,14 @@ document.getElementById('closeAtelierModal').addEventListener('click', () => clo
   adminLoginModal,
   imageSwapModal,
   composerModal,
-  essayEditorModal
+  essayEditorModal,
+  themeModal
 ].forEach((modal) => {
   modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal(modal);
+    if (e.target === modal) {
+      if (modal === themeModal) applyThemeColors();
+      closeModal(modal);
+    }
   });
 });
 
@@ -2877,6 +3101,7 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if (e.key === 'Escape') {
+    applyThemeColors();
     [
       searchModal,
       productModal,
@@ -2886,7 +3111,8 @@ document.addEventListener('keydown', (e) => {
       adminLoginModal,
       imageSwapModal,
       composerModal,
-      essayEditorModal
+      essayEditorModal,
+      themeModal
     ].forEach(closeModal);
     closeBagDrawer();
     closeMobileMenu();
