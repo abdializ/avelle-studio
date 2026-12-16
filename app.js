@@ -558,7 +558,7 @@ function renderProducts(category = activeCategory) {
         <div class="product-media">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" data-swap-item="product:${realIdx}" loading="lazy" />
           ${
-            adminSession.verified
+            adminSession.verified && visualEditEnabled
               ? `<button type="button" class="admin-photo-badge" data-swap-item="product:${realIdx}">Change Photo</button>
                  <div class="admin-inline-card-bar">
                   <button type="button" class="admin-inline-pill" data-inline-edit-prod="${realIdx}">Edit</button>
@@ -580,7 +580,7 @@ function renderProducts(category = activeCategory) {
     `;
       })
       .join('') +
-    (adminSession.verified
+    (adminSession.verified && visualEditEnabled
       ? `<button type="button" class="admin-add-card" data-open-composer="product">
            <span class="admin-add-plus">+</span>
            <strong>Add Clothing Piece</strong>
@@ -599,7 +599,7 @@ function renderPosts() {
   const journalGrid = document.getElementById('journalGrid');
   const posts = getPosts();
 
-  if (posts.length === 0 && !adminSession.verified) {
+  if (posts.length === 0 && !(adminSession.verified && visualEditEnabled)) {
     journalGrid.innerHTML =
       '<p style="color: var(--muted-ink);">New atelier dispatches arriving soon.</p>';
     return;
@@ -615,7 +615,7 @@ function renderPosts() {
             ? `<div class="journal-card-media" style="position:relative;">
                 <img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.title)}" data-swap-item="post:${idx}" loading="lazy" />
                 ${
-                  adminSession.verified
+                  adminSession.verified && visualEditEnabled
                     ? `<button type="button" class="admin-photo-badge" data-swap-item="post:${idx}">Change Photo</button>
                        <div class="admin-inline-card-bar">
                          <button type="button" class="admin-inline-pill" data-inline-edit-post="${idx}">Edit</button>
@@ -636,7 +636,7 @@ function renderPosts() {
     `
       )
       .join('') +
-    (adminSession.verified
+    (adminSession.verified && visualEditEnabled
       ? `<button type="button" class="admin-add-card" data-open-composer="post">
            <span class="admin-add-plus">+</span>
            <strong>Write New Essay</strong>
@@ -676,7 +676,7 @@ function renderVideos() {
   const grid = document.getElementById('videoGrid');
   const videos = getVideos();
 
-  if (videos.length === 0 && !adminSession.verified) {
+  if (videos.length === 0 && !(adminSession.verified && visualEditEnabled)) {
     wrap.hidden = true;
     grid.innerHTML = '';
     return;
@@ -689,7 +689,7 @@ function renderVideos() {
         (vid, idx) => `
       <article class="video-card" style="position:relative;">
         ${
-          adminSession.verified
+          adminSession.verified && visualEditEnabled
             ? `<div class="admin-inline-card-bar">
                 <button type="button" class="admin-inline-pill" data-del-vid="${idx}">Remove</button>
               </div>`
@@ -707,7 +707,7 @@ function renderVideos() {
     `
       )
       .join('') +
-    (adminSession.verified
+    (adminSession.verified && visualEditEnabled
       ? `<button type="button" class="admin-add-card" style="min-height: 280px;" data-open-composer="video">
            <span class="admin-add-plus">+</span>
            <strong>Post Runway or Atelier Film</strong>
@@ -737,7 +737,7 @@ function renderEndorsed(type = activeEndorsedType) {
             item.typeLabel || ENDORSED_LABELS[item.type] || 'Studio Pick'
           )}</span>
           ${
-            adminSession.verified
+            adminSession.verified && visualEditEnabled
               ? `<button type="button" class="admin-photo-badge" style="top: auto; bottom: 0.75rem;" data-swap-item="endorsed:${realIdx}">Change Photo</button>
                  <div class="admin-inline-card-bar">
                   <button type="button" class="admin-inline-pill" data-inline-edit-end="${realIdx}">Edit</button>
@@ -765,7 +765,7 @@ function renderEndorsed(type = activeEndorsedType) {
     `;
       })
       .join('') +
-    (adminSession.verified
+    (adminSession.verified && visualEditEnabled
       ? `<button type="button" class="admin-add-card" data-open-composer="endorsed">
            <span class="admin-add-plus">+</span>
            <strong>Add Watch or Companion</strong>
@@ -2096,6 +2096,7 @@ document.getElementById('toggleInlineEditBtn').addEventListener('click', () => {
   visualEditEnabled = !visualEditEnabled;
   updateVisualEditButton();
   syncVisualEditableState();
+  renderAllStudioSections();
 });
 document.getElementById('quickAddClothingBtn').addEventListener('click', () => {
   openVisualComposer('product', -1);
