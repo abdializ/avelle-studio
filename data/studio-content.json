@@ -1,0 +1,120 @@
+{
+  "site": {
+    "ribbonText": "AVELLE DESIGN STUDIO — AUTUMN / WINTER PETITE COLLECTION & BESPOKE ATELIER",
+    "editEyebrow": "THE AVELLE EDIT",
+    "editHeadline": "Polished\npetite style",
+    "editLead": "Architectural tailoring and tactile natural fibres, sculpted from our design studio for frames 5′4″ and under.",
+    "wardrobeEyebrow": "CURATED CAPSULE",
+    "wardrobeHeadline": "The Petite\nWardrobe",
+    "wardrobeSubtitle": "Considered pieces, perfectly proportioned.",
+    "lookbookEyebrow": "THE SEASONAL",
+    "lookbookHeadline": "Lookbook",
+    "lookbookLead": "From sunlit boulevards to candlelit salons — silhouettes balanced for effortless movement and quiet presence.",
+    "studioEyebrow": "FASHION & DESIGN STUDIO",
+    "studioHeadline": "Proportion as\nan exact art.",
+    "studioProse": "At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch — honouring natural proportion so nothing requires compromise.",
+    "footerTagline": "Fashion & Design Studio — Considered Pieces, Perfectly Proportioned.",
+    "footerAddress": "18 Rue Saint-Roch, Studio III\nParis • London • By Appointment\nconcierge@avelle-studio.com"
+  },
+  "products": [
+    {
+      "id": "petite-trousers",
+      "name": "Petite Tailored Trousers",
+      "price": 125,
+      "category": "tailoring",
+      "categoryLabel": "Petite Tailoring",
+      "image": "./assets/images/prod-trousers.jpg",
+      "subtitle": "High-waisted obsidian wool crepe",
+      "fabric": "100% Virgin Italian Wool Crepe",
+      "fit": "27\" inseam & calibrated 10.5\" high rise",
+      "description": "Cut specifically for frames 5′4″ and under with an elongated front pleat, concealed hook closure, and fluid wide leg that skims the shoe without dragging.",
+      "sizes": ["XXS P", "XS P", "S P", "M P", "L P"]
+    },
+    {
+      "id": "petite-blazer",
+      "name": "Petite Blazer",
+      "price": 179,
+      "category": "tailoring",
+      "categoryLabel": "Petite Tailoring",
+      "image": "./assets/images/prod-blazer.jpg",
+      "subtitle": "Warm ivory single-breasted wool",
+      "fabric": "Double-faced Merino & Silk Lining",
+      "fit": "22\" sleeve pitch & sculpted waist",
+      "description": "Our signature ivory tailored jacket drafted with raised armholes and a refined lapel break so the silhouette frames petite shoulders effortlessly.",
+      "sizes": ["XXS P", "XS P", "S P", "M P", "L P"]
+    },
+    {
+      "id": "petite-midi-dress",
+      "name": "Petite Midi Dress",
+      "price": 145,
+      "category": "essentials",
+      "categoryLabel": "Modern Essentials",
+      "image": "./assets/images/prod-dress.jpg",
+      "subtitle": "Deep oxblood architectural A-line",
+      "fabric": "Heavyweight Mulberry Silk-Viscose",
+      "fit": "Mid-calf 42\" length for petite poise",
+      "description": "A square-neckline bodice flowing into a softly pleated A-line skirt in signature oxblood. Balanced bodice straps eliminate shoulder gaping.",
+      "sizes": ["XXS P", "XS P", "S P", "M P", "L P"]
+    },
+    {
+      "id": "oatmeal-cashmere-knit",
+      "name": "Refined Cashmere Knit",
+      "price": 135,
+      "category": "knitwear",
+      "categoryLabel": "Refined Knits",
+      "image": "./assets/images/cat-knits.jpg",
+      "subtitle": "Oatmeal ribbed Mongolian cashmere",
+      "fabric": "100% Grade-A Inner Mongolian Cashmere",
+      "fit": "Cropped torso for clean high-rise tucking",
+      "description": "Spun in a plush 7-gauge fisherman rib with softly tapered cuffs. Designed to sit cleanly at the waist without excess fabric.",
+      "sizes": ["XXS P", "XS P", "S P", "M P", "L P"]
+    },
+    {
+      "id": "oxblood-silk-shirt",
+      "name": "Atelier Silk-Cotton Shirt",
+      "price": 118,
+      "category": "essentials",
+      "categoryLabel": "Modern Essentials",
+      "image": "./assets/images/cat-essentials.jpg",
+      "subtitle": "Burgundy habotai silk blend",
+      "fabric": "70% Mulberry Silk, 30% Organic Cotton",
+      "fit": "Proportioned cuff & tailored bust dart",
+      "description": "Lustrous oxblood shirting with mother-of-pearl buttons and a relaxed open collar designed to layer seamlessly beneath our Petite Blazer.",
+      "sizes": ["XXS P", "XS P", "S P", "M P", "L P"]
+    },
+    {
+      "id": "sculpted-trench",
+      "name": "Sculpted Studio Trench",
+      "price": 245,
+      "category": "tailoring",
+      "categoryLabel": "Petite Tailoring",
+      "image": "./assets/images/look-day.jpg",
+      "subtitle": "Warm sand storm-flap gabardine",
+      "fabric": "Water-Repellent Italian Cotton Gabardine",
+      "fit": "Raised belt loops & knee-skimming hem",
+      "description": "An enduring outerwear silhouette with belted waist geometry placed specifically for petite proportions, finished with horn buckles.",
+      "sizes": ["XXS P", "XS P", "S P", "M P", "L P"]
+    }
+  ],
+  "posts": [
+    {
+      "id": "drafting-petite-lapel",
+      "title": "Why Petite Tailoring Begins at the Shoulder Slope",
+      "category": "Atelier Notes",
+      "date": "December 2026",
+      "coverImage": "./assets/images/atelier-studio.jpg",
+      "excerpt": "Shortening a sleeve never fixes proportion. Inside how our studio recalibrates lapel break, armhole height, and waist stance from the first paper pattern.",
+      "body": "True petite tailoring is an architectural exercise rather than an alteration afterthought. When a standard-sized blazer is simply hemmed at the cuff and bottom edge, the pocket placement drops below the hip bone and the button stance pulls low against the torso.\n\nIn the AVELLE studio, every block begins with a higher armhole pitch, narrower shoulder extension, and a lifted waist apex. This allows double-faced ivory wool and fluid Italian crepe to skim naturally, lengthening the vertical line without stiffness."
+    },
+    {
+      "id": "autumn-palette-oxblood",
+      "title": "Notes on Colour: Pairing Deep Oxblood with Warm Alabaster",
+      "category": "Seasonal Edit",
+      "date": "December 2026",
+      "coverImage": "./assets/images/hero-lookbook.jpg",
+      "excerpt": "Exploring tonal restraint across satin bias-cut evening dresses, ribbed Mongolian cashmere, and daylight gabardine.",
+      "body": "Rather than stark optical white against flat black, our Autumn / Winter studio palette pairs mineral alabaster and oatmeal stone with deep wine-toned oxblood.\n\nUnder natural afternoon light, matte ribbed cashmere softens structured tailoring; by evening, mulberry silk satin catches warm candlelight with quiet depth. Every piece in the collection is dyed to sit effortlessly beside the others."
+    }
+  ],
+  "videos": []
+}

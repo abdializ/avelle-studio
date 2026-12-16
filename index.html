@@ -18,7 +18,7 @@
   <div class="studio-ribbon">
     <div class="container ribbon-inner">
       <span class="ribbon-line" aria-hidden="true"></span>
-      <p class="ribbon-text">AVELLE DESIGN STUDIO &mdash; AUTUMN / WINTER PETITE COLLECTION &amp; BESPOKE ATELIER</p>
+      <p class="ribbon-text" data-site="ribbonText">AVELLE DESIGN STUDIO &mdash; AUTUMN / WINTER PETITE COLLECTION &amp; BESPOKE ATELIER</p>
       <span class="ribbon-line" aria-hidden="true"></span>
     </div>
   </div>
@@ -65,6 +65,7 @@
         <a href="#wardrobe" class="nav-link">Clothing</a>
         <a href="#petite-fit" class="nav-link">Petite Fit</a>
         <a href="#lookbook" class="nav-link">Lookbook</a>
+        <a href="#journal" class="nav-link">Journal &amp; Film</a>
         <a href="#studio" class="nav-link">Design Studio</a>
       </div>
     </nav>
@@ -81,6 +82,7 @@
       <a href="#the-edit" class="mobile-nav-link">The Edit</a>
       <a href="#wardrobe" class="mobile-nav-link">The Petite Wardrobe</a>
       <a href="#lookbook" class="mobile-nav-link">Seasonal Lookbook</a>
+      <a href="#journal" class="mobile-nav-link">Journal &amp; Studio Films</a>
       <a href="#petite-fit" class="mobile-nav-link">Petite Fit Architecture</a>
       <a href="#studio" class="mobile-nav-link">Design Studio &amp; Atelier</a>
     </nav>
@@ -98,9 +100,9 @@
       </div>
       <div class="container hero-edit-content">
         <div class="hero-edit-copy reveal">
-          <p class="eyebrow">THE AVELLE EDIT</p>
-          <h1 class="display-xl">Polished<br />petite style</h1>
-          <p class="lead-copy">
+          <p class="eyebrow" data-site="editEyebrow">THE AVELLE EDIT</p>
+          <h1 class="display-xl" data-site-multiline="editHeadline">Polished<br />petite style</h1>
+          <p class="lead-copy" data-site="editLead">
             Architectural tailoring and tactile natural fibres, sculpted from our design studio for frames 5&prime;4&Prime; and under.
           </p>
           <div class="hero-actions">
@@ -157,9 +159,9 @@
         </div>
         <div class="container wardrobe-banner-content">
           <div class="wardrobe-banner-copy reveal">
-            <p class="eyebrow">CURATED CAPSULE</p>
-            <h2 class="display-lg">The Petite<br />Wardrobe</h2>
-            <p class="banner-subtitle">Considered pieces, perfectly proportioned.</p>
+            <p class="eyebrow" data-site="wardrobeEyebrow">CURATED CAPSULE</p>
+            <h2 class="display-lg" data-site-multiline="wardrobeHeadline">The Petite<br />Wardrobe</h2>
+            <p class="banner-subtitle" data-site="wardrobeSubtitle">Considered pieces, perfectly proportioned.</p>
           </div>
         </div>
       </div>
@@ -191,9 +193,9 @@
         <div class="lookbook-scrim" aria-hidden="true"></div>
         <div class="container lookbook-hero-content">
           <div class="lookbook-copy reveal">
-            <p class="eyebrow eyebrow-light">THE SEASONAL</p>
-            <h2 class="display-xl display-light">Lookbook</h2>
-            <p class="lookbook-lead">
+            <p class="eyebrow eyebrow-light" data-site="lookbookEyebrow">THE SEASONAL</p>
+            <h2 class="display-xl display-light" data-site="lookbookHeadline">Lookbook</h2>
+            <p class="lookbook-lead" data-site="lookbookLead">
               From sunlit boulevards to candlelit salons &mdash; silhouettes balanced for effortless movement and quiet presence.
             </p>
             <button class="btn btn-light-outline" id="openFullLookbookBtn" type="button">
@@ -239,9 +241,9 @@
           </div>
 
           <div class="studio-content reveal">
-            <p class="eyebrow">FASHION &amp; DESIGN STUDIO</p>
-            <h2 class="display-md">Proportion as<br />an exact art.</h2>
-            <p class="studio-prose">
+            <p class="eyebrow" data-site="studioEyebrow">FASHION &amp; DESIGN STUDIO</p>
+            <h2 class="display-md" data-site-multiline="studioHeadline">Proportion as<br />an exact art.</h2>
+            <p class="studio-prose" data-site="studioProse">
               At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch &mdash; honouring natural proportion so nothing requires compromise.
             </p>
 
@@ -278,6 +280,31 @@
       </div>
     </section>
 
+    <!-- SECTION 6B: STUDIO JOURNAL & FILMS -->
+    <section class="section journal-section" id="journal">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">ATELIER DISPATCH</p>
+            <h2 class="display-md">Journal &amp; Studio Films</h2>
+          </div>
+          <p class="section-header-note">Essays on proportion, fabric provenance, and seasonal runway motion.</p>
+        </div>
+
+        <div class="journal-grid" id="journalGrid">
+          <!-- Populated dynamically from studio-content.json -->
+        </div>
+
+        <div class="video-showcase-wrap" id="videoShowcaseWrap" hidden>
+          <div class="video-header-row">
+            <p class="eyebrow">STUDIO MOTION</p>
+            <h3 class="display-md" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">Runway &amp; Atelier Films</h3>
+          </div>
+          <div class="video-grid" id="videoGrid"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 7: PRIVATE INVITATION / NEWSLETTER -->
     <section class="section invitation-section">
       <div class="container invitation-box reveal">
@@ -301,7 +328,7 @@
         <span class="footer-wordmark">AVELLE</span>
         <span class="footer-rule" aria-hidden="true"></span>
       </div>
-      <p class="footer-tagline">Fashion &amp; Design Studio &mdash; Considered Pieces, Perfectly Proportioned.</p>
+      <p class="footer-tagline" data-site="footerTagline">Fashion &amp; Design Studio &mdash; Considered Pieces, Perfectly Proportioned.</p>
     </div>
 
     <div class="container footer-columns">
@@ -311,7 +338,7 @@
           <li><a href="#the-edit">The Avelle Edit</a></li>
           <li><a href="#wardrobe">The Petite Wardrobe</a></li>
           <li><a href="#lookbook">Seasonal Lookbook</a></li>
-          <li><a href="#petite-fit">Petite Fit Guide</a></li>
+          <li><a href="#journal">Journal &amp; Films</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -320,11 +347,12 @@
           <li><a href="#studio">Atelier Philosophy</a></li>
           <li><button type="button" class="footer-link-btn" id="footerAtelierBtn">Book a Consultation</button></li>
           <li><a href="#lookbook">Day &amp; Evening Styling</a></li>
+          <li><button type="button" class="footer-link-btn" id="openAdminBtn">Admin Studio</button></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Atelier Salons</h4>
-        <p class="footer-address">
+        <p class="footer-address" data-site-multiline="footerAddress">
           18 Rue Saint-Roch, Studio III<br />
           Paris &bull; London &bull; By Appointment<br />
           concierge@avelle-studio.com
@@ -453,6 +481,271 @@
       </form>
     </div>
   </div>
+
+  <!-- JOURNAL ARTICLE READER MODAL -->
+  <div class="modal-backdrop" id="journalModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="jmTitle">
+    <div class="modal-card journal-modal-card">
+      <button class="modal-close" id="closeJournalModal" aria-label="Close article">&times;</button>
+      <div class="jm-cover-wrap" id="jmCoverWrap">
+        <img id="jmCover" src="" alt="" />
+      </div>
+      <div class="jm-body">
+        <p class="eyebrow" id="jmMeta"></p>
+        <h3 class="display-md" id="jmTitle"></h3>
+        <div class="jm-content" id="jmContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN LOGIN MODAL (Verified via GitHub Repo Push Permission) -->
+  <div class="modal-backdrop" id="adminLoginModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
+    <div class="modal-card atelier-modal-card">
+      <button class="modal-close" id="closeAdminLoginModal" aria-label="Close admin login">&times;</button>
+      <p class="eyebrow">RESTRICTED ACCESS</p>
+      <h3 class="display-md" id="adminLoginTitle">AVELLE Admin Studio</h3>
+      <p class="atelier-modal-lead">
+        Sign in with your GitHub repository write token to edit site copy, publish new clothing pieces, write journal essays, and post studio videos directly to the live site.
+      </p>
+      <form id="adminLoginForm" class="atelier-form">
+        <label>GitHub Repository (Owner/Repo)
+          <input type="text" id="adminRepoInput" value="abdializ/avelle-studio" required />
+        </label>
+        <label>Admin Access Token (Fine-Grained GitHub PAT)
+          <input type="password" id="adminTokenInput" placeholder="github_pat_..." required autocomplete="current-password" />
+        </label>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="adminRememberCheck" />
+          <span>Keep me signed in on this browser</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-full" id="adminLoginSubmitBtn">Verify &amp; Enter Studio</button>
+        <p class="form-feedback" id="adminLoginFeedback" aria-live="polite"></p>
+      </form>
+      <div class="admin-token-help">
+        <strong>How to create your Admin Token (one-time):</strong>
+        <ol>
+          <li>Open <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener noreferrer">GitHub Fine-Grained Tokens</a> and click <em>Generate new token</em>.</li>
+          <li>Under <strong>Repository access</strong>, select <em>Only select repositories</em> &rarr; <code>abdializ/avelle-studio</code>.</li>
+          <li>Under <strong>Repository permissions</strong>, set <strong>Contents</strong> to <em>Read and write</em>, then copy the token here.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING ADMIN BAR (Visible only when authenticated) -->
+  <div class="admin-bar" id="adminBar" hidden>
+    <div class="container admin-bar-inner">
+      <div class="admin-bar-status">
+        <span class="admin-dot" aria-hidden="true"></span>
+        <span>Admin Studio: <strong id="adminUserHandle">@admin</strong></span>
+        <span class="admin-pending-pill" id="adminPendingPill">Synced</span>
+      </div>
+      <div class="admin-bar-actions">
+        <button type="button" class="btn btn-sm btn-light-outline" id="openAdminPanelBtn">Open Studio Editor</button>
+        <button type="button" class="btn btn-sm btn-primary-light" id="publishLiveBtn">Publish to Live Site</button>
+        <button type="button" class="admin-signout-btn" id="adminSignOutBtn">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN STUDIO CMS DRAWER -->
+  <div class="drawer-backdrop" id="adminPanelBackdrop" aria-hidden="true"></div>
+  <aside class="admin-drawer" id="adminPanel" aria-label="AVELLE Admin Studio Editor" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="drawer-eyebrow">ADMIN STUDIO CMS</span>
+        <h3 class="drawer-title">Edit &amp; Publish</h3>
+      </div>
+      <button class="icon-btn" id="closeAdminPanelBtn" aria-label="Close studio editor">&times;</button>
+    </div>
+
+    <div class="admin-tabs" role="tablist">
+      <button type="button" class="admin-tab is-active" data-admin-tab="copy">Site Copy</button>
+      <button type="button" class="admin-tab" data-admin-tab="products">Clothing</button>
+      <button type="button" class="admin-tab" data-admin-tab="posts">Write Posts</button>
+      <button type="button" class="admin-tab" data-admin-tab="videos">Videos</button>
+    </div>
+
+    <div class="admin-drawer-body">
+      <!-- TAB 1: SITE COPY -->
+      <div class="admin-tab-pane is-active" id="adminTabCopy">
+        <form id="adminCopyForm" class="admin-form">
+          <label>Studio Ribbon Banner
+            <input type="text" name="ribbonText" />
+          </label>
+          <div class="form-row">
+            <label>Edit Eyebrow
+              <input type="text" name="editEyebrow" />
+            </label>
+            <label>Wardrobe Eyebrow
+              <input type="text" name="wardrobeEyebrow" />
+            </label>
+          </div>
+          <label>Hero Headline
+            <textarea name="editHeadline" rows="2"></textarea>
+          </label>
+          <label>Hero Lead Copy
+            <textarea name="editLead" rows="2"></textarea>
+          </label>
+          <label>Wardrobe Banner Headline
+            <textarea name="wardrobeHeadline" rows="2"></textarea>
+          </label>
+          <label>Wardrobe Banner Subtitle
+            <input type="text" name="wardrobeSubtitle" />
+          </label>
+          <label>Lookbook Lead Copy
+            <textarea name="lookbookLead" rows="2"></textarea>
+          </label>
+          <label>Design Studio Headline
+            <textarea name="studioHeadline" rows="2"></textarea>
+          </label>
+          <label>Design Studio Story
+            <textarea name="studioProse" rows="3"></textarea>
+          </label>
+          <label>Footer Tagline
+            <input type="text" name="footerTagline" />
+          </label>
+          <label>Atelier Address &amp; Contact
+            <textarea name="footerAddress" rows="3"></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Apply Site Copy to Draft</button>
+        </form>
+      </div>
+
+      <!-- TAB 2: CLOTHING & PRODUCTS -->
+      <div class="admin-tab-pane" id="adminTabProducts">
+        <form id="adminProductForm" class="admin-form">
+          <input type="hidden" id="prodEditIndex" value="-1" />
+          <h4 class="admin-subheading" id="prodFormHeading">Add New Clothing Piece</h4>
+          <div class="form-row">
+            <label>Piece Name
+              <input type="text" id="prodNameInput" required placeholder="Silk Bias Midi Skirt" />
+            </label>
+            <label>Price (&pound;)
+              <input type="number" id="prodPriceInput" required min="1" placeholder="145" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>Category
+              <select id="prodCategoryInput">
+                <option value="tailoring">Petite Tailoring</option>
+                <option value="knitwear">Refined Knits</option>
+                <option value="essentials">Modern Essentials</option>
+              </select>
+            </label>
+            <label>Sizes (comma-separated)
+              <input type="text" id="prodSizesInput" value="XXS P, XS P, S P, M P, L P" />
+            </label>
+          </div>
+          <label>Short Subtitle
+            <input type="text" id="prodSubtitleInput" required placeholder="Deep oxblood bias-cut satin" />
+          </label>
+          <div class="form-row">
+            <label>Fabric
+              <input type="text" id="prodFabricInput" placeholder="100% Mulberry Silk" />
+            </label>
+            <label>Petite Fit Note
+              <input type="text" id="prodFitInput" placeholder="29&quot; petite midi drop" />
+            </label>
+          </div>
+          <label>Editorial Description
+            <textarea id="prodDescInput" rows="2" placeholder="Crafted for effortless proportion..."></textarea>
+          </label>
+          <label>Product Photo (Upload file or paste URL)
+            <input type="file" id="prodImageFile" accept="image/*" />
+            <input type="text" id="prodImageUrl" placeholder="./assets/images/prod-dress.jpg or https://..." />
+          </label>
+          <div class="admin-form-btn-row">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Save Clothing Piece</button>
+            <button type="button" class="btn btn-ghost" id="prodResetBtn">Clear</button>
+          </div>
+        </form>
+
+        <div class="admin-list-wrap">
+          <h4 class="admin-subheading">Current Wardrobe Pieces</h4>
+          <div id="adminProductList" class="admin-item-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: WRITE POSTS -->
+      <div class="admin-tab-pane" id="adminTabPosts">
+        <form id="adminPostForm" class="admin-form">
+          <input type="hidden" id="postEditIndex" value="-1" />
+          <h4 class="admin-subheading" id="postFormHeading">Write New Journal Post</h4>
+          <label>Post Title
+            <input type="text" id="postTitleInput" required placeholder="Inside the Autumn Tailoring Block" />
+          </label>
+          <div class="form-row">
+            <label>Category
+              <input type="text" id="postCategoryInput" value="Atelier Notes" />
+            </label>
+            <label>Date Label
+              <input type="text" id="postDateInput" value="December 2026" />
+            </label>
+          </div>
+          <label>Cover Image (Upload file or paste URL)
+            <input type="file" id="postImageFile" accept="image/*" />
+            <input type="text" id="postImageUrl" placeholder="./assets/images/atelier-studio.jpg" />
+          </label>
+          <label>Short Excerpt
+            <textarea id="postExcerptInput" rows="2" required placeholder="A brief editorial summary..."></textarea>
+          </label>
+          <label>Full Article Text
+            <textarea id="postBodyInput" rows="5" required placeholder="Write your full story here..."></textarea>
+          </label>
+          <div class="admin-form-btn-row">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Save Post</button>
+            <button type="button" class="btn btn-ghost" id="postResetBtn">Clear</button>
+          </div>
+        </form>
+
+        <div class="admin-list-wrap">
+          <h4 class="admin-subheading">Published Journal Posts</h4>
+          <div id="adminPostList" class="admin-item-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: POST VIDEOS -->
+      <div class="admin-tab-pane" id="adminTabVideos">
+        <form id="adminVideoForm" class="admin-form">
+          <h4 class="admin-subheading">Post New Studio Video</h4>
+          <label>Video Title
+            <input type="text" id="videoTitleInput" required placeholder="Autumn Atelier Fitting Film" />
+          </label>
+          <div class="form-row">
+            <label>Category
+              <input type="text" id="videoCategoryInput" value="Runway Film" />
+            </label>
+            <label>Date Label
+              <input type="text" id="videoDateInput" value="December 2026" />
+            </label>
+          </div>
+          <label>Upload Video File (MP4 / WebM up to 20MB)
+            <input type="file" id="videoFileInput" accept="video/mp4,video/webm,video/quicktime" />
+          </label>
+          <label>Or Paste Video URL (YouTube, Vimeo, or .mp4 link)
+            <input type="url" id="videoUrlInput" placeholder="https://www.youtube.com/watch?v=... or https://.../film.mp4" />
+          </label>
+          <label>Caption
+            <textarea id="videoCaptionInput" rows="2" placeholder="Behind the scenes in our Paris design studio..."></textarea>
+          </label>
+          <button type="submit" class="btn btn-primary btn-full">Add Video to Studio</button>
+        </form>
+
+        <div class="admin-list-wrap">
+          <h4 class="admin-subheading">Posted Studio Videos</h4>
+          <div id="adminVideoList" class="admin-item-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-drawer-footer">
+      <p class="form-feedback" id="adminPublishFeedback" aria-live="polite" style="margin: 0 0 0.75rem;"></p>
+      <div class="admin-form-btn-row">
+        <button type="button" class="btn btn-primary" id="drawerPublishBtn" style="flex: 1;">Publish Changes to GitHub Pages</button>
+        <button type="button" class="btn btn-ghost" id="discardDraftBtn">Discard Draft</button>
+      </div>
+    </div>
+  </aside>
 
   <!-- SHOPPING BAG DRAWER -->
   <div class="drawer-backdrop" id="bagBackdrop" aria-hidden="true"></div>

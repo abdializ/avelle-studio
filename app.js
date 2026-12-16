@@ -1,93 +1,139 @@
 /* ==========================================================================
-   AVELLE — Fashion & Design Studio Interactive Logic
+   AVELLE — Fashion & Design Studio Storefront + Admin Studio CMS
    ========================================================================== */
 
-const PRODUCTS = [
-  {
-    id: 'petite-trousers',
-    name: 'Petite Tailored Trousers',
-    price: 125,
-    category: 'tailoring',
-    categoryLabel: 'Petite Tailoring',
-    image: './assets/images/prod-trousers.jpg',
-    subtitle: 'High-waisted obsidian wool crepe',
-    fabric: '100% Virgin Italian Wool Crepe',
-    fit: '27" inseam & calibrated 10.5" high rise',
-    description:
-      'Cut specifically for frames 5\u20324\u2033 and under with an elongated front pleat, concealed hook closure, and fluid wide leg that skims the shoe without dragging.',
-    sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
+const DEFAULT_STUDIO_CONTENT = {
+  site: {
+    ribbonText: 'AVELLE DESIGN STUDIO — AUTUMN / WINTER PETITE COLLECTION & BESPOKE ATELIER',
+    editEyebrow: 'THE AVELLE EDIT',
+    editHeadline: 'Polished\npetite style',
+    editLead:
+      'Architectural tailoring and tactile natural fibres, sculpted from our design studio for frames 5\u20324\u2033 and under.',
+    wardrobeEyebrow: 'CURATED CAPSULE',
+    wardrobeHeadline: 'The Petite\nWardrobe',
+    wardrobeSubtitle: 'Considered pieces, perfectly proportioned.',
+    lookbookEyebrow: 'THE SEASONAL',
+    lookbookHeadline: 'Lookbook',
+    lookbookLead:
+      'From sunlit boulevards to candlelit salons \u2014 silhouettes balanced for effortless movement and quiet presence.',
+    studioEyebrow: 'FASHION & DESIGN STUDIO',
+    studioHeadline: 'Proportion as\nan exact art.',
+    studioProse:
+      'At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch \u2014 honouring natural proportion so nothing requires compromise.',
+    footerTagline: 'Fashion & Design Studio \u2014 Considered Pieces, Perfectly Proportioned.',
+    footerAddress:
+      '18 Rue Saint-Roch, Studio III\nParis \u2022 London \u2022 By Appointment\nconcierge@avelle-studio.com'
   },
-  {
-    id: 'petite-blazer',
-    name: 'Petite Blazer',
-    price: 179,
-    category: 'tailoring',
-    categoryLabel: 'Petite Tailoring',
-    image: './assets/images/prod-blazer.jpg',
-    subtitle: 'Warm ivory single-breasted wool',
-    fabric: 'Double-faced Merino & Silk Lining',
-    fit: '22" sleeve pitch & sculpted waist',
-    description:
-      'Our signature ivory tailored jacket drafted with raised armholes and a refined lapel break so the silhouette frames petite shoulders effortlessly.',
-    sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
-  },
-  {
-    id: 'petite-midi-dress',
-    name: 'Petite Midi Dress',
-    price: 145,
-    category: 'essentials',
-    categoryLabel: 'Modern Essentials',
-    image: './assets/images/prod-dress.jpg',
-    subtitle: 'Deep oxblood architectural A-line',
-    fabric: 'Heavyweight Mulberry Silk-Viscose',
-    fit: 'Mid-calf 42" length for petite poise',
-    description:
-      'A square-neckline bodice flowing into a softly pleated A-line skirt in signature oxblood. Balanced bodice straps eliminate shoulder gaping.',
-    sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
-  },
-  {
-    id: 'oatmeal-cashmere-knit',
-    name: 'Refined Cashmere Knit',
-    price: 135,
-    category: 'knitwear',
-    categoryLabel: 'Refined Knits',
-    image: './assets/images/cat-knits.jpg',
-    subtitle: 'Oatmeal ribbed Mongolian cashmere',
-    fabric: '100% Grade-A Inner Mongolian Cashmere',
-    fit: 'Cropped torso for clean high-rise tucking',
-    description:
-      'Spun in a plush 7-gauge fisherman rib with softly tapered cuffs. Designed to sit cleanly at the waist without excess fabric.',
-    sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
-  },
-  {
-    id: 'oxblood-silk-shirt',
-    name: 'Atelier Silk-Cotton Shirt',
-    price: 118,
-    category: 'essentials',
-    categoryLabel: 'Modern Essentials',
-    image: './assets/images/cat-essentials.jpg',
-    subtitle: 'Burgundy habotai silk blend',
-    fabric: '70% Mulberry Silk, 30% Organic Cotton',
-    fit: 'Proportioned cuff & tailored bust dart',
-    description:
-      'Lustrous oxblood shirting with mother-of-pearl buttons and a relaxed open collar designed to layer seamlessly beneath our Petite Blazer.',
-    sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
-  },
-  {
-    id: 'sculpted-trench',
-    name: 'Sculpted Studio Trench',
-    price: 245,
-    category: 'tailoring',
-    categoryLabel: 'Petite Tailoring',
-    image: './assets/images/look-day.jpg',
-    subtitle: 'Warm sand storm-flap gabardine',
-    fabric: 'Water-Repellent Italian Cotton Gabardine',
-    fit: 'Raised belt loops & knee-skimming hem',
-    description:
-      'An enduring outerwear silhouette with belted waist geometry placed specifically for petite proportions, finished with horn buckles.',
-    sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
-  }
-];
+  products: [
+    {
+      id: 'petite-trousers',
+      name: 'Petite Tailored Trousers',
+      price: 125,
+      category: 'tailoring',
+      categoryLabel: 'Petite Tailoring',
+      image: './assets/images/prod-trousers.jpg',
+      subtitle: 'High-waisted obsidian wool crepe',
+      fabric: '100% Virgin Italian Wool Crepe',
+      fit: '27" inseam & calibrated 10.5" high rise',
+      description:
+        'Cut specifically for frames 5\u20324\u2033 and under with an elongated front pleat, concealed hook closure, and fluid wide leg that skims the shoe without dragging.',
+      sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
+    },
+    {
+      id: 'petite-blazer',
+      name: 'Petite Blazer',
+      price: 179,
+      category: 'tailoring',
+      categoryLabel: 'Petite Tailoring',
+      image: './assets/images/prod-blazer.jpg',
+      subtitle: 'Warm ivory single-breasted wool',
+      fabric: 'Double-faced Merino & Silk Lining',
+      fit: '22" sleeve pitch & sculpted waist',
+      description:
+        'Our signature ivory tailored jacket drafted with raised armholes and a refined lapel break so the silhouette frames petite shoulders effortlessly.',
+      sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
+    },
+    {
+      id: 'petite-midi-dress',
+      name: 'Petite Midi Dress',
+      price: 145,
+      category: 'essentials',
+      categoryLabel: 'Modern Essentials',
+      image: './assets/images/prod-dress.jpg',
+      subtitle: 'Deep oxblood architectural A-line',
+      fabric: 'Heavyweight Mulberry Silk-Viscose',
+      fit: 'Mid-calf 42" length for petite poise',
+      description:
+        'A square-neckline bodice flowing into a softly pleated A-line skirt in signature oxblood. Balanced bodice straps eliminate shoulder gaping.',
+      sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
+    },
+    {
+      id: 'oatmeal-cashmere-knit',
+      name: 'Refined Cashmere Knit',
+      price: 135,
+      category: 'knitwear',
+      categoryLabel: 'Refined Knits',
+      image: './assets/images/cat-knits.jpg',
+      subtitle: 'Oatmeal ribbed Mongolian cashmere',
+      fabric: '100% Grade-A Inner Mongolian Cashmere',
+      fit: 'Cropped torso for clean high-rise tucking',
+      description:
+        'Spun in a plush 7-gauge fisherman rib with softly tapered cuffs. Designed to sit cleanly at the waist without excess fabric.',
+      sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
+    },
+    {
+      id: 'oxblood-silk-shirt',
+      name: 'Atelier Silk-Cotton Shirt',
+      price: 118,
+      category: 'essentials',
+      categoryLabel: 'Modern Essentials',
+      image: './assets/images/cat-essentials.jpg',
+      subtitle: 'Burgundy habotai silk blend',
+      fabric: '70% Mulberry Silk, 30% Organic Cotton',
+      fit: 'Proportioned cuff & tailored bust dart',
+      description:
+        'Lustrous oxblood shirting with mother-of-pearl buttons and a relaxed open collar designed to layer seamlessly beneath our Petite Blazer.',
+      sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
+    },
+    {
+      id: 'sculpted-trench',
+      name: 'Sculpted Studio Trench',
+      price: 245,
+      category: 'tailoring',
+      categoryLabel: 'Petite Tailoring',
+      image: './assets/images/look-day.jpg',
+      subtitle: 'Warm sand storm-flap gabardine',
+      fabric: 'Water-Repellent Italian Cotton Gabardine',
+      fit: 'Raised belt loops & knee-skimming hem',
+      description:
+        'An enduring outerwear silhouette with belted waist geometry placed specifically for petite proportions, finished with horn buckles.',
+      sizes: ['XXS P', 'XS P', 'S P', 'M P', 'L P']
+    }
+  ],
+  posts: [
+    {
+      id: 'drafting-petite-lapel',
+      title: 'Why Petite Tailoring Begins at the Shoulder Slope',
+      category: 'Atelier Notes',
+      date: 'December 2026',
+      coverImage: './assets/images/atelier-studio.jpg',
+      excerpt:
+        'Shortening a sleeve never fixes proportion. Inside how our studio recalibrates lapel break, armhole height, and waist stance from the first paper pattern.',
+      body: 'True petite tailoring is an architectural exercise rather than an alteration afterthought. When a standard-sized blazer is simply hemmed at the cuff and bottom edge, the pocket placement drops below the hip bone and the button stance pulls low against the torso.\n\nIn the AVELLE studio, every block begins with a higher armhole pitch, narrower shoulder extension, and a lifted waist apex. This allows double-faced ivory wool and fluid Italian crepe to skim naturally, lengthening the vertical line without stiffness.'
+    },
+    {
+      id: 'autumn-palette-oxblood',
+      title: 'Notes on Colour: Pairing Deep Oxblood with Warm Alabaster',
+      category: 'Seasonal Edit',
+      date: 'December 2026',
+      coverImage: './assets/images/hero-lookbook.jpg',
+      excerpt:
+        'Exploring tonal restraint across satin bias-cut evening dresses, ribbed Mongolian cashmere, and daylight gabardine.',
+      body: 'Rather than stark optical white against flat black, our Autumn / Winter studio palette pairs mineral alabaster and oatmeal stone with deep wine-toned oxblood.\n\nUnder natural afternoon light, matte ribbed cashmere softens structured tailoring; by evening, mulberry silk satin catches warm candlelight with quiet depth. Every piece in the collection is dyed to sit effortlessly beside the others.'
+    }
+  ],
+  videos: []
+};
 
 const LOOKBOOK_CHAPTERS = {
   day: {
@@ -108,11 +154,48 @@ const LOOKBOOK_CHAPTERS = {
   }
 };
 
-// State
+const CATEGORY_LABELS = {
+  tailoring: 'Petite Tailoring',
+  knitwear: 'Refined Knits',
+  essentials: 'Modern Essentials'
+};
+
+// Runtime State
+let studioContent = structuredClone(DEFAULT_STUDIO_CONTENT);
 let activeCategory = 'all';
 let bag = loadBag();
 let currentProduct = null;
 let selectedSize = 'S P';
+
+// Admin Session & Staged Media State
+let adminSession = {
+  verified: false,
+  repo: 'abdializ/avelle-studio',
+  token: '',
+  login: ''
+};
+let pendingUploads = []; // { repoPath, base64, previewUrl }
+let hasUnpublishedDraft = false;
+
+// Helpers
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function slugify(text) {
+  return (
+    String(text || 'piece')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 48) || `item-${Date.now()}`
+  );
+}
 
 function loadBag() {
   try {
@@ -127,25 +210,74 @@ function saveBag() {
   try {
     localStorage.setItem('avelle_studio_bag', JSON.stringify(bag));
   } catch {
-    // Ignore storage errors in restricted contexts
+    // Ignore restricted storage
   }
 }
 
-// DOM References
+function getProducts() {
+  return studioContent.products || [];
+}
+
+function getPosts() {
+  return studioContent.posts || [];
+}
+
+function getVideos() {
+  return studioContent.videos || [];
+}
+
+// ==========================================================================
+// CONTENT LOADING & RENDERING
+// ==========================================================================
+
+async function loadStudioContent() {
+  try {
+    const res = await fetch(`./data/studio-content.json?v=${Date.now()}`, { cache: 'no-store' });
+    if (res.ok) {
+      const json = await res.json();
+      studioContent = {
+        site: { ...DEFAULT_STUDIO_CONTENT.site, ...(json.site || {}) },
+        products: Array.isArray(json.products) ? json.products : DEFAULT_STUDIO_CONTENT.products,
+        posts: Array.isArray(json.posts) ? json.posts : DEFAULT_STUDIO_CONTENT.posts,
+        videos: Array.isArray(json.videos) ? json.videos : []
+      };
+    }
+  } catch {
+    // Keep DEFAULT_STUDIO_CONTENT fallback
+  }
+
+  // Restore verified admin session if present (and apply any local draft only when verified)
+  await restoreAdminSession();
+  renderAllStudioSections();
+}
+
+function renderSiteCopy() {
+  const site = studioContent.site || DEFAULT_STUDIO_CONTENT.site;
+
+  document.querySelectorAll('[data-site]').forEach((el) => {
+    const key = el.dataset.site;
+    if (site[key] !== undefined) {
+      el.textContent = site[key];
+    }
+  });
+
+  document.querySelectorAll('[data-site-multiline]').forEach((el) => {
+    const key = el.dataset.siteMultiline;
+    if (site[key] !== undefined) {
+      el.innerHTML = escapeHtml(site[key]).replace(/\n/g, '<br />');
+    }
+  });
+}
+
 const productGrid = document.getElementById('productGrid');
 const collectionCount = document.getElementById('collectionCount');
 const filterTabs = document.querySelectorAll('.filter-tab');
-const bagCountEl = document.getElementById('bagCount');
-const bagItemsEl = document.getElementById('bagItems');
-const bagSubtotalEl = document.getElementById('bagSubtotal');
-const bagFooterEl = document.getElementById('bagFooter');
-const checkoutFeedback = document.getElementById('checkoutFeedback');
 
-// Render Product Grid
-function renderProducts(category = 'all') {
+function renderProducts(category = activeCategory) {
   activeCategory = category;
+  const products = getProducts();
   const filtered =
-    category === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === category);
+    category === 'all' ? products : products.filter((p) => p.category === category);
 
   collectionCount.textContent = `${filtered.length} Signature ${
     filtered.length === 1 ? 'Piece' : 'Pieces'
@@ -154,19 +286,19 @@ function renderProducts(category = 'all') {
   productGrid.innerHTML = filtered
     .map(
       (item) => `
-      <article class="product-card" data-product-id="${item.id}">
+      <article class="product-card" data-product-id="${escapeHtml(item.id)}">
         <div class="product-media">
-          <img src="${item.image}" alt="${item.name}" loading="lazy" />
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
           <div class="product-quick-bar">
-            <button type="button" class="quick-btn" data-quick-view="${item.id}">Quick View</button>
-            <button type="button" class="quick-btn" data-quick-add="${item.id}">Add to Bag</button>
+            <button type="button" class="quick-btn" data-quick-view="${escapeHtml(item.id)}">Quick View</button>
+            <button type="button" class="quick-btn" data-quick-add="${escapeHtml(item.id)}">Add to Bag</button>
           </div>
         </div>
         <div class="product-info">
-          <h3 class="product-name" data-quick-view="${item.id}">${item.name}</h3>
-          <p class="product-price">&pound;${item.price}</p>
+          <h3 class="product-name" data-quick-view="${escapeHtml(item.id)}">${escapeHtml(item.name)}</h3>
+          <p class="product-price">&pound;${Number(item.price) || 0}</p>
         </div>
-        <p class="product-sub">${item.subtitle}</p>
+        <p class="product-sub">${escapeHtml(item.subtitle)}</p>
       </article>
     `
     )
@@ -179,9 +311,115 @@ function renderProducts(category = 'all') {
   });
 }
 
-// Bag Logic
+function renderPosts() {
+  const journalGrid = document.getElementById('journalGrid');
+  const posts = getPosts();
+
+  if (posts.length === 0) {
+    journalGrid.innerHTML =
+      '<p style="color: var(--muted-ink);">New atelier dispatches arriving soon.</p>';
+    return;
+  }
+
+  journalGrid.innerHTML = posts
+    .map(
+      (post) => `
+      <article class="journal-card" data-post-id="${escapeHtml(post.id)}">
+        ${
+          post.coverImage
+            ? `<div class="journal-card-media"><img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.title)}" loading="lazy" /></div>`
+            : ''
+        }
+        <div class="journal-card-body">
+          <span class="journal-meta">${escapeHtml(post.category || 'Atelier Notes')} &bull; ${escapeHtml(post.date || '')}</span>
+          <h3 class="journal-title">${escapeHtml(post.title)}</h3>
+          <p class="journal-excerpt">${escapeHtml(post.excerpt)}</p>
+          <span class="journal-read-link">Read Essay &rarr;</span>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+}
+
+function parseVideoMarkup(video) {
+  const url = String(video.videoUrl || '').trim();
+  if (!url) return '';
+
+  // YouTube (watch, youtu.be, shorts)
+  const ytMatch = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
+  );
+  if (ytMatch) {
+    return `<iframe src="https://www.youtube.com/embed/${escapeHtml(ytMatch[1])}" title="${escapeHtml(
+      video.title
+    )}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  }
+
+  // Vimeo
+  const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeoMatch) {
+    return `<iframe src="https://player.vimeo.com/video/${escapeHtml(
+      vimeoMatch[1]
+    )}" title="${escapeHtml(video.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  }
+
+  // Direct MP4 / WebM / local upload URL
+  return `<video controls playsinline preload="metadata" src="${escapeHtml(url)}"></video>`;
+}
+
+function renderVideos() {
+  const wrap = document.getElementById('videoShowcaseWrap');
+  const grid = document.getElementById('videoGrid');
+  const videos = getVideos();
+
+  if (videos.length === 0) {
+    wrap.hidden = true;
+    grid.innerHTML = '';
+    return;
+  }
+
+  wrap.hidden = false;
+  grid.innerHTML = videos
+    .map(
+      (vid) => `
+      <article class="video-card">
+        <div class="video-frame-wrap">
+          ${parseVideoMarkup(vid)}
+        </div>
+        <div class="video-card-info">
+          <span class="journal-meta">${escapeHtml(vid.category || 'Runway Film')} &bull; ${escapeHtml(vid.date || '')}</span>
+          <h4>${escapeHtml(vid.title)}</h4>
+          <p>${escapeHtml(vid.caption || '')}</p>
+        </div>
+      </article>
+    `
+    )
+    .join('');
+}
+
+function renderAllStudioSections() {
+  renderSiteCopy();
+  renderProducts(activeCategory);
+  renderPosts();
+  renderVideos();
+  if (adminSession.verified) {
+    populateAdminForms();
+  }
+}
+
+// ==========================================================================
+// SHOPPING BAG, MODALS, SEARCH & LOOKBOOK
+// ==========================================================================
+
+const bagCountEl = document.getElementById('bagCount');
+const bagItemsEl = document.getElementById('bagItems');
+const bagSubtotalEl = document.getElementById('bagSubtotal');
+const bagFooterEl = document.getElementById('bagFooter');
+const checkoutFeedback = document.getElementById('checkoutFeedback');
+
 function addToBag(productId, size = 'S P') {
-  const product = PRODUCTS.find((p) => p.id === productId);
+  const product = getProducts().find((p) => p.id === productId);
   if (!product) return;
 
   const existing = bag.find((entry) => entry.id === productId && entry.size === size);
@@ -198,9 +436,7 @@ function addToBag(productId, size = 'S P') {
 function updateBagQty(index, delta) {
   if (!bag[index]) return;
   bag[index].qty += delta;
-  if (bag[index].qty <= 0) {
-    bag.splice(index, 1);
-  }
+  if (bag[index].qty <= 0) bag.splice(index, 1);
   saveBag();
   renderBag();
 }
@@ -232,15 +468,15 @@ function renderBag() {
 
   bagItemsEl.innerHTML = bag
     .map((entry, idx) => {
-      const product = PRODUCTS.find((p) => p.id === entry.id);
+      const product = getProducts().find((p) => p.id === entry.id);
       if (!product) return '';
-      subtotal += product.price * entry.qty;
+      subtotal += Number(product.price) * entry.qty;
       return `
         <div class="bag-item">
-          <img src="${product.image}" alt="${product.name}" />
+          <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" />
           <div>
-            <h4 class="bag-item-title">${product.name}</h4>
-            <p class="bag-item-meta">Size: ${entry.size} &bull; &pound;${product.price}</p>
+            <h4 class="bag-item-title">${escapeHtml(product.name)}</h4>
+            <p class="bag-item-meta">Size: ${escapeHtml(entry.size)} &bull; &pound;${product.price}</p>
             <div class="bag-item-controls">
               <div class="qty-box">
                 <button type="button" data-qty-minus="${idx}" aria-label="Decrease quantity">&minus;</button>
@@ -258,7 +494,6 @@ function renderBag() {
   bagSubtotalEl.innerHTML = `&pound;${subtotal.toLocaleString()}`;
 }
 
-// Modal & Drawer Helpers
 function openModal(modalEl) {
   modalEl.classList.add('is-open');
   modalEl.setAttribute('aria-hidden', 'false');
@@ -306,39 +541,38 @@ function closeMobileMenu() {
   document.body.style.overflow = '';
 }
 
-// Product Quick View
 const productModal = document.getElementById('productModal');
 
 function openProductModal(productId) {
-  const product = PRODUCTS.find((p) => p.id === productId);
+  const product = getProducts().find((p) => p.id === productId);
   if (!product) return;
 
   currentProduct = product;
-  selectedSize = 'S P';
+  const sizes = Array.isArray(product.sizes) && product.sizes.length ? product.sizes : ['S P'];
+  selectedSize = sizes.includes('S P') ? 'S P' : sizes[0];
 
   document.getElementById('pmImage').src = product.image;
   document.getElementById('pmImage').alt = product.name;
-  document.getElementById('pmCategory').textContent = product.categoryLabel;
+  document.getElementById('pmCategory').textContent =
+    product.categoryLabel || CATEGORY_LABELS[product.category] || 'Studio Edit';
   document.getElementById('pmTitle').textContent = product.name;
   document.getElementById('pmPrice').innerHTML = `&pound;${product.price}`;
-  document.getElementById('pmDesc').textContent = product.description;
-  document.getElementById('pmFabric').textContent = product.fabric;
-  document.getElementById('pmFit').textContent = product.fit;
+  document.getElementById('pmDesc').textContent = product.description || product.subtitle;
+  document.getElementById('pmFabric').textContent = product.fabric || 'Atelier Natural Fibre';
+  document.getElementById('pmFit').textContent = product.fit || 'Calibrated Petite Proportion';
 
-  const sizesWrap = document.getElementById('pmSizes');
-  sizesWrap.innerHTML = product.sizes
+  document.getElementById('pmSizes').innerHTML = sizes
     .map(
       (sz) =>
         `<button type="button" class="size-pill ${
           sz === selectedSize ? 'is-selected' : ''
-        }" data-size="${sz}">${sz}</button>`
+        }" data-size="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`
     )
     .join('');
 
   openModal(productModal);
 }
 
-// Lookbook Chapter Lightbox
 const lookbookModal = document.getElementById('lookbookModal');
 
 function openLookbookModal(chapterKey = 'day') {
@@ -351,16 +585,16 @@ function openLookbookModal(chapterKey = 'day') {
 
   const pieceList = document.getElementById('lbPieceList');
   pieceList.innerHTML = chapter.items
-    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .map((id) => getProducts().find((p) => p.id === id))
     .filter(Boolean)
     .map(
       (item) => `
       <div class="lb-piece-row">
         <div>
-          <span>${item.name}</span>
+          <span>${escapeHtml(item.name)}</span>
           <small style="display:block; color: var(--muted-ink);">&pound;${item.price}</small>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" data-lb-add="${item.id}">Add Piece</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-lb-add="${escapeHtml(item.id)}">Add Piece</button>
       </div>
     `
     )
@@ -369,36 +603,66 @@ function openLookbookModal(chapterKey = 'day') {
   openModal(lookbookModal);
 }
 
-// Search Overlay
+const journalModal = document.getElementById('journalModal');
+
+function openJournalModal(postId) {
+  const post = getPosts().find((p) => p.id === postId);
+  if (!post) return;
+
+  const coverWrap = document.getElementById('jmCoverWrap');
+  const coverImg = document.getElementById('jmCover');
+  if (post.coverImage) {
+    coverWrap.hidden = false;
+    coverImg.src = post.coverImage;
+    coverImg.alt = post.title;
+  } else {
+    coverWrap.hidden = true;
+  }
+
+  document.getElementById('jmMeta').textContent = `${post.category || 'Atelier Notes'} \u2022 ${
+    post.date || ''
+  }`;
+  document.getElementById('jmTitle').textContent = post.title;
+  document.getElementById('jmContent').innerHTML = String(post.body || post.excerpt || '')
+    .split(/\n{2,}/)
+    .map((para) => `<p>${escapeHtml(para).replace(/\n/g, '<br />')}</p>`)
+    .join('');
+
+  openModal(journalModal);
+}
+
 const searchModal = document.getElementById('searchModal');
 const searchInput = document.getElementById('searchInput');
 const searchResults = document.getElementById('searchResults');
 
 function renderSearchResults(query = '') {
   const q = query.trim().toLowerCase();
+  const products = getProducts();
   const matches = q
-    ? PRODUCTS.filter(
+    ? products.filter(
         (p) =>
           p.name.toLowerCase().includes(q) ||
-          p.subtitle.toLowerCase().includes(q) ||
-          p.categoryLabel.toLowerCase().includes(q) ||
-          p.fabric.toLowerCase().includes(q)
+          (p.subtitle || '').toLowerCase().includes(q) ||
+          (p.categoryLabel || '').toLowerCase().includes(q) ||
+          (p.fabric || '').toLowerCase().includes(q)
       )
-    : PRODUCTS.slice(0, 4);
+    : products.slice(0, 4);
 
   if (matches.length === 0) {
-    searchResults.innerHTML = `<p style="grid-column: 1 / -1; color: var(--muted-ink);">No studio pieces matched &ldquo;${query}&rdquo;.</p>`;
+    searchResults.innerHTML = `<p style="grid-column: 1 / -1; color: var(--muted-ink);">No studio pieces matched &ldquo;${escapeHtml(
+      query
+    )}&rdquo;.</p>`;
     return;
   }
 
   searchResults.innerHTML = matches
     .map(
       (item) => `
-      <button type="button" class="search-item" data-search-pick="${item.id}">
-        <img src="${item.image}" alt="${item.name}" />
+      <button type="button" class="search-item" data-search-pick="${escapeHtml(item.id)}">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />
         <div>
-          <strong>${item.name}</strong>
-          <span>&pound;${item.price} &bull; ${item.categoryLabel}</span>
+          <strong>${escapeHtml(item.name)}</strong>
+          <span>&pound;${item.price} &bull; ${escapeHtml(item.categoryLabel || '')}</span>
         </div>
       </button>
     `
@@ -406,7 +670,361 @@ function renderSearchResults(query = '') {
     .join('');
 }
 
-// Event Delegation & Listeners
+// ==========================================================================
+// ADMIN STUDIO AUTHENTICATION & GITHUB CMS
+// ==========================================================================
+
+const adminLoginModal = document.getElementById('adminLoginModal');
+const adminLoginForm = document.getElementById('adminLoginForm');
+const adminLoginFeedback = document.getElementById('adminLoginFeedback');
+const adminBar = document.getElementById('adminBar');
+const adminPanel = document.getElementById('adminPanel');
+const adminPanelBackdrop = document.getElementById('adminPanelBackdrop');
+const adminPendingPill = document.getElementById('adminPendingPill');
+const adminPublishFeedback = document.getElementById('adminPublishFeedback');
+
+async function verifyGitHubAdmin(repo, token) {
+  const cleanRepo = repo.trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '');
+  if (!/^[^/]+\/[^/]+$/.test(cleanRepo)) {
+    throw new Error('Enter repository in owner/repo format (e.g. abdializ/avelle-studio).');
+  }
+
+  const headers = {
+    Authorization: `Bearer ${token.trim()}`,
+    Accept: 'application/vnd.github+json'
+  };
+
+  const [repoRes, userRes] = await Promise.all([
+    fetch(`https://api.github.com/repos/${cleanRepo}`, { headers }),
+    fetch('https://api.github.com/user', { headers })
+  ]);
+
+  if (!repoRes.ok || !userRes.ok) {
+    throw new Error('Authentication failed. Verify your GitHub token has access to this repository.');
+  }
+
+  const repoData = await repoRes.json();
+  const userData = await userRes.json();
+
+  if (!repoData.permissions || repoData.permissions.push !== true) {
+    throw new Error(
+      `Signed in as @${userData.login}, but this token lacks write ("push") permission on ${cleanRepo}.`
+    );
+  }
+
+  return {
+    verified: true,
+    repo: cleanRepo,
+    token: token.trim(),
+    login: userData.login
+  };
+}
+
+function persistAdminSession(remember) {
+  const payload = JSON.stringify({
+    repo: adminSession.repo,
+    token: adminSession.token
+  });
+  try {
+    sessionStorage.setItem('avelle_admin_session', payload);
+    if (remember) {
+      localStorage.setItem('avelle_admin_session', payload);
+    } else {
+      localStorage.removeItem('avelle_admin_session');
+    }
+  } catch {
+    // Ignore storage issues
+  }
+}
+
+async function restoreAdminSession() {
+  let raw = null;
+  try {
+    raw = sessionStorage.getItem('avelle_admin_session') || localStorage.getItem('avelle_admin_session');
+  } catch {
+    raw = null;
+  }
+  if (!raw) return;
+
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed?.repo || !parsed?.token) return;
+    adminSession = await verifyGitHubAdmin(parsed.repo, parsed.token);
+
+    // Load any unsaved draft only after token verification succeeds
+    const draftRaw = localStorage.getItem('avelle_admin_draft');
+    if (draftRaw) {
+      const draft = JSON.parse(draftRaw);
+      if (draft?.site && draft?.products) {
+        studioContent = draft;
+        hasUnpublishedDraft = true;
+      }
+    }
+    activateAdminUI();
+  } catch {
+    clearAdminSession();
+  }
+}
+
+function clearAdminSession() {
+  adminSession = { verified: false, repo: 'abdializ/avelle-studio', token: '', login: '' };
+  pendingUploads = [];
+  hasUnpublishedDraft = false;
+  try {
+    sessionStorage.removeItem('avelle_admin_session');
+    localStorage.removeItem('avelle_admin_session');
+    localStorage.removeItem('avelle_admin_draft');
+  } catch {
+    // Ignore
+  }
+  adminBar.hidden = true;
+  closeAdminPanel();
+}
+
+function activateAdminUI() {
+  if (!adminSession.verified) return;
+  document.getElementById('adminUserHandle').textContent = `@${adminSession.login}`;
+  adminBar.hidden = false;
+  updatePendingStatus();
+  populateAdminForms();
+}
+
+function updatePendingStatus() {
+  if (!hasUnpublishedDraft && pendingUploads.length === 0) {
+    adminPendingPill.textContent = 'Synced';
+  } else {
+    const mediaCount = pendingUploads.length;
+    adminPendingPill.textContent =
+      mediaCount > 0 ? `Draft (${mediaCount} media queued)` : 'Draft (unpublished)';
+  }
+}
+
+function markDraftDirty() {
+  if (!adminSession.verified) return;
+  hasUnpublishedDraft = true;
+  try {
+    localStorage.setItem('avelle_admin_draft', JSON.stringify(studioContent));
+  } catch {
+    // Draft may exceed quota if huge local media; pendingUploads still holds binary payload in memory
+  }
+  updatePendingStatus();
+  renderAllStudioSections();
+}
+
+function openAdminPanel() {
+  if (!adminSession.verified) {
+    openModal(adminLoginModal);
+    return;
+  }
+  adminPublishFeedback.textContent = '';
+  populateAdminForms();
+  adminPanelBackdrop.classList.add('is-open');
+  adminPanel.classList.add('is-open');
+  adminPanel.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeAdminPanel() {
+  adminPanelBackdrop.classList.remove('is-open');
+  adminPanel.classList.remove('is-open');
+  adminPanel.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function populateAdminForms() {
+  if (!adminSession.verified) return;
+  const copyForm = document.getElementById('adminCopyForm');
+  const site = studioContent.site || {};
+  Array.from(copyForm.elements).forEach((el) => {
+    if (el.name && site[el.name] !== undefined) {
+      el.value = site[el.name];
+    }
+  });
+
+  // Render Clothing List
+  const prodList = document.getElementById('adminProductList');
+  prodList.innerHTML = getProducts()
+    .map(
+      (item, idx) => `
+      <div class="admin-list-row">
+        <div>
+          <strong>${escapeHtml(item.name)}</strong>
+          <small>&pound;${item.price} &bull; ${escapeHtml(item.categoryLabel || item.category)}</small>
+        </div>
+        <div class="admin-row-actions">
+          <button type="button" class="admin-mini-btn" data-edit-prod="${idx}">Edit</button>
+          <button type="button" class="admin-mini-btn is-danger" data-del-prod="${idx}">Delete</button>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  // Render Posts List
+  const postList = document.getElementById('adminPostList');
+  postList.innerHTML = getPosts()
+    .map(
+      (post, idx) => `
+      <div class="admin-list-row">
+        <div>
+          <strong>${escapeHtml(post.title)}</strong>
+          <small>${escapeHtml(post.category)} &bull; ${escapeHtml(post.date)}</small>
+        </div>
+        <div class="admin-row-actions">
+          <button type="button" class="admin-mini-btn" data-edit-post="${idx}">Edit</button>
+          <button type="button" class="admin-mini-btn is-danger" data-del-post="${idx}">Delete</button>
+        </div>
+      </div>
+    `
+    )
+    .join('');
+
+  // Render Videos List
+  const videoList = document.getElementById('adminVideoList');
+  const videos = getVideos();
+  videoList.innerHTML = videos.length
+    ? videos
+        .map(
+          (vid, idx) => `
+          <div class="admin-list-row">
+            <div>
+              <strong>${escapeHtml(vid.title)}</strong>
+              <small>${escapeHtml(vid.category)} &bull; ${escapeHtml(vid.date)}</small>
+            </div>
+            <div class="admin-row-actions">
+              <button type="button" class="admin-mini-btn is-danger" data-del-vid="${idx}">Delete</button>
+            </div>
+          </div>
+        `
+        )
+        .join('')
+    : '<p style="color: var(--muted-ink); font-size: 0.85rem;">No studio videos posted yet.</p>';
+}
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = String(reader.result || '');
+      const base64 = result.includes(',') ? result.split(',')[1] : result;
+      resolve({ base64, dataUrl: result });
+    };
+    reader.onerror = () => reject(new Error('Could not read selected file.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+function stageMediaUpload(file, folder) {
+  return fileToBase64(file).then(({ base64, dataUrl }) => {
+    const ext = (file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const safeName = `${slugify(file.name.replace(/\.[^.]+$/, ''))}-${Date.now()}.${ext}`;
+    const repoPath = `assets/uploads/${folder}/${safeName}`;
+    const publicPath = `./${repoPath}`;
+    const previewUrl = folder === 'videos' ? URL.createObjectURL(file) : dataUrl;
+
+    pendingUploads.push({ repoPath, publicPath, base64, previewUrl });
+    return { publicPath, previewUrl };
+  });
+}
+
+function utf8ToBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let binary = '';
+  bytes.forEach((b) => {
+    binary += String.fromCharCode(b);
+  });
+  return btoa(binary);
+}
+
+async function githubPutFile(repoPath, base64Content, message) {
+  const headers = {
+    Authorization: `Bearer ${adminSession.token}`,
+    Accept: 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+
+  let existingSha = null;
+  const getRes = await fetch(
+    `https://api.github.com/repos/${adminSession.repo}/contents/${repoPath}`,
+    { headers }
+  );
+  if (getRes.ok) {
+    const existing = await getRes.json();
+    existingSha = existing.sha;
+  }
+
+  const body = { message, content: base64Content, branch: 'main' };
+  if (existingSha) body.sha = existingSha;
+
+  const putRes = await fetch(
+    `https://api.github.com/repos/${adminSession.repo}/contents/${repoPath}`,
+    { method: 'PUT', headers, body: JSON.stringify(body) }
+  );
+
+  if (!putRes.ok) {
+    const err = await putRes.json().catch(() => ({}));
+    throw new Error(err.message || `Failed to publish ${repoPath}`);
+  }
+  return putRes.json();
+}
+
+async function publishToGitHub() {
+  if (!adminSession.verified) {
+    openModal(adminLoginModal);
+    return;
+  }
+
+  adminPublishFeedback.textContent = 'Publishing changes to GitHub Pages...';
+
+  try {
+    // 1. Upload any staged images/videos first
+    for (const upload of pendingUploads) {
+      await githubPutFile(
+        upload.repoPath,
+        upload.base64,
+        `Admin Studio: upload ${upload.repoPath}`
+      );
+
+      // Replace local preview URLs in content with committed relative repo path
+      studioContent.products.forEach((p) => {
+        if (p.image === upload.previewUrl) p.image = upload.publicPath;
+      });
+      studioContent.posts.forEach((post) => {
+        if (post.coverImage === upload.previewUrl) post.coverImage = upload.publicPath;
+      });
+      studioContent.videos.forEach((vid) => {
+        if (vid.videoUrl === upload.previewUrl) vid.videoUrl = upload.publicPath;
+      });
+    }
+
+    // 2. Commit data/studio-content.json
+    const jsonPayload = JSON.stringify(studioContent, null, 2) + '\n';
+    await githubPutFile(
+      'data/studio-content.json',
+      utf8ToBase64(jsonPayload),
+      'Admin Studio: publish updated site copy, wardrobe, posts, and videos'
+    );
+
+    pendingUploads = [];
+    hasUnpublishedDraft = false;
+    try {
+      localStorage.removeItem('avelle_admin_draft');
+    } catch {
+      // Ignore
+    }
+    updatePendingStatus();
+    renderAllStudioSections();
+    adminPublishFeedback.textContent =
+      'Published to GitHub! GitHub Pages will reflect updates live within ~60 seconds.';
+  } catch (err) {
+    adminPublishFeedback.textContent = err.message || 'Publish failed.';
+  }
+}
+
+// ==========================================================================
+// EVENT LISTENERS
+// ==========================================================================
+
 document.addEventListener('click', (e) => {
   const target = e.target;
 
@@ -420,19 +1038,13 @@ document.addEventListener('click', (e) => {
   }
 
   const tab = target.closest('.filter-tab');
-  if (tab) {
-    renderProducts(tab.dataset.category);
-  }
+  if (tab) renderProducts(tab.dataset.category);
 
   const quickView = target.closest('[data-quick-view]');
-  if (quickView) {
-    openProductModal(quickView.dataset.quickView);
-  }
+  if (quickView) openProductModal(quickView.dataset.quickView);
 
   const quickAdd = target.closest('[data-quick-add]');
-  if (quickAdd) {
-    addToBag(quickAdd.dataset.quickAdd, 'S P');
-  }
+  if (quickAdd) addToBag(quickAdd.dataset.quickAdd, 'S P');
 
   const sizeBtn = target.closest('.size-pill');
   if (sizeBtn) {
@@ -452,9 +1064,7 @@ document.addEventListener('click', (e) => {
   if (removeBtn) removeBagItem(Number(removeBtn.dataset.removeIdx));
 
   const lookCard = target.closest('[data-look]');
-  if (lookCard) {
-    openLookbookModal(lookCard.dataset.look);
-  }
+  if (lookCard) openLookbookModal(lookCard.dataset.look);
 
   const lbAdd = target.closest('[data-lb-add]');
   if (lbAdd) {
@@ -467,15 +1077,291 @@ document.addEventListener('click', (e) => {
     closeModal(searchModal);
     openProductModal(searchPick.dataset.searchPick);
   }
+
+  const postCard = target.closest('[data-post-id]');
+  if (postCard) openJournalModal(postCard.dataset.postId);
+
+  // Admin Tabs
+  const adminTab = target.closest('.admin-tab');
+  if (adminTab && adminSession.verified) {
+    const key = adminTab.dataset.adminTab;
+    document.querySelectorAll('.admin-tab').forEach((t) => {
+      t.classList.toggle('is-active', t === adminTab);
+    });
+    const map = {
+      copy: 'adminTabCopy',
+      products: 'adminTabProducts',
+      posts: 'adminTabPosts',
+      videos: 'adminTabVideos'
+    };
+    document.querySelectorAll('.admin-tab-pane').forEach((p) => {
+      p.classList.toggle('is-active', p.id === map[key]);
+    });
+  }
+
+  // Admin Edit/Delete Product
+  const editProd = target.closest('[data-edit-prod]');
+  if (editProd && adminSession.verified) {
+    const idx = Number(editProd.dataset.editProd);
+    const item = studioContent.products[idx];
+    if (item) {
+      document.getElementById('prodEditIndex').value = String(idx);
+      document.getElementById('prodFormHeading').textContent = `Editing: ${item.name}`;
+      document.getElementById('prodNameInput').value = item.name;
+      document.getElementById('prodPriceInput').value = item.price;
+      document.getElementById('prodCategoryInput').value = item.category;
+      document.getElementById('prodSizesInput').value = (item.sizes || []).join(', ');
+      document.getElementById('prodSubtitleInput').value = item.subtitle || '';
+      document.getElementById('prodFabricInput').value = item.fabric || '';
+      document.getElementById('prodFitInput').value = item.fit || '';
+      document.getElementById('prodDescInput').value = item.description || '';
+      document.getElementById('prodImageUrl').value = item.image || '';
+    }
+  }
+
+  const delProd = target.closest('[data-del-prod]');
+  if (delProd && adminSession.verified) {
+    studioContent.products.splice(Number(delProd.dataset.delProd), 1);
+    markDraftDirty();
+  }
+
+  // Admin Edit/Delete Post
+  const editPost = target.closest('[data-edit-post]');
+  if (editPost && adminSession.verified) {
+    const idx = Number(editPost.dataset.editPost);
+    const post = studioContent.posts[idx];
+    if (post) {
+      document.getElementById('postEditIndex').value = String(idx);
+      document.getElementById('postFormHeading').textContent = `Editing: ${post.title}`;
+      document.getElementById('postTitleInput').value = post.title;
+      document.getElementById('postCategoryInput').value = post.category || '';
+      document.getElementById('postDateInput').value = post.date || '';
+      document.getElementById('postImageUrl').value = post.coverImage || '';
+      document.getElementById('postExcerptInput').value = post.excerpt || '';
+      document.getElementById('postBodyInput').value = post.body || '';
+    }
+  }
+
+  const delPost = target.closest('[data-del-post]');
+  if (delPost && adminSession.verified) {
+    studioContent.posts.splice(Number(delPost.dataset.delPost), 1);
+    markDraftDirty();
+  }
+
+  // Admin Delete Video
+  const delVid = target.closest('[data-del-vid]');
+  if (delVid && adminSession.verified) {
+    studioContent.videos.splice(Number(delVid.dataset.delVid), 1);
+    markDraftDirty();
+  }
 });
 
+// Admin Auth Form
+adminLoginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const repo = document.getElementById('adminRepoInput').value;
+  const token = document.getElementById('adminTokenInput').value;
+  const remember = document.getElementById('adminRememberCheck').checked;
+  const submitBtn = document.getElementById('adminLoginSubmitBtn');
+
+  adminLoginFeedback.textContent = 'Verifying credentials with GitHub...';
+  submitBtn.disabled = true;
+
+  try {
+    adminSession = await verifyGitHubAdmin(repo, token);
+    persistAdminSession(remember);
+    document.getElementById('adminTokenInput').value = '';
+    adminLoginFeedback.textContent = '';
+    closeModal(adminLoginModal);
+    activateAdminUI();
+    openAdminPanel();
+  } catch (err) {
+    adminLoginFeedback.textContent = err.message;
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
+
+// Admin CMS Forms (Guarded by adminSession.verified)
+document.getElementById('adminCopyForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!adminSession.verified) return;
+  const data = new FormData(e.target);
+  data.forEach((value, key) => {
+    studioContent.site[key] = String(value);
+  });
+  markDraftDirty();
+  adminPublishFeedback.textContent = 'Site copy updated in draft preview. Publish to push live.';
+});
+
+document.getElementById('adminProductForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!adminSession.verified) return;
+
+  const editIdx = Number(document.getElementById('prodEditIndex').value);
+  const name = document.getElementById('prodNameInput').value.trim();
+  const category = document.getElementById('prodCategoryInput').value;
+  const fileInput = document.getElementById('prodImageFile');
+  let image = document.getElementById('prodImageUrl').value.trim() || './assets/images/prod-dress.jpg';
+
+  if (fileInput.files && fileInput.files[0]) {
+    const staged = await stageMediaUpload(fileInput.files[0], 'products');
+    image = staged.previewUrl;
+  }
+
+  const productObj = {
+    id: editIdx >= 0 ? studioContent.products[editIdx].id : `${slugify(name)}-${Date.now().toString(36)}`,
+    name,
+    price: Number(document.getElementById('prodPriceInput').value) || 0,
+    category,
+    categoryLabel: CATEGORY_LABELS[category] || 'Studio Edit',
+    image,
+    subtitle: document.getElementById('prodSubtitleInput').value.trim(),
+    fabric: document.getElementById('prodFabricInput').value.trim() || 'Atelier Natural Fibre',
+    fit: document.getElementById('prodFitInput').value.trim() || 'Calibrated Petite Proportion',
+    description: document.getElementById('prodDescInput').value.trim(),
+    sizes: document
+      .getElementById('prodSizesInput')
+      .value.split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  };
+
+  if (editIdx >= 0 && studioContent.products[editIdx]) {
+    studioContent.products[editIdx] = productObj;
+  } else {
+    studioContent.products.unshift(productObj);
+  }
+
+  resetProductForm();
+  markDraftDirty();
+  adminPublishFeedback.textContent = 'Clothing piece saved to draft. Publish to push live.';
+});
+
+function resetProductForm() {
+  document.getElementById('adminProductForm').reset();
+  document.getElementById('prodEditIndex').value = '-1';
+  document.getElementById('prodFormHeading').textContent = 'Add New Clothing Piece';
+  document.getElementById('prodSizesInput').value = 'XXS P, XS P, S P, M P, L P';
+}
+document.getElementById('prodResetBtn').addEventListener('click', resetProductForm);
+
+document.getElementById('adminPostForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!adminSession.verified) return;
+
+  const editIdx = Number(document.getElementById('postEditIndex').value);
+  const title = document.getElementById('postTitleInput').value.trim();
+  const fileInput = document.getElementById('postImageFile');
+  let coverImage = document.getElementById('postImageUrl').value.trim();
+
+  if (fileInput.files && fileInput.files[0]) {
+    const staged = await stageMediaUpload(fileInput.files[0], 'posts');
+    coverImage = staged.previewUrl;
+  }
+
+  const postObj = {
+    id: editIdx >= 0 ? studioContent.posts[editIdx].id : `${slugify(title)}-${Date.now().toString(36)}`,
+    title,
+    category: document.getElementById('postCategoryInput').value.trim() || 'Atelier Notes',
+    date: document.getElementById('postDateInput').value.trim() || 'December 2026',
+    coverImage,
+    excerpt: document.getElementById('postExcerptInput').value.trim(),
+    body: document.getElementById('postBodyInput').value.trim()
+  };
+
+  if (editIdx >= 0 && studioContent.posts[editIdx]) {
+    studioContent.posts[editIdx] = postObj;
+  } else {
+    studioContent.posts.unshift(postObj);
+  }
+
+  resetPostForm();
+  markDraftDirty();
+  adminPublishFeedback.textContent = 'Journal post saved to draft. Publish to push live.';
+});
+
+function resetPostForm() {
+  document.getElementById('adminPostForm').reset();
+  document.getElementById('postEditIndex').value = '-1';
+  document.getElementById('postFormHeading').textContent = 'Write New Journal Post';
+}
+document.getElementById('postResetBtn').addEventListener('click', resetPostForm);
+
+document.getElementById('adminVideoForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!adminSession.verified) return;
+
+  const title = document.getElementById('videoTitleInput').value.trim();
+  const fileInput = document.getElementById('videoFileInput');
+  let videoUrl = document.getElementById('videoUrlInput').value.trim();
+
+  if (fileInput.files && fileInput.files[0]) {
+    const file = fileInput.files[0];
+    if (file.size > 20 * 1024 * 1024) {
+      adminPublishFeedback.textContent =
+        'Video file exceeds 20MB browser upload limit. For larger films, host on YouTube/Vimeo and paste the URL.';
+      return;
+    }
+    const staged = await stageMediaUpload(file, 'videos');
+    videoUrl = staged.previewUrl;
+  }
+
+  if (!videoUrl) {
+    adminPublishFeedback.textContent = 'Please select a video file or paste a video URL.';
+    return;
+  }
+
+  studioContent.videos.unshift({
+    id: `${slugify(title)}-${Date.now().toString(36)}`,
+    title,
+    category: document.getElementById('videoCategoryInput').value.trim() || 'Runway Film',
+    date: document.getElementById('videoDateInput').value.trim() || 'December 2026',
+    videoUrl,
+    caption: document.getElementById('videoCaptionInput').value.trim()
+  });
+
+  e.target.reset();
+  markDraftDirty();
+  adminPublishFeedback.textContent = 'Video added to draft. Publish to push live.';
+});
+
+// Admin Bar & Drawer Triggers
+document.getElementById('openAdminBtn').addEventListener('click', () => {
+  if (adminSession.verified) {
+    openAdminPanel();
+  } else {
+    adminLoginFeedback.textContent = '';
+    openModal(adminLoginModal);
+  }
+});
+document.getElementById('closeAdminLoginModal').addEventListener('click', () => closeModal(adminLoginModal));
+document.getElementById('openAdminPanelBtn').addEventListener('click', openAdminPanel);
+document.getElementById('closeAdminPanelBtn').addEventListener('click', closeAdminPanel);
+adminPanelBackdrop.addEventListener('click', closeAdminPanel);
+document.getElementById('publishLiveBtn').addEventListener('click', publishToGitHub);
+document.getElementById('drawerPublishBtn').addEventListener('click', publishToGitHub);
+document.getElementById('adminSignOutBtn').addEventListener('click', clearAdminSession);
+document.getElementById('discardDraftBtn').addEventListener('click', async () => {
+  pendingUploads = [];
+  hasUnpublishedDraft = false;
+  try {
+    localStorage.removeItem('avelle_admin_draft');
+  } catch {
+    // Ignore
+  }
+  await loadStudioContent();
+  updatePendingStatus();
+  adminPublishFeedback.textContent = 'Unpublished draft discarded.';
+});
+
+// Storefront Triggers
 document.getElementById('pmAddToBagBtn').addEventListener('click', () => {
   if (!currentProduct) return;
   closeModal(productModal);
   addToBag(currentProduct.id, selectedSize);
 });
 
-// Header / Modal / Drawer triggers
 document.getElementById('openBagBtn').addEventListener('click', openBagDrawer);
 document.getElementById('closeBagBtn').addEventListener('click', closeBagDrawer);
 bagBackdrop.addEventListener('click', closeBagDrawer);
@@ -497,13 +1383,13 @@ searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value)
 
 document.getElementById('closeProductModal').addEventListener('click', () => closeModal(productModal));
 document.getElementById('closeLookbookModal').addEventListener('click', () => closeModal(lookbookModal));
+document.getElementById('closeJournalModal').addEventListener('click', () => closeModal(journalModal));
 document.getElementById('openFullLookbookBtn').addEventListener('click', () => openLookbookModal('day'));
 document.getElementById('lbSwitchDay').addEventListener('click', () => openLookbookModal('day'));
 document.getElementById('lbSwitchEvening').addEventListener('click', () => openLookbookModal('evening'));
 
 const atelierModal = document.getElementById('atelierModal');
-const atelierButtons = ['openAtelierBtn', 'studioBookBtn', 'footerAtelierBtn', 'mobileAtelierBtn'];
-atelierButtons.forEach((id) => {
+['openAtelierBtn', 'studioBookBtn', 'footerAtelierBtn', 'mobileAtelierBtn'].forEach((id) => {
   const el = document.getElementById(id);
   if (el) {
     el.addEventListener('click', () => {
@@ -515,8 +1401,7 @@ atelierButtons.forEach((id) => {
 });
 document.getElementById('closeAtelierModal').addEventListener('click', () => closeModal(atelierModal));
 
-// Close modals on backdrop click or Escape
-[searchModal, productModal, lookbookModal, atelierModal].forEach((modal) => {
+[searchModal, productModal, lookbookModal, journalModal, atelierModal, adminLoginModal].forEach((modal) => {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal(modal);
   });
@@ -524,9 +1409,12 @@ document.getElementById('closeAtelierModal').addEventListener('click', () => clo
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    [searchModal, productModal, lookbookModal, atelierModal].forEach(closeModal);
+    [searchModal, productModal, lookbookModal, journalModal, atelierModal, adminLoginModal].forEach(
+      closeModal
+    );
     closeBagDrawer();
     closeMobileMenu();
+    closeAdminPanel();
   }
 });
 
@@ -534,8 +1422,8 @@ document.addEventListener('keydown', (e) => {
 document.getElementById('newsletterForm').addEventListener('submit', (e) => {
   e.preventDefault();
   const email = document.getElementById('newsletterEmail').value.trim();
-  const feedback = document.getElementById('newsletterFeedback');
-  feedback.textContent = `Thank you \u2014 ${email} has been added to The AVELLE Private List.`;
+  document.getElementById('newsletterFeedback').textContent =
+    `Thank you \u2014 ${email} has been added to The AVELLE Private List.`;
   e.target.reset();
 });
 
@@ -552,9 +1440,7 @@ document.getElementById('checkoutBtn').addEventListener('click', () => {
     'Studio reservation confirmed \u2014 bespoke garment preparation details sent to your concierge.';
   bag = [];
   saveBag();
-  setTimeout(() => {
-    renderBag();
-  }, 400);
+  setTimeout(renderBag, 400);
 });
 
 // Header Scroll Elevation & Reveal Observer
@@ -578,10 +1464,17 @@ const revealObserver = new IntersectionObserver(
   },
   { threshold: 0.12 }
 );
-
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
 // Initialize
 document.getElementById('yearSpan').textContent = String(new Date().getFullYear());
-renderProducts('all');
 renderBag();
+loadStudioContent().then(() => {
+  if (window.location.hash === '#admin') {
+    if (adminSession.verified) {
+      openAdminPanel();
+    } else {
+      openModal(adminLoginModal);
+    }
+  }
+});
