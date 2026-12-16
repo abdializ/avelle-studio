@@ -1665,8 +1665,16 @@ button {
   }
 
   .hero-edit {
-    min-height: 520px;
+    min-height: 540px;
     align-items: flex-end;
+  }
+
+  .hero-edit-content {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .hero-edit-media img {
+    object-position: 74% 16%;
   }
 
   .hero-edit-gradient {
@@ -2442,10 +2450,10 @@ button {
   border-color: var(--on-accent);
 }
 
-/* Inline Visual Editing Highlights (Active ONLY for logged-in admin) */
+/* Inline Visual Editing Highlights (Clean by default; lights up on hover/focus/tap) */
 body.is-visual-editing [data-site],
 body.is-visual-editing [data-site-multiline] {
-  outline: 1px dashed var(--accent-border);
+  outline: 1px dashed transparent;
   outline-offset: 4px;
   transition: outline-color 0.2s ease, background-color 0.2s ease;
   cursor: text;
@@ -2455,31 +2463,26 @@ body.is-visual-editing [data-site]:hover,
 body.is-visual-editing [data-site-multiline]:hover,
 body.is-visual-editing [data-site]:focus,
 body.is-visual-editing [data-site-multiline]:focus {
-  outline: 2px solid var(--oxblood);
+  outline: 1.5px solid var(--oxblood);
   background-color: var(--accent-soft);
 }
 
-body.is-visual-editing .lookbook-hero [data-site],
-body.is-visual-editing .site-footer [data-site],
-body.is-visual-editing .site-footer [data-site-multiline],
-body.is-visual-editing .studio-ribbon [data-site] {
-  outline-color: var(--on-accent-rule);
-}
-
+body.is-visual-editing .lookbook-hero [data-site]:hover,
+body.is-visual-editing .site-footer [data-site]:hover,
+body.is-visual-editing .site-footer [data-site-multiline]:hover,
+body.is-visual-editing .studio-ribbon [data-site]:hover,
 body.is-visual-editing .lookbook-hero [data-site]:focus,
 body.is-visual-editing .site-footer [data-site]:focus,
 body.is-visual-editing .site-footer [data-site-multiline]:focus,
 body.is-visual-editing .studio-ribbon [data-site]:focus {
-  outline-color: var(--white);
-  background-color: rgba(255, 255, 255, 0.12);
+  outline-color: var(--on-accent);
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
 body.is-visual-editing [data-site-image] {
   cursor: pointer;
 }
 
-body.is-visual-editing .hero-edit-media,
-body.is-visual-editing .wardrobe-banner-media,
 body.is-visual-editing .lookbook-hero,
 body.is-visual-editing .studio-media,
 body.is-visual-editing .pillar-image-wrap {
@@ -3714,11 +3717,28 @@ textarea,
   .admin-bar-inner {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.5rem;
+    gap: 0.45rem;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .admin-bar-status {
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .admin-bar-brand {
+    font-size: 0.92rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .admin-pending-pill {
+    margin-left: auto;
+    flex-shrink: 0;
   }
 
   .admin-bar-actions {
@@ -3727,6 +3747,22 @@ textarea,
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 2px;
+    max-width: 100%;
+  }
+
+  .admin-photo-badge {
+    padding: 0.34rem 0.65rem;
+    font-size: 0.6rem;
+    top: 0.75rem;
+    left: 0.75rem;
+  }
+
+  .hero-edit-media .admin-photo-badge,
+  .wardrobe-banner-media .admin-photo-badge,
+  .lookbook-hero .admin-photo-badge {
+    top: 0.75rem;
+    left: auto;
+    right: 0.75rem;
   }
 
   .admin-bar-actions::-webkit-scrollbar {
