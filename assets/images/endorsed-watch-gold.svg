@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Vermeil Rectangular Dress Watch with oxblood strap">
+  <defs>
+    <linearGradient id="bgStone" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5EFE8"/>
+      <stop offset="60%" stop-color="#EAE1D6"/>
+      <stop offset="100%" stop-color="#DFD3C5"/>
+    </linearGradient>
+    <linearGradient id="goldCase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E7CFA1"/>
+      <stop offset="35%" stop-color="#C9A263"/>
+      <stop offset="70%" stop-color="#EBD5AB"/>
+      <stop offset="100%" stop-color="#A88044"/>
+    </linearGradient>
+    <linearGradient id="oxbloodStrap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3B0B11"/>
+      <stop offset="50%" stop-color="#5B1620"/>
+      <stop offset="100%" stop-color="#32090E"/>
+    </linearGradient>
+    <filter id="softDrop" x="-20%" y="-10%" width="140%" height="130%">
+      <feDropShadow dx="10" dy="18" stdDeviation="14" flood-color="#231A17" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="400" height="500" fill="url(#bgStone)"/>
+  <!-- Subtle architectural shadow -->
+  <polygon points="0,330 400,210 400,500 0,500" fill="#D9CCC0" opacity="0.32"/>
+
+  <g filter="url(#softDrop)">
+    <!-- Upper & Lower Oxblood Alligator Straps -->
+    <rect x="164" y="48" width="72" height="132" rx="8" fill="url(#oxbloodStrap)"/>
+    <rect x="164" y="320" width="72" height="132" rx="8" fill="url(#oxbloodStrap)"/>
+    <!-- Subtle stitch lines -->
+    <line x1="173" y1="56" x2="173" y2="174" stroke="#7A2A35" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="227" y1="56" x2="227" y2="174" stroke="#7A2A35" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="173" y1="326" x2="173" y2="444" stroke="#7A2A35" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="227" y1="326" x2="227" y2="444" stroke="#7A2A35" stroke-width="1" stroke-dasharray="4 3"/>
+    <!-- Buckle -->
+    <rect x="176" y="34" width="48" height="18" rx="4" fill="none" stroke="url(#goldCase)" stroke-width="5"/>
+
+    <!-- Lugs & Crown -->
+    <rect x="155" y="164" width="12" height="24" rx="2" fill="url(#goldCase)"/>
+    <rect x="233" y="164" width="12" height="24" rx="2" fill="url(#goldCase)"/>
+    <rect x="155" y="312" width="12" height="24" rx="2" fill="url(#goldCase)"/>
+    <rect x="233" y="312" width="12" height="24" rx="2" fill="url(#goldCase)"/>
+    <rect x="255" y="238" width="10" height="24" rx="3" fill="url(#goldCase)"/>
+    <circle cx="265" cy="250" r="3" fill="#4D1119"/>
+
+    <!-- Rectangular Vermeil Case -->
+    <rect x="142" y="174" width="116" height="152" rx="10" fill="url(#goldCase)"/>
+    <rect x="152" y="184" width="96" height="132" rx="4" fill="#FAF6F0"/>
+    <rect x="161" y="193" width="78" height="114" fill="none" stroke="#C9A263" stroke-width="0.9" opacity="0.6"/>
+
+    <!-- Minimalist Roman Markers -->
+    <g fill="#231A17" font-family="Georgia, serif" font-size="11" text-anchor="middle" opacity="0.88">
+      <text x="200" y="208">XII</text>
+      <text x="200" y="301">VI</text>
+      <text x="171" y="254">IX</text>
+      <text x="229" y="254">III</text>
+    </g>
+    <!-- Delicate ticks -->
+    <g stroke="#231A17" stroke-width="1" opacity="0.45">
+      <line x1="176" y1="199" x2="179" y2="205"/>
+      <line x1="224" y1="199" x2="221" y2="205"/>
+      <line x1="176" y1="301" x2="179" y2="295"/>
+      <line x1="224" y1="301" x2="221" y2="295"/>
+    </g>
+
+    <!-- Maison Signature & Blued Hands -->
+    <text x="200" y="226" text-anchor="middle" font-family="Georgia, serif" font-size="6.5" letter-spacing="2" fill="#4D1119">LÉPINE</text>
+    <line x1="200" y1="250" x2="180" y2="233" stroke="#24304A" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="200" y1="250" x2="223" y2="221" stroke="#24304A" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="200" cy="250" r="3.2" fill="#C9A263"/>
+  </g>
+</svg>

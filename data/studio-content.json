@@ -14,7 +14,7 @@
     "studioHeadline": "Proportion as\nan exact art.",
     "studioProse": "At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch — honouring natural proportion so nothing requires compromise.",
     "footerTagline": "Fashion & Design Studio — Considered Pieces, Perfectly Proportioned.",
-    "footerAddress": "18 Rue Saint-Roch, Studio III\nParis • London • By Appointment\nconcierge@avelle-studio.com"
+    "footerAddress": "18 Rue Saint-Roch, Studio III\nParis • London • By Appointment\ninfo@avellestyle.com"
   },
   "products": [
     {
@@ -116,5 +116,51 @@
       "body": "Rather than stark optical white against flat black, our Autumn / Winter studio palette pairs mineral alabaster and oatmeal stone with deep wine-toned oxblood.\n\nUnder natural afternoon light, matte ribbed cashmere softens structured tailoring; by evening, mulberry silk satin catches warm candlelight with quiet depth. Every piece in the collection is dyed to sit effortlessly beside the others."
     }
   ],
-  "videos": []
+  "videos": [],
+  "endorsed": [
+    {
+      "id": "maison-vermeil-tank",
+      "name": "Vermeil Rectangular Dress Watch",
+      "maker": "Maison Lépine Horlogerie",
+      "type": "watches",
+      "typeLabel": "Suggested Watch",
+      "price": "£480",
+      "image": "./assets/images/endorsed-watch-gold.svg",
+      "note": "Warm 18k champagne vermeil case with an oxblood leather strap—proportioned at 22mm to sit effortlessly beneath tailored blazer cuffs.",
+      "link": ""
+    },
+    {
+      "id": "atelier-28mm-bracelet-watch",
+      "name": "28mm Steel & Rose Link Watch",
+      "maker": "Calibre Geneve",
+      "type": "watches",
+      "typeLabel": "Suggested Watch",
+      "price": "£620",
+      "image": "./assets/images/endorsed-watch-steel.jpg",
+      "note": "Mother-of-pearl dial in a petite 28mm case balanced for slender wrists, pairing cleanly with ivory wool and silk shirting.",
+      "link": ""
+    },
+    {
+      "id": "scottish-merino-cardigan",
+      "name": "Fine-Gauge Merino Layering Cardigan",
+      "maker": "Hawick Knitwear Collective",
+      "type": "clothing",
+      "typeLabel": "Endorsed Clothing",
+      "price": "£165",
+      "image": "./assets/images/cat-knits.jpg",
+      "note": "Deep espresso extra-fine merino spun light enough to drape over our Petite Midi Dress without bulk.",
+      "link": ""
+    },
+    {
+      "id": "camel-wool-silk-cape",
+      "name": "Double-Faced Camel Silk-Wool Cape",
+      "maker": "Atelier Nord",
+      "type": "clothing",
+      "typeLabel": "Endorsed Clothing",
+      "price": "£290",
+      "image": "./assets/images/look-day.jpg",
+      "note": "An unstructured daytime layer in warm stone-camel that frames petite shoulders and transitions seamlessly over wide-leg trousers.",
+      "link": ""
+    }
+  ]
 }

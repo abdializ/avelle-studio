@@ -22,7 +22,7 @@ const DEFAULT_STUDIO_CONTENT = {
       'At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch \u2014 honouring natural proportion so nothing requires compromise.',
     footerTagline: 'Fashion & Design Studio \u2014 Considered Pieces, Perfectly Proportioned.',
     footerAddress:
-      '18 Rue Saint-Roch, Studio III\nParis \u2022 London \u2022 By Appointment\nconcierge@avelle-studio.com'
+      '18 Rue Saint-Roch, Studio III\nParis \u2022 London \u2022 By Appointment\ninfo@avellestyle.com'
   },
   products: [
     {
@@ -132,7 +132,53 @@ const DEFAULT_STUDIO_CONTENT = {
       body: 'Rather than stark optical white against flat black, our Autumn / Winter studio palette pairs mineral alabaster and oatmeal stone with deep wine-toned oxblood.\n\nUnder natural afternoon light, matte ribbed cashmere softens structured tailoring; by evening, mulberry silk satin catches warm candlelight with quiet depth. Every piece in the collection is dyed to sit effortlessly beside the others.'
     }
   ],
-  videos: []
+  videos: [],
+  endorsed: [
+    {
+      id: 'maison-vermeil-tank',
+      name: 'Vermeil Rectangular Dress Watch',
+      maker: 'Maison L\u00e9pine Horlogerie',
+      type: 'watches',
+      typeLabel: 'Suggested Watch',
+      price: '\u00a3480',
+      image: './assets/images/endorsed-watch-gold.svg',
+      note: 'Warm 18k champagne vermeil case with an oxblood leather strap\u2014proportioned at 22mm to sit effortlessly beneath tailored blazer cuffs.',
+      link: ''
+    },
+    {
+      id: 'atelier-28mm-bracelet-watch',
+      name: '28mm Steel & Rose Link Watch',
+      maker: 'Calibre Geneve',
+      type: 'watches',
+      typeLabel: 'Suggested Watch',
+      price: '\u00a3620',
+      image: './assets/images/endorsed-watch-steel.jpg',
+      note: 'Mother-of-pearl dial in a petite 28mm case balanced for slender wrists, pairing cleanly with ivory wool and silk shirting.',
+      link: ''
+    },
+    {
+      id: 'scottish-merino-cardigan',
+      name: 'Fine-Gauge Merino Layering Cardigan',
+      maker: 'Hawick Knitwear Collective',
+      type: 'clothing',
+      typeLabel: 'Endorsed Clothing',
+      price: '\u00a3165',
+      image: './assets/images/cat-knits.jpg',
+      note: 'Deep espresso extra-fine merino spun light enough to drape over our Petite Midi Dress without bulk.',
+      link: ''
+    },
+    {
+      id: 'camel-wool-silk-cape',
+      name: 'Double-Faced Camel Silk-Wool Cape',
+      maker: 'Atelier Nord',
+      type: 'clothing',
+      typeLabel: 'Endorsed Clothing',
+      price: '\u00a3290',
+      image: './assets/images/look-day.jpg',
+      note: 'An unstructured daytime layer in warm stone-camel that frames petite shoulders and transitions seamlessly over wide-leg trousers.',
+      link: ''
+    }
+  ]
 };
 
 const LOOKBOOK_CHAPTERS = {
@@ -160,9 +206,15 @@ const CATEGORY_LABELS = {
   essentials: 'Modern Essentials'
 };
 
+const ENDORSED_LABELS = {
+  watches: 'Suggested Watch',
+  clothing: 'Endorsed Clothing'
+};
+
 // Runtime State
 let studioContent = structuredClone(DEFAULT_STUDIO_CONTENT);
 let activeCategory = 'all';
+let activeEndorsedType = 'all';
 let bag = loadBag();
 let currentProduct = null;
 let selectedSize = 'S P';
@@ -226,6 +278,10 @@ function getVideos() {
   return studioContent.videos || [];
 }
 
+function getEndorsed() {
+  return studioContent.endorsed || [];
+}
+
 // ==========================================================================
 // CONTENT LOADING & RENDERING
 // ==========================================================================
@@ -239,7 +295,8 @@ async function loadStudioContent() {
         site: { ...DEFAULT_STUDIO_CONTENT.site, ...(json.site || {}) },
         products: Array.isArray(json.products) ? json.products : DEFAULT_STUDIO_CONTENT.products,
         posts: Array.isArray(json.posts) ? json.posts : DEFAULT_STUDIO_CONTENT.posts,
-        videos: Array.isArray(json.videos) ? json.videos : []
+        videos: Array.isArray(json.videos) ? json.videos : [],
+        endorsed: Array.isArray(json.endorsed) ? json.endorsed : DEFAULT_STUDIO_CONTENT.endorsed
       };
     }
   } catch {
@@ -398,9 +455,56 @@ function renderVideos() {
     .join('');
 }
 
+function renderEndorsed(type = activeEndorsedType) {
+  activeEndorsedType = type;
+  const grid = document.getElementById('endorsedGrid');
+  const countEl = document.getElementById('endorsedCount');
+  const items = getEndorsed();
+  const filtered = type === 'all' ? items : items.filter((item) => item.type === type);
+
+  countEl.textContent = `${filtered.length} Studio ${filtered.length === 1 ? 'Pick' : 'Picks'}`;
+
+  grid.innerHTML = filtered
+    .map(
+      (item) => `
+      <article class="endorsed-card">
+        <div class="endorsed-media">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+          <span class="endorsed-badge">${escapeHtml(
+            item.typeLabel || ENDORSED_LABELS[item.type] || 'Studio Pick'
+          )}</span>
+        </div>
+        <div class="endorsed-body">
+          <p class="endorsed-maker">${escapeHtml(item.maker || 'Partner House')}</p>
+          <div class="endorsed-title-row">
+            <h3>${escapeHtml(item.name)}</h3>
+            ${item.price ? `<span class="endorsed-price">${escapeHtml(item.price)}</span>` : ''}
+          </div>
+          <p class="endorsed-note">${escapeHtml(item.note || '')}</p>
+          ${
+            item.link
+              ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="endorsed-link">Visit House &rarr;</a>`
+              : `<button type="button" class="endorsed-link" style="background:none;border:none;padding:0;" data-endorsed-inquire="${escapeHtml(
+                  item.name
+                )}">Inquire via Studio &rarr;</button>`
+          }
+        </div>
+      </article>
+    `
+    )
+    .join('');
+
+  document.querySelectorAll('.endorsed-tab').forEach((tab) => {
+    const isActive = tab.dataset.endorsedType === type;
+    tab.classList.toggle('is-active', isActive);
+    tab.setAttribute('aria-selected', String(isActive));
+  });
+}
+
 function renderAllStudioSections() {
   renderSiteCopy();
   renderProducts(activeCategory);
+  renderEndorsed(activeEndorsedType);
   renderPosts();
   renderVideos();
   if (adminSession.verified) {
@@ -899,6 +1003,30 @@ function populateAdminForms() {
         )
         .join('')
     : '<p style="color: var(--muted-ink); font-size: 0.85rem;">No studio videos posted yet.</p>';
+
+  // Render Endorsed List
+  const endorsedList = document.getElementById('adminEndorsedList');
+  const endorsed = getEndorsed();
+  endorsedList.innerHTML = endorsed.length
+    ? endorsed
+        .map(
+          (item, idx) => `
+          <div class="admin-list-row">
+            <div>
+              <strong>${escapeHtml(item.name)}</strong>
+              <small>${escapeHtml(item.maker)} &bull; ${escapeHtml(
+                item.typeLabel || ENDORSED_LABELS[item.type] || ''
+              )}</small>
+            </div>
+            <div class="admin-row-actions">
+              <button type="button" class="admin-mini-btn" data-edit-end="${idx}">Edit</button>
+              <button type="button" class="admin-mini-btn is-danger" data-del-end="${idx}">Delete</button>
+            </div>
+          </div>
+        `
+        )
+        .join('')
+    : '<p style="color: var(--muted-ink); font-size: 0.85rem;">No endorsed items yet.</p>';
 }
 
 function fileToBase64(file) {
@@ -995,6 +1123,9 @@ async function publishToGitHub() {
       studioContent.videos.forEach((vid) => {
         if (vid.videoUrl === upload.previewUrl) vid.videoUrl = upload.publicPath;
       });
+      (studioContent.endorsed || []).forEach((end) => {
+        if (end.image === upload.previewUrl) end.image = upload.publicPath;
+      });
     }
 
     // 2. Commit data/studio-content.json
@@ -1039,6 +1170,19 @@ document.addEventListener('click', (e) => {
 
   const tab = target.closest('.filter-tab');
   if (tab) renderProducts(tab.dataset.category);
+
+  const endorsedTab = target.closest('.endorsed-tab');
+  if (endorsedTab) renderEndorsed(endorsedTab.dataset.endorsedType);
+
+  const endorsedInquire = target.closest('[data-endorsed-inquire]');
+  if (endorsedInquire) {
+    document.getElementById('atelierFeedback').textContent = '';
+    const notesField = document.querySelector('#atelierForm textarea');
+    if (notesField) {
+      notesField.value = `Styling inquiry regarding AVELLE endorsed piece: ${endorsedInquire.dataset.endorsedInquire}`;
+    }
+    openModal(atelierModal);
+  }
 
   const quickView = target.closest('[data-quick-view]');
   if (quickView) openProductModal(quickView.dataset.quickView);
@@ -1091,6 +1235,7 @@ document.addEventListener('click', (e) => {
     const map = {
       copy: 'adminTabCopy',
       products: 'adminTabProducts',
+      endorsed: 'adminTabEndorsed',
       posts: 'adminTabPosts',
       videos: 'adminTabVideos'
     };
@@ -1152,6 +1297,30 @@ document.addEventListener('click', (e) => {
   const delVid = target.closest('[data-del-vid]');
   if (delVid && adminSession.verified) {
     studioContent.videos.splice(Number(delVid.dataset.delVid), 1);
+    markDraftDirty();
+  }
+
+  // Admin Edit/Delete Endorsed Item
+  const editEnd = target.closest('[data-edit-end]');
+  if (editEnd && adminSession.verified) {
+    const idx = Number(editEnd.dataset.editEnd);
+    const item = (studioContent.endorsed || [])[idx];
+    if (item) {
+      document.getElementById('endEditIndex').value = String(idx);
+      document.getElementById('endFormHeading').textContent = `Editing: ${item.name}`;
+      document.getElementById('endNameInput').value = item.name;
+      document.getElementById('endTypeInput').value = item.type || 'watches';
+      document.getElementById('endMakerInput').value = item.maker || '';
+      document.getElementById('endPriceInput').value = item.price || '';
+      document.getElementById('endNoteInput').value = item.note || '';
+      document.getElementById('endLinkInput').value = item.link || '';
+      document.getElementById('endImageUrl').value = item.image || '';
+    }
+  }
+
+  const delEnd = target.closest('[data-del-end]');
+  if (delEnd && adminSession.verified) {
+    studioContent.endorsed.splice(Number(delEnd.dataset.delEnd), 1);
     markDraftDirty();
   }
 });
@@ -1280,6 +1449,56 @@ document.getElementById('adminPostForm').addEventListener('submit', async (e) =>
   markDraftDirty();
   adminPublishFeedback.textContent = 'Journal post saved to draft. Publish to push live.';
 });
+
+document.getElementById('adminEndorsedForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!adminSession.verified) return;
+
+  if (!Array.isArray(studioContent.endorsed)) studioContent.endorsed = [];
+  const editIdx = Number(document.getElementById('endEditIndex').value);
+  const name = document.getElementById('endNameInput').value.trim();
+  const type = document.getElementById('endTypeInput').value;
+  const fileInput = document.getElementById('endImageFile');
+  let image =
+    document.getElementById('endImageUrl').value.trim() ||
+    (type === 'watches'
+      ? './assets/images/endorsed-watch-gold.svg'
+      : './assets/images/cat-knits.jpg');
+
+  if (fileInput.files && fileInput.files[0]) {
+    const staged = await stageMediaUpload(fileInput.files[0], 'endorsed');
+    image = staged.previewUrl;
+  }
+
+  const itemObj = {
+    id: editIdx >= 0 ? studioContent.endorsed[editIdx].id : `${slugify(name)}-${Date.now().toString(36)}`,
+    name,
+    maker: document.getElementById('endMakerInput').value.trim() || 'Partner House',
+    type,
+    typeLabel: ENDORSED_LABELS[type] || 'Studio Pick',
+    price: document.getElementById('endPriceInput').value.trim(),
+    image,
+    note: document.getElementById('endNoteInput').value.trim(),
+    link: document.getElementById('endLinkInput').value.trim()
+  };
+
+  if (editIdx >= 0 && studioContent.endorsed[editIdx]) {
+    studioContent.endorsed[editIdx] = itemObj;
+  } else {
+    studioContent.endorsed.unshift(itemObj);
+  }
+
+  resetEndorsedForm();
+  markDraftDirty();
+  adminPublishFeedback.textContent = 'Endorsed piece saved to draft. Publish to push live.';
+});
+
+function resetEndorsedForm() {
+  document.getElementById('adminEndorsedForm').reset();
+  document.getElementById('endEditIndex').value = '-1';
+  document.getElementById('endFormHeading').textContent = 'Add Endorsed Watch or Clothing';
+}
+document.getElementById('endResetBtn').addEventListener('click', resetEndorsedForm);
 
 function resetPostForm() {
   document.getElementById('adminPostForm').reset();

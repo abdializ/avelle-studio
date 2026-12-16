@@ -63,7 +63,7 @@
       <div class="container nav-links">
         <a href="#the-edit" class="nav-link">The Edit</a>
         <a href="#wardrobe" class="nav-link">Clothing</a>
-        <a href="#petite-fit" class="nav-link">Petite Fit</a>
+        <a href="#endorsed" class="nav-link">Endorsed</a>
         <a href="#lookbook" class="nav-link">Lookbook</a>
         <a href="#journal" class="nav-link">Journal &amp; Film</a>
         <a href="#studio" class="nav-link">Design Studio</a>
@@ -81,6 +81,7 @@
     <nav class="mobile-nav-list">
       <a href="#the-edit" class="mobile-nav-link">The Edit</a>
       <a href="#wardrobe" class="mobile-nav-link">The Petite Wardrobe</a>
+      <a href="#endorsed" class="mobile-nav-link">Endorsed by AVELLE</a>
       <a href="#lookbook" class="mobile-nav-link">Seasonal Lookbook</a>
       <a href="#journal" class="mobile-nav-link">Journal &amp; Studio Films</a>
       <a href="#petite-fit" class="mobile-nav-link">Petite Fit Architecture</a>
@@ -182,6 +183,34 @@
 
         <div class="product-grid" id="productGrid">
           <!-- Populated dynamically from app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4B: ENDORSED & SUGGESTED BY AVELLE -->
+    <section class="section endorsed-section" id="endorsed">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="eyebrow">CURATED COMPANIONS</p>
+            <h2 class="display-md">Endorsed &amp; Suggested<br />by AVELLE</h2>
+          </div>
+          <p class="section-header-note">
+            Watches, fine timepieces, and companion clothing from independent houses our studio recommends to pair with your wardrobe.
+          </p>
+        </div>
+
+        <div class="collection-toolbar endorsed-toolbar">
+          <div class="filter-tabs" role="tablist" aria-label="Filter endorsed items">
+            <button class="endorsed-tab is-active" data-endorsed-type="all" role="tab" aria-selected="true">All Suggestions</button>
+            <button class="endorsed-tab" data-endorsed-type="watches" role="tab" aria-selected="false">Watches &amp; Timepieces</button>
+            <button class="endorsed-tab" data-endorsed-type="clothing" role="tab" aria-selected="false">Companion Clothing</button>
+          </div>
+          <p class="collection-count" id="endorsedCount">4 Studio Picks</p>
+        </div>
+
+        <div class="endorsed-grid" id="endorsedGrid">
+          <!-- Populated dynamically from studio-content.json -->
         </div>
       </div>
     </section>
@@ -337,6 +366,7 @@
         <ul>
           <li><a href="#the-edit">The Avelle Edit</a></li>
           <li><a href="#wardrobe">The Petite Wardrobe</a></li>
+          <li><a href="#endorsed">Endorsed by AVELLE</a></li>
           <li><a href="#lookbook">Seasonal Lookbook</a></li>
           <li><a href="#journal">Journal &amp; Films</a></li>
         </ul>
@@ -355,8 +385,9 @@
         <p class="footer-address" data-site-multiline="footerAddress">
           18 Rue Saint-Roch, Studio III<br />
           Paris &bull; London &bull; By Appointment<br />
-          concierge@avelle-studio.com
+          info@avellestyle.com
         </p>
+        <a href="mailto:info@avellestyle.com" class="footer-mailto">info@avellestyle.com</a>
       </div>
     </div>
 
@@ -446,7 +477,7 @@
       <p class="eyebrow">PRIVATE CONSULTATION</p>
       <h3 class="display-md" id="atTitle">Book an Atelier Fitting</h3>
       <p class="atelier-modal-lead">
-        Meet with our design studio team for bespoke petite proportioning, seasonal wardrobe curation, or bridal and evening tailoring.
+        Meet with our design studio team for bespoke petite proportioning, seasonal wardrobe curation, or bridal and evening tailoring &mdash; or email <a href="mailto:info@avellestyle.com" style="color: var(--oxblood); text-decoration: underline;">info@avellestyle.com</a>.
       </p>
       <form id="atelierForm" class="atelier-form">
         <div class="form-row">
@@ -561,7 +592,8 @@
     <div class="admin-tabs" role="tablist">
       <button type="button" class="admin-tab is-active" data-admin-tab="copy">Site Copy</button>
       <button type="button" class="admin-tab" data-admin-tab="products">Clothing</button>
-      <button type="button" class="admin-tab" data-admin-tab="posts">Write Posts</button>
+      <button type="button" class="admin-tab" data-admin-tab="endorsed">Endorsed</button>
+      <button type="button" class="admin-tab" data-admin-tab="posts">Posts</button>
       <button type="button" class="admin-tab" data-admin-tab="videos">Videos</button>
     </div>
 
@@ -663,6 +695,52 @@
         <div class="admin-list-wrap">
           <h4 class="admin-subheading">Current Wardrobe Pieces</h4>
           <div id="adminProductList" class="admin-item-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: ENDORSED & SUGGESTED -->
+      <div class="admin-tab-pane" id="adminTabEndorsed">
+        <form id="adminEndorsedForm" class="admin-form">
+          <input type="hidden" id="endEditIndex" value="-1" />
+          <h4 class="admin-subheading" id="endFormHeading">Add Endorsed Watch or Clothing</h4>
+          <div class="form-row">
+            <label>Item Name
+              <input type="text" id="endNameInput" required placeholder="Vermeil Dress Watch" />
+            </label>
+            <label>Category
+              <select id="endTypeInput">
+                <option value="watches">Watches &amp; Timepieces</option>
+                <option value="clothing">Companion Clothing</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label>House / Maker
+              <input type="text" id="endMakerInput" required placeholder="Maison Lépine" />
+            </label>
+            <label>Price Label
+              <input type="text" id="endPriceInput" placeholder="&pound;480" />
+            </label>
+          </div>
+          <label>AVELLE Styling Note
+            <textarea id="endNoteInput" rows="2" required placeholder="Why AVELLE recommends this piece..."></textarea>
+          </label>
+          <label>External Link (optional)
+            <input type="url" id="endLinkInput" placeholder="https://..." />
+          </label>
+          <label>Photo (Upload file or paste URL)
+            <input type="file" id="endImageFile" accept="image/*" />
+            <input type="text" id="endImageUrl" placeholder="./assets/images/endorsed-watch-gold.svg" />
+          </label>
+          <div class="admin-form-btn-row">
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Save Endorsed Item</button>
+            <button type="button" class="btn btn-ghost" id="endResetBtn">Clear</button>
+          </div>
+        </form>
+
+        <div class="admin-list-wrap">
+          <h4 class="admin-subheading">Current Endorsed Selections</h4>
+          <div id="adminEndorsedList" class="admin-item-list"></div>
         </div>
       </div>
 
