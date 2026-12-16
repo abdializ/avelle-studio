@@ -98,6 +98,7 @@
       <div class="hero-edit-media">
         <img src="./assets/images/hero-edit.jpg" data-site-image="heroEdit" alt="Model wearing oxblood ribbed knit turtleneck and cream pleated tailored trousers" />
         <div class="hero-edit-gradient" aria-hidden="true"></div>
+        <button type="button" class="admin-photo-badge" data-swap-site-image="heroEdit" hidden>Change Hero Photo</button>
       </div>
       <div class="container hero-edit-content">
         <div class="hero-edit-copy reveal">
@@ -121,9 +122,10 @@
           <article class="pillar-card reveal" data-filter="knitwear">
             <div class="pillar-image-wrap">
               <img src="./assets/images/cat-knits.jpg" data-site-image="pillarKnits" alt="Woman in oatmeal textured cashmere knit sweater" loading="lazy" />
+              <button type="button" class="admin-photo-badge" data-swap-site-image="pillarKnits" hidden>Change Photo</button>
             </div>
             <button class="pillar-link" type="button" data-filter-trigger="knitwear">
-              <span>Refined Knits</span>
+              <span data-site="pillarKnitsLabel">Refined Knits</span>
               <span class="arrow" aria-hidden="true">&rarr;</span>
             </button>
           </article>
@@ -131,9 +133,10 @@
           <article class="pillar-card reveal" data-filter="essentials">
             <div class="pillar-image-wrap">
               <img src="./assets/images/cat-essentials.jpg" data-site-image="pillarEssentials" alt="Woman wearing deep oxblood silk-cotton button-down shirt" loading="lazy" />
+              <button type="button" class="admin-photo-badge" data-swap-site-image="pillarEssentials" hidden>Change Photo</button>
             </div>
             <button class="pillar-link" type="button" data-filter-trigger="essentials">
-              <span>Modern Essentials</span>
+              <span data-site="pillarEssentialsLabel">Modern Essentials</span>
               <span class="arrow" aria-hidden="true">&rarr;</span>
             </button>
           </article>
@@ -141,9 +144,10 @@
           <article class="pillar-card reveal" data-filter="tailoring">
             <div class="pillar-image-wrap">
               <img src="./assets/images/cat-tailoring.jpg" data-site-image="pillarTailoring" alt="Woman in ivory tailored blazer over espresso top" loading="lazy" />
+              <button type="button" class="admin-photo-badge" data-swap-site-image="pillarTailoring" hidden>Change Photo</button>
             </div>
             <button class="pillar-link" type="button" data-filter-trigger="tailoring">
-              <span>Petite Tailoring</span>
+              <span data-site="pillarTailoringLabel">Petite Tailoring</span>
               <span class="arrow" aria-hidden="true">&rarr;</span>
             </button>
           </article>
@@ -157,6 +161,7 @@
         <div class="wardrobe-banner-media">
           <img src="./assets/images/hero-wardrobe.jpg" data-site-image="wardrobeBanner" alt="Model seated in cream tailored blazer on oxblood velvet chair" loading="lazy" />
           <div class="wardrobe-banner-fade" aria-hidden="true"></div>
+          <button type="button" class="admin-photo-badge" data-swap-site-image="wardrobeBanner" hidden>Change Banner Photo</button>
         </div>
         <div class="container wardrobe-banner-content">
           <div class="wardrobe-banner-copy reveal">
@@ -192,10 +197,10 @@
       <div class="container">
         <div class="section-header-row">
           <div>
-            <p class="eyebrow">CURATED COMPANIONS</p>
-            <h2 class="display-md">Endorsed &amp; Suggested<br />by AVELLE</h2>
+            <p class="eyebrow" data-site="endorsedEyebrow">CURATED COMPANIONS</p>
+            <h2 class="display-md" data-site-multiline="endorsedTitle">Endorsed &amp; Suggested<br />by AVELLE</h2>
           </div>
-          <p class="section-header-note">
+          <p class="section-header-note" data-site="endorsedNote">
             Watches, fine timepieces, and companion clothing from independent houses our studio recommends to pair with your wardrobe.
           </p>
         </div>
@@ -220,6 +225,7 @@
       <div class="lookbook-hero">
         <img src="./assets/images/hero-lookbook.jpg" data-site-image="lookbookHero" alt="Model in deep burgundy satin dress with cream wool overcoat draped over shoulders" loading="lazy" />
         <div class="lookbook-scrim" aria-hidden="true"></div>
+        <button type="button" class="admin-photo-badge" data-swap-site-image="lookbookHero" hidden>Change Lookbook Photo</button>
         <div class="container lookbook-hero-content">
           <div class="lookbook-copy reveal">
             <p class="eyebrow eyebrow-light" data-site="lookbookEyebrow">THE SEASONAL</p>
@@ -237,20 +243,22 @@
       <div class="container lookbook-split-wrap">
         <div class="lookbook-split-grid">
           <article class="look-card reveal" data-look="day">
-            <img src="./assets/images/look-day.jpg" alt="Day look featuring camel trench coat over ivory ribbed knit" loading="lazy" />
+            <img src="./assets/images/look-day.jpg" data-site-image="dayLook" alt="Day look featuring camel trench coat over ivory ribbed knit" loading="lazy" />
             <div class="look-card-overlay" aria-hidden="true"></div>
+            <button type="button" class="admin-photo-badge" data-swap-site-image="dayLook" hidden>Change Photo</button>
             <div class="look-card-caption">
-              <span class="look-meta">CHAPTER I &bull; 09:00 &ndash; 17:00</span>
-              <span class="look-title">Day Looks <span class="arrow">&rarr;</span></span>
+              <span class="look-meta" data-site="dayLookMeta">CHAPTER I &bull; 09:00 &ndash; 17:00</span>
+              <span class="look-title"><span data-site="dayLookTitle">Day Looks</span> <span class="arrow">&rarr;</span></span>
             </div>
           </article>
 
           <article class="look-card reveal" data-look="evening">
-            <img src="./assets/images/look-evening.jpg" alt="Evening look featuring deep oxblood satin cowl slip dress" loading="lazy" />
+            <img src="./assets/images/look-evening.jpg" data-site-image="eveningLook" alt="Evening look featuring deep oxblood satin cowl slip dress" loading="lazy" />
             <div class="look-card-overlay" aria-hidden="true"></div>
+            <button type="button" class="admin-photo-badge" data-swap-site-image="eveningLook" hidden>Change Photo</button>
             <div class="look-card-caption">
-              <span class="look-meta">CHAPTER II &bull; 19:00 &ndash; LATE</span>
-              <span class="look-title">Evening Looks <span class="arrow">&rarr;</span></span>
+              <span class="look-meta" data-site="eveningLookMeta">CHAPTER II &bull; 19:00 &ndash; LATE</span>
+              <span class="look-title"><span data-site="eveningLookTitle">Evening Looks</span> <span class="arrow">&rarr;</span></span>
             </div>
           </article>
         </div>
@@ -263,6 +271,7 @@
         <div class="studio-grid" id="studio">
           <div class="studio-media reveal">
             <img src="./assets/images/atelier-studio.jpg" data-site-image="studioAtelier" alt="AVELLE Parisian design atelier table with silk swatches, patterns, and draped burgundy wool form" loading="lazy" />
+            <button type="button" class="admin-photo-badge" data-swap-site-image="studioAtelier" hidden>Change Studio Photo</button>
             <div class="studio-badge">
               <span>ATELIER EDITION</span>
               <strong>5&prime;0&Prime; &ndash; 5&prime;4&Prime; CALIBRATION</strong>
@@ -314,10 +323,10 @@
       <div class="container">
         <div class="section-header-row">
           <div>
-            <p class="eyebrow">ATELIER DISPATCH</p>
-            <h2 class="display-md">Journal &amp; Studio Films</h2>
+            <p class="eyebrow" data-site="journalEyebrow">ATELIER DISPATCH</p>
+            <h2 class="display-md" data-site="journalTitle">Journal &amp; Studio Films</h2>
           </div>
-          <p class="section-header-note">Essays on proportion, fabric provenance, and seasonal runway motion.</p>
+          <p class="section-header-note" data-site="journalNote">Essays on proportion, fabric provenance, and seasonal runway motion.</p>
         </div>
 
         <div class="journal-grid" id="journalGrid">
@@ -569,39 +578,51 @@
     <div class="container admin-bar-inner">
       <div class="admin-bar-status">
         <span class="admin-dot" aria-hidden="true"></span>
-        <span class="admin-bar-brand">AVELLE ATELIER</span>
-        <span class="admin-bar-user" id="adminUserHandle">@admin</span>
-        <span class="admin-pending-pill" id="adminPendingPill">All Changes Saved</span>
+        <span class="admin-bar-brand">AVELLE STAFF STUDIO</span>
+        <span class="admin-pending-pill" id="adminPendingPill">All Changes Live</span>
       </div>
       <div class="admin-bar-actions">
-        <button type="button" class="admin-bar-btn is-active" id="toggleInlineEditBtn" title="Click any text or photo on the page to edit it">Visual Edit: On</button>
+        <button type="button" class="admin-bar-btn is-active" id="toggleInlineEditBtn" title="Click any text or photo on the page to edit it">Editing: On</button>
         <button type="button" class="admin-bar-btn" id="quickAddClothingBtn">+ Clothing</button>
         <button type="button" class="admin-bar-btn" id="quickAddEndorsedBtn">+ Endorsed</button>
         <button type="button" class="admin-bar-btn" id="quickAddPostBtn">+ Write Post</button>
         <button type="button" class="admin-bar-btn" id="quickAddVideoBtn">+ Post Video</button>
-        <button type="button" class="admin-bar-btn" id="openAdminPanelBtn">All Items</button>
-        <button type="button" class="btn btn-sm btn-primary-light" id="publishLiveBtn">Publish Live</button>
+        <button type="button" class="admin-bar-btn" id="openAdminPanelBtn">Studio Manager</button>
+        <button type="button" class="btn btn-sm btn-primary-light" id="publishLiveBtn">Save &amp; Publish Live</button>
         <button type="button" class="admin-signout-btn" id="adminSignOutBtn">Sign Out</button>
       </div>
     </div>
   </div>
 
-  <!-- VISUAL IMAGE SWAPPER MODAL (Click any hero/banner image in Visual Edit mode) -->
+  <!-- STUDIO TOAST FEEDBACK -->
+  <div class="studio-toast" id="studioToast" role="status" aria-live="polite" hidden></div>
+
+  <!-- VISUAL PHOTO SWAPPER MODAL (Click ANY photo on the page in Editing mode) -->
   <div class="modal-backdrop" id="imageSwapModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="imgSwapTitle">
-    <div class="modal-card atelier-modal-card">
+    <div class="modal-card atelier-modal-card admin-swap-card">
       <button class="modal-close" id="closeImageSwapModal" aria-label="Close photo editor">&times;</button>
-      <p class="eyebrow">VISUAL STUDIO EDITOR</p>
-      <h3 class="display-md" id="imgSwapTitle">Replace Section Photo</h3>
-      <p class="atelier-modal-lead">Upload a new editorial photograph from your computer or paste an image link.</p>
+      <p class="eyebrow">AVELLE PHOTO STUDIO</p>
+      <h3 class="display-md" id="imgSwapTitle">Change This Photo</h3>
+      <p class="atelier-modal-lead">Choose a photo from your computer or drag and drop one below. No code needed.</p>
       <form id="imageSwapForm" class="atelier-form">
+        <input type="hidden" id="imgSwapTargetType" value="site" />
         <input type="hidden" id="imgSwapKey" />
-        <label>Upload New Photo
-          <input type="file" id="imgSwapFile" accept="image/*" />
-        </label>
-        <label>Or Paste Image Link
-          <input type="text" id="imgSwapUrl" placeholder="https://... or ./assets/images/..." />
-        </label>
-        <button type="submit" class="btn btn-primary btn-full">Update Photo</button>
+        <div class="swap-preview-grid">
+          <div class="swap-preview-box">
+            <img id="imgSwapPreview" src="" alt="Current photo preview" />
+          </div>
+          <label class="dropzone-box" id="imgSwapDropzone">
+            <input type="file" id="imgSwapFile" accept="image/*" class="sr-only" />
+            <span class="dropzone-title">Click to choose a new photo</span>
+            <span class="dropzone-sub">or drag &amp; drop a JPG / PNG here</span>
+            <span class="dropzone-filename" id="imgSwapFilename"></span>
+          </label>
+        </div>
+        <details class="admin-token-help" style="margin-top: 0;">
+          <summary>Or use a photo link instead</summary>
+          <input type="text" id="imgSwapUrl" placeholder="Paste image link (https://...)" style="margin-top: 0.65rem; width: 100%;" />
+        </details>
+        <button type="submit" class="btn btn-primary btn-full">Use This Photo</button>
       </form>
     </div>
   </div>

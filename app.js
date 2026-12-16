@@ -16,6 +16,20 @@ const DEFAULT_STUDIO_CONTENT = {
     lookbookHeadline: 'Lookbook',
     lookbookLead:
       'From sunlit boulevards to candlelit salons \u2014 silhouettes balanced for effortless movement and quiet presence.',
+    pillarKnitsLabel: 'Refined Knits',
+    pillarEssentialsLabel: 'Modern Essentials',
+    pillarTailoringLabel: 'Petite Tailoring',
+    endorsedEyebrow: 'CURATED COMPANIONS',
+    endorsedTitle: 'Endorsed & Suggested\nby AVELLE',
+    endorsedNote:
+      'Watches, fine timepieces, and companion clothing from independent houses our studio recommends to pair with your wardrobe.',
+    dayLookMeta: 'CHAPTER I \u2022 09:00 \u2013 17:00',
+    dayLookTitle: 'Day Looks',
+    eveningLookMeta: 'CHAPTER II \u2022 19:00 \u2013 LATE',
+    eveningLookTitle: 'Evening Looks',
+    journalEyebrow: 'ATELIER DISPATCH',
+    journalTitle: 'Journal & Studio Films',
+    journalNote: 'Essays on proportion, fabric provenance, and seasonal runway motion.',
     studioEyebrow: 'FASHION & DESIGN STUDIO',
     studioHeadline: 'Proportion as\nan exact art.',
     studioProse:
@@ -30,6 +44,8 @@ const DEFAULT_STUDIO_CONTENT = {
       pillarTailoring: './assets/images/cat-tailoring.jpg',
       wardrobeBanner: './assets/images/hero-wardrobe.jpg',
       lookbookHero: './assets/images/hero-lookbook.jpg',
+      dayLook: './assets/images/look-day.jpg',
+      eveningLook: './assets/images/look-evening.jpg',
       studioAtelier: './assets/images/atelier-studio.jpg'
     }
   },
@@ -374,10 +390,11 @@ function renderProducts(category = activeCategory) {
         return `
       <article class="product-card" data-product-id="${escapeHtml(item.id)}">
         <div class="product-media">
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" data-swap-item="product:${realIdx}" loading="lazy" />
           ${
             adminSession.verified
-              ? `<div class="admin-inline-card-bar">
+              ? `<button type="button" class="admin-photo-badge" data-swap-item="product:${realIdx}">Change Photo</button>
+                 <div class="admin-inline-card-bar">
                   <button type="button" class="admin-inline-pill" data-inline-edit-prod="${realIdx}">Edit</button>
                   <button type="button" class="admin-inline-pill" data-del-prod="${realIdx}">Remove</button>
                 </div>`
@@ -418,11 +435,22 @@ function renderPosts() {
 
   journalGrid.innerHTML = posts
     .map(
-      (post) => `
+      (post, idx) => `
       <article class="journal-card" data-post-id="${escapeHtml(post.id)}">
         ${
           post.coverImage
-            ? `<div class="journal-card-media"><img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.title)}" loading="lazy" /></div>`
+            ? `<div class="journal-card-media" style="position:relative;">
+                <img src="${escapeHtml(post.coverImage)}" alt="${escapeHtml(post.title)}" data-swap-item="post:${idx}" loading="lazy" />
+                ${
+                  adminSession.verified
+                    ? `<button type="button" class="admin-photo-badge" data-swap-item="post:${idx}">Change Photo</button>
+                       <div class="admin-inline-card-bar">
+                         <button type="button" class="admin-inline-pill" data-inline-edit-post="${idx}">Edit</button>
+                         <button type="button" class="admin-inline-pill" data-del-post="${idx}">Remove</button>
+                       </div>`
+                    : ''
+                }
+              </div>`
             : ''
         }
         <div class="journal-card-body">
@@ -508,13 +536,14 @@ function renderEndorsed(type = activeEndorsedType) {
       return `
       <article class="endorsed-card">
         <div class="endorsed-media">
-          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" />
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" data-swap-item="endorsed:${realIdx}" loading="lazy" />
           <span class="endorsed-badge">${escapeHtml(
             item.typeLabel || ENDORSED_LABELS[item.type] || 'Studio Pick'
           )}</span>
           ${
             adminSession.verified
-              ? `<div class="admin-inline-card-bar">
+              ? `<button type="button" class="admin-photo-badge" style="top: auto; bottom: 0.75rem;" data-swap-item="endorsed:${realIdx}">Change Photo</button>
+                 <div class="admin-inline-card-bar">
                   <button type="button" class="admin-inline-pill" data-inline-edit-end="${realIdx}">Edit</button>
                   <button type="button" class="admin-inline-pill" data-del-end="${realIdx}">Remove</button>
                 </div>`
@@ -936,7 +965,6 @@ function clearAdminSession() {
 
 function activateAdminUI() {
   if (!adminSession.verified) return;
-  document.getElementById('adminUserHandle').textContent = `@${adminSession.login}`;
   adminBar.hidden = false;
   visualEditEnabled = true;
   updateVisualEditButton();
@@ -949,7 +977,19 @@ function updateVisualEditButton() {
   const btn = document.getElementById('toggleInlineEditBtn');
   if (!btn) return;
   btn.classList.toggle('is-active', visualEditEnabled);
-  btn.textContent = visualEditEnabled ? 'Visual Edit: On' : 'Visual Edit: Off';
+  btn.textContent = visualEditEnabled ? 'Editing: On' : 'Preview Site';
+}
+
+let toastTimer = null;
+function showStudioToast(msg) {
+  const toast = document.getElementById('studioToast');
+  if (!toast) return;
+  toast.textContent = msg;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 3400);
 }
 
 function syncVisualEditableState() {
@@ -975,11 +1015,11 @@ function openAdminTab(tabKey) {
 
 function updatePendingStatus() {
   if (!hasUnpublishedDraft && pendingUploads.length === 0) {
-    adminPendingPill.textContent = 'Synced';
+    adminPendingPill.textContent = 'All Changes Live';
   } else {
     const mediaCount = pendingUploads.length;
     adminPendingPill.textContent =
-      mediaCount > 0 ? `Draft (${mediaCount} media queued)` : 'Draft (unpublished)';
+      mediaCount > 0 ? `Unsaved (${mediaCount} new files)` : 'Unsaved Changes';
   }
 }
 
@@ -1259,17 +1299,42 @@ document.addEventListener('click', (e) => {
     }
   }
 
-  // Click any section photo in Visual Edit mode to swap it without code
+  // Click any section photo or card photo in Editing mode to swap it without code
+  const swapSiteBtn = target.closest('[data-swap-site-image]');
   const siteImgTarget = target.closest('[data-site-image]');
-  if (siteImgTarget && adminSession.verified && visualEditEnabled) {
+  if ((swapSiteBtn || siteImgTarget) && adminSession.verified && visualEditEnabled) {
     e.preventDefault();
     e.stopPropagation();
-    const key = siteImgTarget.dataset.siteImage;
-    document.getElementById('imgSwapKey').value = key;
-    document.getElementById('imgSwapUrl').value =
-      (studioContent.site.images && studioContent.site.images[key]) || '';
-    document.getElementById('imgSwapFile').value = '';
-    openModal(document.getElementById('imageSwapModal'));
+    const key = swapSiteBtn ? swapSiteBtn.dataset.swapSiteImage : siteImgTarget.dataset.siteImage;
+    const currentSrc = (studioContent.site.images && studioContent.site.images[key]) || '';
+    openPhotoSwapper('site', key, currentSrc, 'Change Section Photo');
+    return;
+  }
+
+  const swapItemTarget = target.closest('[data-swap-item]');
+  if (swapItemTarget && adminSession.verified && visualEditEnabled) {
+    e.preventDefault();
+    e.stopPropagation();
+    const [itemType, idxStr] = swapItemTarget.dataset.swapItem.split(':');
+    const idx = Number(idxStr);
+    if (itemType === 'product' && studioContent.products[idx]) {
+      openPhotoSwapper('product', idxStr, studioContent.products[idx].image, `Change Photo — ${studioContent.products[idx].name}`);
+    } else if (itemType === 'endorsed' && studioContent.endorsed[idx]) {
+      openPhotoSwapper('endorsed', idxStr, studioContent.endorsed[idx].image, `Change Photo — ${studioContent.endorsed[idx].name}`);
+    } else if (itemType === 'post' && studioContent.posts[idx]) {
+      openPhotoSwapper('post', idxStr, studioContent.posts[idx].coverImage, `Change Cover — ${studioContent.posts[idx].title}`);
+    }
+    return;
+  }
+
+  const inlineEditPost = target.closest('[data-inline-edit-post]');
+  if (inlineEditPost && adminSession.verified) {
+    e.preventDefault();
+    e.stopPropagation();
+    openAdminTab('posts');
+    const idx = Number(inlineEditPost.dataset.inlineEditPost);
+    const btn = document.querySelector(`[data-edit-post="${idx}"]`);
+    if (btn) btn.click();
     return;
   }
 
@@ -1332,7 +1397,9 @@ document.addEventListener('click', (e) => {
   if (removeBtn) removeBagItem(Number(removeBtn.dataset.removeIdx));
 
   const lookCard = target.closest('[data-look]');
-  if (lookCard) openLookbookModal(lookCard.dataset.look);
+  if (lookCard && !(adminSession.verified && visualEditEnabled)) {
+    openLookbookModal(lookCard.dataset.look);
+  }
 
   const lbAdd = target.closest('[data-lb-add]');
   if (lbAdd) {
@@ -1347,7 +1414,9 @@ document.addEventListener('click', (e) => {
   }
 
   const postCard = target.closest('[data-post-id]');
-  if (postCard) openJournalModal(postCard.dataset.postId);
+  if (postCard && !target.closest('.admin-inline-card-bar') && !target.closest('[data-swap-item]')) {
+    openJournalModal(postCard.dataset.postId);
+  }
 
   // Admin Tabs
   const adminTab = target.closest('.admin-tab');
@@ -1683,6 +1752,7 @@ document.addEventListener(
       if (studioContent.site[key] !== val) {
         studioContent.site[key] = val;
         markDraftDirty();
+        showStudioToast('Text updated — click "Save & Publish Live" when finished.');
       }
     } else if (el.dataset.siteMultiline) {
       const key = el.dataset.siteMultiline;
@@ -1690,32 +1760,113 @@ document.addEventListener(
       if (studioContent.site[key] !== val) {
         studioContent.site[key] = val;
         markDraftDirty();
+        showStudioToast('Text updated — click "Save & Publish Live" when finished.');
       }
     }
   },
   true
 );
 
-// Image Swapper Form
+// Visual Photo Swapper (Click ANY image -> live preview -> Use This Photo)
 const imageSwapModal = document.getElementById('imageSwapModal');
+const imgSwapFileInput = document.getElementById('imgSwapFile');
+const imgSwapDropzone = document.getElementById('imgSwapDropzone');
+const imgSwapPreview = document.getElementById('imgSwapPreview');
+const imgSwapFilename = document.getElementById('imgSwapFilename');
+let stagedSwapFile = null;
+
+function openPhotoSwapper(targetType, keyOrIndex, currentSrc, title) {
+  stagedSwapFile = null;
+  document.getElementById('imgSwapTargetType').value = targetType;
+  document.getElementById('imgSwapKey').value = String(keyOrIndex);
+  document.getElementById('imgSwapTitle').textContent = title || 'Change This Photo';
+  document.getElementById('imgSwapUrl').value = currentSrc || '';
+  imgSwapPreview.src = currentSrc || './assets/images/hero-edit.jpg';
+  imgSwapFileInput.value = '';
+  imgSwapFilename.textContent = '';
+  openModal(imageSwapModal);
+}
+
+function previewSelectedPhoto(file) {
+  if (!file) return;
+  stagedSwapFile = file;
+  imgSwapFilename.textContent = file.name;
+  const reader = new FileReader();
+  reader.onload = () => {
+    imgSwapPreview.src = String(reader.result || '');
+  };
+  reader.readAsDataURL(file);
+}
+
+imgSwapFileInput.addEventListener('change', (e) => {
+  if (e.target.files && e.target.files[0]) {
+    previewSelectedPhoto(e.target.files[0]);
+  }
+});
+
+['dragenter', 'dragover'].forEach((evtName) => {
+  imgSwapDropzone.addEventListener(evtName, (e) => {
+    e.preventDefault();
+    imgSwapDropzone.classList.add('is-dragover');
+  });
+});
+
+['dragleave', 'drop'].forEach((evtName) => {
+  imgSwapDropzone.addEventListener(evtName, (e) => {
+    e.preventDefault();
+    imgSwapDropzone.classList.remove('is-dragover');
+  });
+});
+
+imgSwapDropzone.addEventListener('drop', (e) => {
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file && file.type.startsWith('image/')) {
+    previewSelectedPhoto(file);
+  }
+});
+
+document.getElementById('imgSwapUrl').addEventListener('input', (e) => {
+  const val = e.target.value.trim();
+  if (val) {
+    stagedSwapFile = null;
+    imgSwapPreview.src = val;
+  }
+});
+
 document.getElementById('closeImageSwapModal').addEventListener('click', () => closeModal(imageSwapModal));
 document.getElementById('imageSwapForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!adminSession.verified) return;
+
+  const targetType = document.getElementById('imgSwapTargetType').value;
   const key = document.getElementById('imgSwapKey').value;
-  const fileInput = document.getElementById('imgSwapFile');
   let url = document.getElementById('imgSwapUrl').value.trim();
 
-  if (fileInput.files && fileInput.files[0]) {
-    const staged = await stageMediaUpload(fileInput.files[0], 'site');
+  if (stagedSwapFile) {
+    const folder = targetType === 'site' ? 'site' : `${targetType}s`;
+    const staged = await stageMediaUpload(stagedSwapFile, folder);
     url = staged.previewUrl;
   }
   if (!url) return;
 
-  if (!studioContent.site.images) studioContent.site.images = {};
-  studioContent.site.images[key] = url;
+  if (targetType === 'site') {
+    if (!studioContent.site.images) studioContent.site.images = {};
+    studioContent.site.images[key] = url;
+  } else if (targetType === 'product') {
+    const idx = Number(key);
+    if (studioContent.products[idx]) studioContent.products[idx].image = url;
+  } else if (targetType === 'endorsed') {
+    const idx = Number(key);
+    if (studioContent.endorsed[idx]) studioContent.endorsed[idx].image = url;
+  } else if (targetType === 'post') {
+    const idx = Number(key);
+    if (studioContent.posts[idx]) studioContent.posts[idx].coverImage = url;
+  }
+
+  stagedSwapFile = null;
   closeModal(imageSwapModal);
   markDraftDirty();
+  showStudioToast('Photo updated! Click "Save & Publish Live" when ready.');
 });
 
 // Admin Bar & Drawer Triggers (Hidden from public; opened via /#admin, ?admin, or Alt+Shift+A)
