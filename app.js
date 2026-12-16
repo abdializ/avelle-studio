@@ -383,9 +383,9 @@ function renderProducts(category = activeCategory) {
     filtered.length === 1 ? 'Piece' : 'Pieces'
   }`;
 
-  productGrid.innerHTML = filtered
-    .map(
-      (item) => {
+  productGrid.innerHTML =
+    filtered
+      .map((item) => {
         const realIdx = products.indexOf(item);
         return `
       <article class="product-card" data-product-id="${escapeHtml(item.id)}">
@@ -412,9 +412,15 @@ function renderProducts(category = activeCategory) {
         <p class="product-sub">${escapeHtml(item.subtitle)}</p>
       </article>
     `;
-      }
-    )
-    .join('');
+      })
+      .join('') +
+    (adminSession.verified
+      ? `<button type="button" class="admin-add-card" data-open-composer="product">
+           <span class="admin-add-plus">+</span>
+           <strong>Add Clothing Piece</strong>
+           <span>Place a new garment directly into The Petite Wardrobe</span>
+         </button>`
+      : '');
 
   filterTabs.forEach((tab) => {
     const isActive = tab.dataset.category === category;
@@ -427,15 +433,16 @@ function renderPosts() {
   const journalGrid = document.getElementById('journalGrid');
   const posts = getPosts();
 
-  if (posts.length === 0) {
+  if (posts.length === 0 && !adminSession.verified) {
     journalGrid.innerHTML =
       '<p style="color: var(--muted-ink);">New atelier dispatches arriving soon.</p>';
     return;
   }
 
-  journalGrid.innerHTML = posts
-    .map(
-      (post, idx) => `
+  journalGrid.innerHTML =
+    posts
+      .map(
+        (post, idx) => `
       <article class="journal-card" data-post-id="${escapeHtml(post.id)}">
         ${
           post.coverImage
@@ -461,8 +468,15 @@ function renderPosts() {
         </div>
       </article>
     `
-    )
-    .join('');
+      )
+      .join('') +
+    (adminSession.verified
+      ? `<button type="button" class="admin-add-card" data-open-composer="post">
+           <span class="admin-add-plus">+</span>
+           <strong>Write New Essay</strong>
+           <span>Publish a story, lookbook note, or studio dispatch</span>
+         </button>`
+      : '');
 }
 
 function parseVideoMarkup(video) {
@@ -496,17 +510,25 @@ function renderVideos() {
   const grid = document.getElementById('videoGrid');
   const videos = getVideos();
 
-  if (videos.length === 0) {
+  if (videos.length === 0 && !adminSession.verified) {
     wrap.hidden = true;
     grid.innerHTML = '';
     return;
   }
 
   wrap.hidden = false;
-  grid.innerHTML = videos
-    .map(
-      (vid) => `
-      <article class="video-card">
+  grid.innerHTML =
+    videos
+      .map(
+        (vid, idx) => `
+      <article class="video-card" style="position:relative;">
+        ${
+          adminSession.verified
+            ? `<div class="admin-inline-card-bar">
+                <button type="button" class="admin-inline-pill" data-del-vid="${idx}">Remove</button>
+              </div>`
+            : ''
+        }
         <div class="video-frame-wrap">
           ${parseVideoMarkup(vid)}
         </div>
@@ -517,8 +539,15 @@ function renderVideos() {
         </div>
       </article>
     `
-    )
-    .join('');
+      )
+      .join('') +
+    (adminSession.verified
+      ? `<button type="button" class="admin-add-card" style="min-height: 280px;" data-open-composer="video">
+           <span class="admin-add-plus">+</span>
+           <strong>Post Runway or Atelier Film</strong>
+           <span>Upload an MP4/WebM clip or paste a YouTube / Vimeo link</span>
+         </button>`
+      : '');
 }
 
 function renderEndorsed(type = activeEndorsedType) {
@@ -530,10 +559,11 @@ function renderEndorsed(type = activeEndorsedType) {
 
   countEl.textContent = `${filtered.length} Studio ${filtered.length === 1 ? 'Pick' : 'Picks'}`;
 
-  grid.innerHTML = filtered
-    .map((item) => {
-      const realIdx = items.indexOf(item);
-      return `
+  grid.innerHTML =
+    filtered
+      .map((item) => {
+        const realIdx = items.indexOf(item);
+        return `
       <article class="endorsed-card">
         <div class="endorsed-media">
           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" data-swap-item="endorsed:${realIdx}" loading="lazy" />
@@ -567,8 +597,15 @@ function renderEndorsed(type = activeEndorsedType) {
         </div>
       </article>
     `;
-    })
-    .join('');
+      })
+      .join('') +
+    (adminSession.verified
+      ? `<button type="button" class="admin-add-card" data-open-composer="endorsed">
+           <span class="admin-add-plus">+</span>
+           <strong>Add Watch or Companion</strong>
+           <span>Endorse another timepiece or clothing piece for clients</span>
+         </button>`
+      : '');
 
   document.querySelectorAll('.endorsed-tab').forEach((tab) => {
     const isActive = tab.dataset.endorsedType === type;
@@ -1327,33 +1364,31 @@ document.addEventListener('click', (e) => {
     return;
   }
 
+  // Open Split-Preview Visual Composer from in-place "+ Add" cards or Edit pills
+  const openCompBtn = target.closest('[data-open-composer]');
+  if (openCompBtn && adminSession.verified) {
+    openVisualComposer(openCompBtn.dataset.openComposer, -1);
+    return;
+  }
+
   const inlineEditPost = target.closest('[data-inline-edit-post]');
   if (inlineEditPost && adminSession.verified) {
     e.preventDefault();
     e.stopPropagation();
-    openAdminTab('posts');
-    const idx = Number(inlineEditPost.dataset.inlineEditPost);
-    const btn = document.querySelector(`[data-edit-post="${idx}"]`);
-    if (btn) btn.click();
+    openVisualComposer('post', Number(inlineEditPost.dataset.inlineEditPost));
     return;
   }
 
-  // Inline Edit pills on Product and Endorsed cards
+  // Inline Edit pills on Product and Endorsed cards open Split-Preview Composer
   const inlineEditProd = target.closest('[data-inline-edit-prod]');
   if (inlineEditProd && adminSession.verified) {
-    openAdminTab('products');
-    const idx = Number(inlineEditProd.dataset.inlineEditProd);
-    const btn = document.querySelector(`[data-edit-prod="${idx}"]`);
-    if (btn) btn.click();
+    openVisualComposer('product', Number(inlineEditProd.dataset.inlineEditProd));
     return;
   }
 
   const inlineEditEnd = target.closest('[data-inline-edit-end]');
   if (inlineEditEnd && adminSession.verified) {
-    openAdminTab('endorsed');
-    const idx = Number(inlineEditEnd.dataset.inlineEditEnd);
-    const btn = document.querySelector(`[data-edit-end="${idx}"]`);
-    if (btn) btn.click();
+    openVisualComposer('endorsed', Number(inlineEditEnd.dataset.inlineEditEnd));
     return;
   }
 
@@ -1886,18 +1921,410 @@ document.getElementById('toggleInlineEditBtn').addEventListener('click', () => {
   syncVisualEditableState();
 });
 document.getElementById('quickAddClothingBtn').addEventListener('click', () => {
-  resetProductForm();
-  openAdminTab('products');
+  openVisualComposer('product', -1);
 });
 document.getElementById('quickAddEndorsedBtn').addEventListener('click', () => {
-  resetEndorsedForm();
-  openAdminTab('endorsed');
+  openVisualComposer('endorsed', -1);
 });
 document.getElementById('quickAddPostBtn').addEventListener('click', () => {
-  resetPostForm();
-  openAdminTab('posts');
+  openVisualComposer('post', -1);
 });
-document.getElementById('quickAddVideoBtn').addEventListener('click', () => openAdminTab('videos'));
+document.getElementById('quickAddVideoBtn').addEventListener('click', () => {
+  openVisualComposer('video', -1);
+});
+
+// ==========================================================================
+// SPLIT-PREVIEW VISUAL COMPOSER LOGIC
+// ==========================================================================
+
+const composerModal = document.getElementById('composerModal');
+const composerMediaDrop = document.getElementById('composerMediaDrop');
+const composerMediaFile = document.getElementById('composerMediaFile');
+const composerLiveCard = document.getElementById('composerLiveCard');
+const composerDropHint = document.getElementById('composerDropHint');
+const composerPhotoLinkWrap = document.getElementById('compPhotoLinkWrap');
+let compStagedFile = null;
+let compPreviewMediaUrl = '';
+let compProdCategory = 'tailoring';
+let compEndType = 'watches';
+
+function openVisualComposer(kind = 'product', editIdx = -1) {
+  if (!adminSession.verified) return;
+  compStagedFile = null;
+  document.getElementById('composerForm').reset();
+  document.getElementById('compKind').value = kind;
+  document.getElementById('compEditIndex').value = String(editIdx);
+
+  document.getElementById('compFieldsProduct').hidden = kind !== 'product';
+  document.getElementById('compFieldsEndorsed').hidden = kind !== 'endorsed';
+  document.getElementById('compFieldsPost').hidden = kind !== 'post';
+  document.getElementById('compFieldsVideo').hidden = kind !== 'video';
+
+  composerMediaFile.accept =
+    kind === 'video' ? 'video/mp4,video/webm,video/quicktime' : 'image/*';
+  composerPhotoLinkWrap.hidden = kind === 'video';
+  composerDropHint.innerHTML =
+    kind === 'video'
+      ? '<span>Click or drop an MP4 / WebM video here</span>'
+      : '<span>Click or drop a photo right onto this card</span>';
+
+  const titles = {
+    product: ['THE PETITE WARDROBE', editIdx >= 0 ? 'Edit Clothing Piece' : 'Add Clothing Piece'],
+    endorsed: ['ENDORSED BY AVELLE', editIdx >= 0 ? 'Edit Endorsed Item' : 'Add Watch or Companion'],
+    post: ['ATELIER JOURNAL', editIdx >= 0 ? 'Edit Essay' : 'Write New Essay'],
+    video: ['STUDIO FILMS', 'Post Runway or Atelier Film']
+  };
+  document.getElementById('composerEyebrow').textContent = titles[kind][0];
+  document.getElementById('composerTitle').textContent = titles[kind][1];
+  document.getElementById('composerSubmitBtn').textContent =
+    editIdx >= 0 ? 'Save Changes' : 'Add to Page';
+
+  if (kind === 'product') {
+    const item = editIdx >= 0 ? studioContent.products[editIdx] : null;
+    compProdCategory = item ? item.category : 'tailoring';
+    compPreviewMediaUrl = item ? item.image : './assets/images/prod-blazer.jpg';
+    document.getElementById('compProdName').value = item ? item.name : '';
+    document.getElementById('compProdPrice').value = item ? item.price : '';
+    document.getElementById('compProdSubtitle').value = item ? item.subtitle : '';
+    document.getElementById('compProdFabric').value = item ? item.fabric : '';
+    document.getElementById('compProdFit').value = item ? item.fit : '';
+    document.getElementById('compProdDesc').value = item ? item.description : '';
+    document.getElementById('compPhotoUrl').value = item ? item.image : '';
+
+    document.querySelectorAll('#compProdCatPills .comp-pill').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.val === compProdCategory);
+    });
+    const activeSizes = item && item.sizes ? item.sizes : ['XXS P', 'XS P', 'S P', 'M P', 'L P'];
+    document.querySelectorAll('#compProdSizePills .comp-pill').forEach((btn) => {
+      btn.classList.toggle('is-active', activeSizes.includes(btn.dataset.sizeOpt));
+    });
+  } else if (kind === 'endorsed') {
+    const item = editIdx >= 0 ? studioContent.endorsed[editIdx] : null;
+    compEndType = item ? item.type : 'watches';
+    compPreviewMediaUrl = item ? item.image : './assets/images/endorsed-watch-gold.svg';
+    document.getElementById('compEndName').value = item ? item.name : '';
+    document.getElementById('compEndPrice').value = item ? item.price : '';
+    document.getElementById('compEndMaker').value = item ? item.maker : '';
+    document.getElementById('compEndNote').value = item ? item.note : '';
+    document.getElementById('compEndLink').value = item ? item.link : '';
+    document.getElementById('compPhotoUrl').value = item ? item.image : '';
+
+    document.querySelectorAll('#compEndTypePills .comp-pill').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.val === compEndType);
+    });
+  } else if (kind === 'post') {
+    const post = editIdx >= 0 ? studioContent.posts[editIdx] : null;
+    compPreviewMediaUrl = post ? post.coverImage : './assets/images/atelier-studio.jpg';
+    document.getElementById('compPostTitle').value = post ? post.title : '';
+    document.getElementById('compPostCat').value = post ? post.category : 'Atelier Notes';
+    document.getElementById('compPostDate').value = post ? post.date : 'December 2026';
+    document.getElementById('compPostExcerpt').value = post ? post.excerpt : '';
+    document.getElementById('compPostBody').value = post ? post.body : '';
+    document.getElementById('compPhotoUrl').value = post ? post.coverImage : '';
+  } else if (kind === 'video') {
+    compPreviewMediaUrl = '';
+    document.getElementById('compVideoCat').value = 'Runway Film';
+    document.getElementById('compVideoDate').value = 'December 2026';
+  }
+
+  renderComposerLivePreview();
+  openModal(composerModal);
+}
+
+function renderComposerLivePreview() {
+  const kind = document.getElementById('compKind').value;
+
+  if (kind === 'product') {
+    const name = document.getElementById('compProdName').value.trim() || 'New Clothing Piece';
+    const price = document.getElementById('compProdPrice').value.trim() || '145';
+    const sub =
+      document.getElementById('compProdSubtitle').value.trim() || 'Considered petite silhouette';
+    composerLiveCard.innerHTML = `
+      <div class="composer-live-media">
+        <img src="${escapeHtml(compPreviewMediaUrl || './assets/images/prod-blazer.jpg')}" alt="${escapeHtml(name)}" />
+      </div>
+      <div class="composer-live-body">
+        <div class="product-info" style="padding-top:0;">
+          <h3 class="product-name">${escapeHtml(name)}</h3>
+          <p class="product-price">&pound;${escapeHtml(price)}</p>
+        </div>
+        <p class="product-sub">${escapeHtml(sub)}</p>
+      </div>
+    `;
+  } else if (kind === 'endorsed') {
+    const name = document.getElementById('compEndName').value.trim() || 'Curated Companion Piece';
+    const maker = document.getElementById('compEndMaker').value.trim() || 'Partner House';
+    const price = document.getElementById('compEndPrice').value.trim() || '£480';
+    const note =
+      document.getElementById('compEndNote').value.trim() ||
+      'Recommended by AVELLE to complement your tailored wardrobe.';
+    const badge = ENDORSED_LABELS[compEndType] || 'Studio Pick';
+    composerLiveCard.innerHTML = `
+      <div class="composer-live-media">
+        <img src="${escapeHtml(compPreviewMediaUrl || './assets/images/endorsed-watch-gold.svg')}" alt="${escapeHtml(name)}" />
+        <span class="endorsed-badge">${escapeHtml(badge)}</span>
+      </div>
+      <div class="composer-live-body">
+        <p class="endorsed-maker">${escapeHtml(maker)}</p>
+        <div class="endorsed-title-row">
+          <h3>${escapeHtml(name)}</h3>
+          <span class="endorsed-price">${escapeHtml(price)}</span>
+        </div>
+        <p class="endorsed-note" style="margin-bottom:0;">${escapeHtml(note)}</p>
+      </div>
+    `;
+  } else if (kind === 'post') {
+    const title = document.getElementById('compPostTitle').value.trim() || 'Your Essay Title';
+    const cat = document.getElementById('compPostCat').value.trim() || 'Atelier Notes';
+    const date = document.getElementById('compPostDate').value.trim() || 'December 2026';
+    const excerpt =
+      document.getElementById('compPostExcerpt').value.trim() ||
+      'Your editorial introduction will appear here...';
+    composerLiveCard.innerHTML = `
+      <div class="composer-live-media is-landscape">
+        <img src="${escapeHtml(compPreviewMediaUrl || './assets/images/atelier-studio.jpg')}" alt="${escapeHtml(title)}" />
+      </div>
+      <div class="composer-live-body">
+        <span class="journal-meta">${escapeHtml(cat)} &bull; ${escapeHtml(date)}</span>
+        <h3 class="journal-title" style="font-size:1.4rem;">${escapeHtml(title)}</h3>
+        <p class="journal-excerpt" style="margin-bottom:0;">${escapeHtml(excerpt)}</p>
+      </div>
+    `;
+  } else if (kind === 'video') {
+    const title = document.getElementById('compVideoTitle').value.trim() || 'Atelier Motion Film';
+    const cat = document.getElementById('compVideoCat').value.trim() || 'Runway Film';
+    const date = document.getElementById('compVideoDate').value.trim() || 'December 2026';
+    const caption =
+      document.getElementById('compVideoCaption').value.trim() ||
+      'Behind the scenes in the AVELLE design studio.';
+    const url = compPreviewMediaUrl || document.getElementById('compVideoUrl').value.trim();
+    const mediaHtml = url
+      ? parseVideoMarkup({ title, videoUrl: url })
+      : '<div style="height:100%;display:flex;align-items:center;justify-content:center;color:rgba(247,243,238,0.65);font-size:0.85rem;padding:1rem;text-align:center;">Drop a video file or paste a YouTube / Vimeo link</div>';
+    composerLiveCard.innerHTML = `
+      <div class="composer-live-video">${mediaHtml}</div>
+      <div class="composer-live-body">
+        <span class="journal-meta">${escapeHtml(cat)} &bull; ${escapeHtml(date)}</span>
+        <h3 class="journal-title" style="font-size:1.35rem;">${escapeHtml(title)}</h3>
+        <p class="journal-excerpt" style="margin-bottom:0;">${escapeHtml(caption)}</p>
+      </div>
+    `;
+  }
+}
+
+document.querySelectorAll('#compProdCatPills .comp-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    compProdCategory = btn.dataset.val;
+    document.querySelectorAll('#compProdCatPills .comp-pill').forEach((b) => {
+      b.classList.toggle('is-active', b === btn);
+    });
+  });
+});
+
+document.querySelectorAll('#compProdSizePills .comp-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('is-active');
+  });
+});
+
+document.querySelectorAll('#compEndTypePills .comp-pill').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    compEndType = btn.dataset.val;
+    document.querySelectorAll('#compEndTypePills .comp-pill').forEach((b) => {
+      b.classList.toggle('is-active', b === btn);
+    });
+    if (!compStagedFile && Number(document.getElementById('compEditIndex').value) < 0) {
+      compPreviewMediaUrl =
+        compEndType === 'watches'
+          ? './assets/images/endorsed-watch-gold.svg'
+          : './assets/images/cat-knits.jpg';
+    }
+    renderComposerLivePreview();
+  });
+});
+
+document.getElementById('composerForm').addEventListener('input', (e) => {
+  if (e.target.id === 'compPhotoUrl') {
+    const val = e.target.value.trim();
+    if (val) {
+      compStagedFile = null;
+      compPreviewMediaUrl = val;
+    }
+  }
+  renderComposerLivePreview();
+});
+
+function handleComposerMediaFile(file) {
+  if (!file) return;
+  const kind = document.getElementById('compKind').value;
+  if (kind === 'video' && file.size > 20 * 1024 * 1024) {
+    showStudioToast('Video is over 20MB — please paste a YouTube or Vimeo link instead.');
+    return;
+  }
+  compStagedFile = file;
+  if (kind === 'video') {
+    compPreviewMediaUrl = URL.createObjectURL(file);
+    renderComposerLivePreview();
+  } else {
+    const reader = new FileReader();
+    reader.onload = () => {
+      compPreviewMediaUrl = String(reader.result || '');
+      renderComposerLivePreview();
+    };
+    reader.readAsDataURL(file);
+  }
+  composerDropHint.innerHTML = `<span>Selected: ${escapeHtml(file.name)}</span>`;
+}
+
+composerMediaFile.addEventListener('change', (e) => {
+  if (e.target.files && e.target.files[0]) handleComposerMediaFile(e.target.files[0]);
+});
+
+['dragenter', 'dragover'].forEach((evt) => {
+  composerMediaDrop.addEventListener(evt, (e) => {
+    e.preventDefault();
+    composerMediaDrop.classList.add('is-dragover');
+  });
+});
+['dragleave', 'drop'].forEach((evt) => {
+  composerMediaDrop.addEventListener(evt, (e) => {
+    e.preventDefault();
+    composerMediaDrop.classList.remove('is-dragover');
+  });
+});
+composerMediaDrop.addEventListener('drop', (e) => {
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) handleComposerMediaFile(file);
+});
+
+document.getElementById('closeComposerModal').addEventListener('click', () => closeModal(composerModal));
+document.getElementById('composerCancelBtn').addEventListener('click', () => closeModal(composerModal));
+
+document.getElementById('composerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (!adminSession.verified) return;
+
+  const kind = document.getElementById('compKind').value;
+  const editIdx = Number(document.getElementById('compEditIndex').value);
+
+  if (kind === 'product') {
+    const name = document.getElementById('compProdName').value.trim();
+    if (!name) {
+      showStudioToast('Please enter a piece name.');
+      return;
+    }
+    let image = compPreviewMediaUrl || './assets/images/prod-blazer.jpg';
+    if (compStagedFile) {
+      const staged = await stageMediaUpload(compStagedFile, 'products');
+      image = staged.previewUrl;
+    }
+    const sizes = Array.from(document.querySelectorAll('#compProdSizePills .comp-pill.is-active')).map(
+      (b) => b.dataset.sizeOpt
+    );
+    const obj = {
+      id: editIdx >= 0 ? studioContent.products[editIdx].id : `${slugify(name)}-${Date.now().toString(36)}`,
+      name,
+      price: Number(document.getElementById('compProdPrice').value) || 125,
+      category: compProdCategory,
+      categoryLabel: CATEGORY_LABELS[compProdCategory] || 'Studio Edit',
+      image,
+      subtitle: document.getElementById('compProdSubtitle').value.trim() || 'Considered petite piece',
+      fabric: document.getElementById('compProdFabric').value.trim() || 'Atelier Natural Fibre',
+      fit: document.getElementById('compProdFit').value.trim() || 'Calibrated Petite Proportion',
+      description: document.getElementById('compProdDesc').value.trim(),
+      sizes: sizes.length ? sizes : ['S P']
+    };
+    if (editIdx >= 0 && studioContent.products[editIdx]) {
+      studioContent.products[editIdx] = obj;
+    } else {
+      studioContent.products.unshift(obj);
+    }
+    closeModal(composerModal);
+    markDraftDirty();
+    showStudioToast('Clothing piece added! Click "Save & Publish Live" when ready.');
+  } else if (kind === 'endorsed') {
+    const name = document.getElementById('compEndName').value.trim();
+    if (!name) {
+      showStudioToast('Please enter an item or watch name.');
+      return;
+    }
+    let image = compPreviewMediaUrl || './assets/images/endorsed-watch-gold.svg';
+    if (compStagedFile) {
+      const staged = await stageMediaUpload(compStagedFile, 'endorsed');
+      image = staged.previewUrl;
+    }
+    if (!Array.isArray(studioContent.endorsed)) studioContent.endorsed = [];
+    const obj = {
+      id: editIdx >= 0 ? studioContent.endorsed[editIdx].id : `${slugify(name)}-${Date.now().toString(36)}`,
+      name,
+      maker: document.getElementById('compEndMaker').value.trim() || 'Partner House',
+      type: compEndType,
+      typeLabel: ENDORSED_LABELS[compEndType] || 'Studio Pick',
+      price: document.getElementById('compEndPrice').value.trim(),
+      image,
+      note: document.getElementById('compEndNote').value.trim(),
+      link: document.getElementById('compEndLink').value.trim()
+    };
+    if (editIdx >= 0 && studioContent.endorsed[editIdx]) {
+      studioContent.endorsed[editIdx] = obj;
+    } else {
+      studioContent.endorsed.unshift(obj);
+    }
+    closeModal(composerModal);
+    markDraftDirty();
+    showStudioToast('Endorsed pick added! Click "Save & Publish Live" when ready.');
+  } else if (kind === 'post') {
+    const title = document.getElementById('compPostTitle').value.trim();
+    if (!title) {
+      showStudioToast('Please enter an essay headline.');
+      return;
+    }
+    let coverImage = compPreviewMediaUrl || './assets/images/atelier-studio.jpg';
+    if (compStagedFile) {
+      const staged = await stageMediaUpload(compStagedFile, 'posts');
+      coverImage = staged.previewUrl;
+    }
+    const obj = {
+      id: editIdx >= 0 ? studioContent.posts[editIdx].id : `${slugify(title)}-${Date.now().toString(36)}`,
+      title,
+      category: document.getElementById('compPostCat').value.trim() || 'Atelier Notes',
+      date: document.getElementById('compPostDate').value.trim() || 'December 2026',
+      coverImage,
+      excerpt: document.getElementById('compPostExcerpt').value.trim(),
+      body: document.getElementById('compPostBody').value.trim()
+    };
+    if (editIdx >= 0 && studioContent.posts[editIdx]) {
+      studioContent.posts[editIdx] = obj;
+    } else {
+      studioContent.posts.unshift(obj);
+    }
+    closeModal(composerModal);
+    markDraftDirty();
+    showStudioToast('Essay saved! Click "Save & Publish Live" when ready.');
+  } else if (kind === 'video') {
+    const title = document.getElementById('compVideoTitle').value.trim();
+    let videoUrl = document.getElementById('compVideoUrl').value.trim();
+    if (compStagedFile) {
+      const staged = await stageMediaUpload(compStagedFile, 'videos');
+      videoUrl = staged.previewUrl;
+    }
+    if (!title || !videoUrl) {
+      showStudioToast('Please enter a film title and select or paste a video.');
+      return;
+    }
+    studioContent.videos.unshift({
+      id: `${slugify(title)}-${Date.now().toString(36)}`,
+      title,
+      category: document.getElementById('compVideoCat').value.trim() || 'Runway Film',
+      date: document.getElementById('compVideoDate').value.trim() || 'December 2026',
+      videoUrl,
+      caption: document.getElementById('compVideoCaption').value.trim()
+    });
+    closeModal(composerModal);
+    markDraftDirty();
+    showStudioToast('Video added! Click "Save & Publish Live" when ready.');
+  }
+});
 
 document.getElementById('closeAdminLoginModal').addEventListener('click', () => closeModal(adminLoginModal));
 document.getElementById('openAdminPanelBtn').addEventListener('click', openAdminPanel);
@@ -1972,7 +2399,8 @@ document.getElementById('closeAtelierModal').addEventListener('click', () => clo
   journalModal,
   atelierModal,
   adminLoginModal,
-  imageSwapModal
+  imageSwapModal,
+  composerModal
 ].forEach((modal) => {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal(modal);
@@ -1993,7 +2421,8 @@ document.addEventListener('keydown', (e) => {
       journalModal,
       atelierModal,
       adminLoginModal,
-      imageSwapModal
+      imageSwapModal,
+      composerModal
     ].forEach(closeModal);
     closeBagDrawer();
     closeMobileMenu();

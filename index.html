@@ -597,6 +597,171 @@
   <!-- STUDIO TOAST FEEDBACK -->
   <div class="studio-toast" id="studioToast" role="status" aria-live="polite" hidden></div>
 
+  <!-- LIVE SPLIT-PREVIEW VISUAL COMPOSER (Add / Edit Clothing, Endorsed, Posts, Videos) -->
+  <div class="modal-backdrop" id="composerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="composerTitle">
+    <div class="modal-card composer-modal-card">
+      <button class="modal-close" id="closeComposerModal" aria-label="Close studio composer">&times;</button>
+      <div class="composer-grid">
+        <!-- Left: Live AVELLE Card / Media Preview -->
+        <div class="composer-preview-pane">
+          <p class="eyebrow" id="composerPreviewLabel">LIVE COLLECTION PREVIEW</p>
+
+          <label class="composer-media-drop" id="composerMediaDrop">
+            <input type="file" id="composerMediaFile" accept="image/*" class="sr-only" />
+            <div class="composer-live-card" id="composerLiveCard"></div>
+            <div class="composer-drop-hint" id="composerDropHint">
+              <span>Click or drop photo here</span>
+            </div>
+          </label>
+        </div>
+
+        <!-- Right: Clean Editorial Controls -->
+        <div class="composer-form-pane">
+          <p class="eyebrow" id="composerEyebrow">THE PETITE WARDROBE</p>
+          <h3 class="display-md" id="composerTitle">Add Clothing Piece</h3>
+
+          <form id="composerForm" class="composer-form">
+            <input type="hidden" id="compKind" value="product" />
+            <input type="hidden" id="compEditIndex" value="-1" />
+
+            <!-- CLOTHING FIELDS -->
+            <div class="comp-fields" id="compFieldsProduct">
+              <div class="comp-field-group">
+                <span class="comp-label">Category</span>
+                <div class="comp-pill-row" id="compProdCatPills">
+                  <button type="button" class="comp-pill is-active" data-val="tailoring">Petite Tailoring</button>
+                  <button type="button" class="comp-pill" data-val="knitwear">Refined Knits</button>
+                  <button type="button" class="comp-pill" data-val="essentials">Modern Essentials</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label>Piece Name
+                  <input type="text" id="compProdName" placeholder="e.g. Silk Bias Midi Skirt" />
+                </label>
+                <label>Price (&pound;)
+                  <input type="number" id="compProdPrice" min="1" placeholder="145" />
+                </label>
+              </div>
+
+              <label>Short Subtitle
+                <input type="text" id="compProdSubtitle" placeholder="e.g. Deep oxblood bias-cut satin" />
+              </label>
+
+              <div class="comp-field-group">
+                <span class="comp-label">Available Petite Sizes</span>
+                <div class="comp-pill-row" id="compProdSizePills">
+                  <button type="button" class="comp-pill is-active" data-size-opt="XXS P">XXS P</button>
+                  <button type="button" class="comp-pill is-active" data-size-opt="XS P">XS P</button>
+                  <button type="button" class="comp-pill is-active" data-size-opt="S P">S P</button>
+                  <button type="button" class="comp-pill is-active" data-size-opt="M P">M P</button>
+                  <button type="button" class="comp-pill is-active" data-size-opt="L P">L P</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label>Fabric
+                  <input type="text" id="compProdFabric" placeholder="100% Mulberry Silk" />
+                </label>
+                <label>Petite Fit Note
+                  <input type="text" id="compProdFit" placeholder="Calibrated 27&quot; drape" />
+                </label>
+              </div>
+
+              <label>Editorial Story
+                <textarea id="compProdDesc" rows="2" placeholder="Describe the silhouette, drape, and proportion..."></textarea>
+              </label>
+            </div>
+
+            <!-- ENDORSED FIELDS -->
+            <div class="comp-fields" id="compFieldsEndorsed" hidden>
+              <div class="comp-field-group">
+                <span class="comp-label">Recommendation Type</span>
+                <div class="comp-pill-row" id="compEndTypePills">
+                  <button type="button" class="comp-pill is-active" data-val="watches">Watches &amp; Timepieces</button>
+                  <button type="button" class="comp-pill" data-val="clothing">Companion Clothing</button>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <label>Piece or Watch Name
+                  <input type="text" id="compEndName" placeholder="e.g. Vermeil Dress Watch" />
+                </label>
+                <label>Price
+                  <input type="text" id="compEndPrice" placeholder="&pound;480" />
+                </label>
+              </div>
+
+              <label>House / Maker
+                <input type="text" id="compEndMaker" placeholder="e.g. Maison L&eacute;pine Horlogerie" />
+              </label>
+
+              <label>Why AVELLE Suggests It
+                <textarea id="compEndNote" rows="3" placeholder="Share why your clients love pairing this piece..."></textarea>
+              </label>
+
+              <label>Partner Website Link (optional)
+                <input type="url" id="compEndLink" placeholder="https://..." />
+              </label>
+            </div>
+
+            <!-- JOURNAL POST FIELDS -->
+            <div class="comp-fields" id="compFieldsPost" hidden>
+              <label>Essay Headline
+                <input type="text" id="compPostTitle" placeholder="e.g. Notes on Autumn Layering" />
+              </label>
+              <div class="form-row">
+                <label>Section Tag
+                  <input type="text" id="compPostCat" value="Atelier Notes" />
+                </label>
+                <label>Month &amp; Year
+                  <input type="text" id="compPostDate" value="December 2026" />
+                </label>
+              </div>
+              <label>Short Summary
+                <textarea id="compPostExcerpt" rows="2" placeholder="One or two sentences shown on the Journal card..."></textarea>
+              </label>
+              <label>Full Story
+                <textarea id="compPostBody" rows="5" placeholder="Write your full atelier essay here..."></textarea>
+              </label>
+            </div>
+
+            <!-- VIDEO FIELDS -->
+            <div class="comp-fields" id="compFieldsVideo" hidden>
+              <label>Film Title
+                <input type="text" id="compVideoTitle" placeholder="e.g. Autumn / Winter Salon Runway" />
+              </label>
+              <div class="form-row">
+                <label>Film Tag
+                  <input type="text" id="compVideoCat" value="Runway Film" />
+                </label>
+                <label>Month &amp; Year
+                  <input type="text" id="compVideoDate" value="December 2026" />
+                </label>
+              </div>
+              <label>Paste YouTube, Vimeo, or Video Link
+                <input type="url" id="compVideoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+              </label>
+              <label>Caption
+                <textarea id="compVideoCaption" rows="2" placeholder="Behind the scenes in the AVELLE studio..."></textarea>
+              </label>
+            </div>
+
+            <details class="comp-link-fallback" id="compPhotoLinkWrap">
+              <summary>Or paste a photo web link instead</summary>
+              <input type="text" id="compPhotoUrl" placeholder="https://..." />
+            </details>
+
+            <div class="composer-actions">
+              <button type="submit" class="btn btn-primary" id="composerSubmitBtn" style="flex: 1;">Add to Page</button>
+              <button type="button" class="btn btn-ghost" id="composerCancelBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- VISUAL PHOTO SWAPPER MODAL (Click ANY photo on the page in Editing mode) -->
   <div class="modal-backdrop" id="imageSwapModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="imgSwapTitle">
     <div class="modal-card atelier-modal-card admin-swap-card">
