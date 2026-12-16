@@ -1947,8 +1947,8 @@ button {
   bottom: 0;
   z-index: 75;
   background-color: var(--oxblood-deep);
-  color: var(--alabaster);
-  border-top: 1px solid rgba(247, 243, 238, 0.18);
+  color: var(--on-accent);
+  border-top: 1px solid var(--on-accent-rule);
   padding: 0.7rem 0;
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
 }
@@ -1992,9 +1992,9 @@ button {
 }
 
 .btn-primary-light {
-  background-color: var(--alabaster);
+  background-color: var(--on-accent);
   color: var(--oxblood);
-  border-color: var(--alabaster);
+  border-color: var(--on-accent);
 }
 
 .btn-primary-light:hover {
@@ -2004,7 +2004,7 @@ button {
 .admin-signout-btn {
   background: none;
   border: none;
-  color: rgba(247, 243, 238, 0.78);
+  color: var(--on-accent-muted);
   font-size: 0.78rem;
   text-decoration: underline;
   padding: 0.35rem 0.4rem;
@@ -2425,9 +2425,9 @@ button {
 }
 
 .admin-bar-btn {
-  background-color: rgba(247, 243, 238, 0.08);
-  color: var(--alabaster);
-  border: 1px solid rgba(247, 243, 238, 0.28);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--on-accent);
+  border: 1px solid var(--on-accent-rule);
   padding: 0.42rem 0.78rem;
   font-size: 0.7rem;
   font-weight: 500;
@@ -2438,14 +2438,14 @@ button {
 
 .admin-bar-btn:hover,
 .admin-bar-btn.is-active {
-  background-color: rgba(247, 243, 238, 0.22);
-  border-color: rgba(247, 243, 238, 0.65);
+  background-color: rgba(255, 255, 255, 0.22);
+  border-color: var(--on-accent);
 }
 
 /* Inline Visual Editing Highlights (Active ONLY for logged-in admin) */
 body.is-visual-editing [data-site],
 body.is-visual-editing [data-site-multiline] {
-  outline: 1px dashed rgba(77, 17, 25, 0.35);
+  outline: 1px dashed var(--accent-border);
   outline-offset: 4px;
   transition: outline-color 0.2s ease, background-color 0.2s ease;
   cursor: text;
@@ -2456,14 +2456,14 @@ body.is-visual-editing [data-site-multiline]:hover,
 body.is-visual-editing [data-site]:focus,
 body.is-visual-editing [data-site-multiline]:focus {
   outline: 2px solid var(--oxblood);
-  background-color: rgba(247, 243, 238, 0.25);
+  background-color: var(--accent-soft);
 }
 
 body.is-visual-editing .lookbook-hero [data-site],
 body.is-visual-editing .site-footer [data-site],
 body.is-visual-editing .site-footer [data-site-multiline],
 body.is-visual-editing .studio-ribbon [data-site] {
-  outline-color: rgba(247, 243, 238, 0.45);
+  outline-color: var(--on-accent-rule);
 }
 
 body.is-visual-editing .lookbook-hero [data-site]:focus,
@@ -2496,9 +2496,9 @@ body.is-visual-editing .pillar-image-wrap {
 }
 
 .admin-inline-pill {
-  background-color: rgba(56, 10, 16, 0.9);
-  color: var(--alabaster);
-  border: 1px solid rgba(247, 243, 238, 0.35);
+  background-color: var(--oxblood-deep);
+  color: var(--on-accent);
+  border: 1px solid var(--on-accent-rule);
   padding: 0.28rem 0.6rem;
   font-size: 0.66rem;
   letter-spacing: 0.08em;
@@ -2507,7 +2507,7 @@ body.is-visual-editing .pillar-image-wrap {
 
 .admin-inline-pill:hover {
   background-color: var(--oxblood);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 /* ==========================================================================
@@ -2519,9 +2519,9 @@ body.is-visual-editing .pillar-image-wrap {
   top: 1rem;
   left: 1rem;
   z-index: 12;
-  background-color: rgba(77, 17, 25, 0.92);
-  color: var(--alabaster);
-  border: 1px solid rgba(247, 243, 238, 0.45);
+  background-color: var(--oxblood);
+  color: var(--on-accent);
+  border: 1px solid var(--on-accent-rule);
   padding: 0.48rem 0.95rem;
   font-size: 0.68rem;
   font-weight: 500;
@@ -2581,7 +2581,7 @@ body.is-visual-editing .journal-card-media img {
 }
 
 .dropzone-box {
-  border: 1.5px dashed rgba(77, 17, 25, 0.4);
+  border: 1.5px dashed var(--accent-border);
   background-color: var(--stone);
   padding: 1.5rem;
   display: flex !important;
@@ -2938,7 +2938,7 @@ body.is-visual-editing .journal-card-media img {
 .jm-divider {
   width: 68px;
   height: 1px;
-  background-color: rgba(77, 17, 25, 0.35);
+  background-color: var(--accent-border);
   margin: 1.6rem 0;
 }
 
@@ -3040,7 +3040,7 @@ body.is-visual-editing .journal-card-media img {
 .markdown-body hr {
   border: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(77, 17, 25, 0.38), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent-border), transparent);
   margin: 2.1rem auto;
   width: 65%;
 }
