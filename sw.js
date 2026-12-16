@@ -1,9 +1,7 @@
-const CACHE_NAME = 'avelle-studio-v1';
+const CACHE_NAME = 'avelle-studio-v3';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
   './manifest.webmanifest',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
@@ -36,17 +34,21 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Always network-first for live studio JSON and HTML so admin edits appear immediately
+  // Network-first for HTML, CSS, JS, and JSON so updates & admin edits appear immediately
   if (
     url.pathname.endsWith('.json') ||
     url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.js') ||
     url.pathname.endsWith('/')
   ) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          if (res.ok) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          }
           return res;
         })
         .catch(() => caches.match(req))
@@ -54,7 +56,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first with background refresh for CSS, JS, images, and icons
+  // Cache-first with background refresh for static images & icons
   event.respondWith(
     caches.match(req).then((cached) => {
       const fetchPromise = fetch(req)

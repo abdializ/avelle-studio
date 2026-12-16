@@ -47,6 +47,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 section[id],
@@ -62,7 +64,8 @@ body {
   font-weight: 400;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 img {
@@ -1953,6 +1956,9 @@ button {
   left: 0;
   right: 0;
   bottom: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow: hidden;
   z-index: 75;
   background-color: var(--oxblood-deep);
   color: var(--on-accent);
@@ -1967,6 +1973,8 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 0.8rem;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .admin-bar-status {
@@ -3714,10 +3722,19 @@ textarea,
   }
 
   /* Slim Swipeable Bottom Staff Bar on Phones */
+  .admin-bar .container {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0.9rem;
+    margin: 0;
+  }
+
   .admin-bar-inner {
     flex-direction: column;
     align-items: stretch;
     gap: 0.45rem;
+    width: 100%;
+    min-width: 0;
     max-width: 100%;
     overflow: hidden;
   }
@@ -3725,6 +3742,7 @@ textarea,
   .admin-bar-status {
     justify-content: flex-start;
     gap: 0.5rem;
+    width: 100%;
     min-width: 0;
   }
 
@@ -3742,12 +3760,14 @@ textarea,
   }
 
   .admin-bar-actions {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding-bottom: 2px;
-    max-width: 100%;
   }
 
   .admin-photo-badge {
