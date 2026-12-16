@@ -2,9 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AVELLE — Fashion &amp; Design Studio | Polished Petite Style</title>
   <meta name="description" content="AVELLE is an editorial fashion and design studio crafting considered petite tailoring, silk essentials, and refined knitwear, perfectly proportioned." />
+  <meta name="theme-color" content="#4D1119" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AVELLE" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
   <meta property="og:title" content="AVELLE — Fashion &amp; Design Studio" />
   <meta property="og:description" content="Considered pieces, perfectly proportioned. Explore The Avelle Edit, The Petite Wardrobe, and The Seasonal Lookbook." />
   <meta property="og:type" content="website" />
@@ -75,20 +83,19 @@
   <div class="drawer-backdrop" id="mobileMenuBackdrop" aria-hidden="true"></div>
   <aside class="mobile-drawer" id="mobileMenuDrawer" aria-label="Mobile Navigation" aria-hidden="true">
     <div class="drawer-header">
-      <span class="drawer-brand">AVELLE</span>
+      <span class="drawer-brand" data-site="brandName">AVELLE</span>
       <button class="icon-btn" id="closeMobileMenuBtn" aria-label="Close navigation">&times;</button>
     </div>
     <nav class="mobile-nav-list">
-      <a href="#the-edit" class="mobile-nav-link">The Edit</a>
-      <a href="#wardrobe" class="mobile-nav-link">The Petite Wardrobe</a>
-      <a href="#endorsed" class="mobile-nav-link">Endorsed by AVELLE</a>
-      <a href="#lookbook" class="mobile-nav-link">Seasonal Lookbook</a>
-      <a href="#journal" class="mobile-nav-link">Journal &amp; Studio Films</a>
-      <a href="#petite-fit" class="mobile-nav-link">Petite Fit Architecture</a>
-      <a href="#studio" class="mobile-nav-link">Design Studio &amp; Atelier</a>
+      <a href="#the-edit" class="mobile-nav-link" data-site="navEdit">The Edit</a>
+      <a href="#wardrobe" class="mobile-nav-link" data-site="navClothing">Clothing</a>
+      <a href="#endorsed" class="mobile-nav-link" data-site="navEndorsed">Endorsed</a>
+      <a href="#lookbook" class="mobile-nav-link" data-site="navLookbook">Lookbook</a>
+      <a href="#journal" class="mobile-nav-link" data-site="navJournal">Journal &amp; Film</a>
+      <a href="#studio" class="mobile-nav-link" data-site="navStudio">Design Studio</a>
     </nav>
     <div class="mobile-drawer-footer">
-      <button class="btn btn-primary btn-full" id="mobileAtelierBtn">Book Studio Consultation</button>
+      <button class="btn btn-primary btn-full" id="mobileAtelierBtn" data-site="studioCtaPrimary">Book Studio Consultation</button>
     </div>
   </aside>
 

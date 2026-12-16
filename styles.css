@@ -3521,3 +3521,269 @@ body.is-visual-editing .journal-card-media img {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================================================
+   MOBILE APP (iPHONE, ANDROID, iPAD & TABLET) POLISH & SAFE AREAS
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="tab"],
+.pillar-card,
+.look-card,
+.journal-card {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.studio-ribbon {
+  padding-top: calc(0.55rem + env(safe-area-inset-top));
+}
+
+.site-footer {
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+}
+
+.bag-footer,
+.mobile-drawer-footer,
+.admin-drawer-footer {
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.admin-bar {
+  padding-bottom: calc(0.7rem + env(safe-area-inset-bottom));
+}
+
+/* Touch Devices & Tablets (iPad, Android Tablets, Phones) */
+@media (hover: none), (max-width: 1024px) {
+  .product-quick-bar {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .essay-cover-overlay {
+    opacity: 0.92;
+    background: linear-gradient(180deg, transparent 35%, rgba(35, 26, 23, 0.72) 100%);
+    justify-content: flex-end;
+    padding-bottom: 0.45rem;
+  }
+
+  .icon-btn,
+  .modal-close {
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  .comp-pill,
+  .size-pill,
+  .admin-mini-btn,
+  .md-tool-btn {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn:active,
+  .quick-btn:active,
+  .admin-bar-btn:active {
+    transform: scale(0.98);
+  }
+}
+
+/* iPad & Tablet Portrait/Landscape Tuning */
+@media (min-width: 721px) and (max-width: 1080px) {
+  .hero-edit-copy,
+  .wardrobe-banner-copy {
+    max-width: 360px;
+  }
+
+  .product-grid,
+  .endorsed-grid,
+  .journal-grid,
+  .video-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .composer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-preview-pane {
+    border-right: none;
+    border-bottom: 1px solid var(--ink-border-soft);
+  }
+
+  .composer-live-media {
+    max-height: 300px;
+  }
+}
+
+/* iPhone & Android Phone App Shell */
+@media (max-width: 720px) {
+  .container {
+    width: calc(100% - 2rem);
+  }
+
+  /* Prevent iOS Safari zoom on input focus */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="url"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Native Bottom-Sheet Modals */
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Full-Screen Native Essay App on Mobile */
+  .essay-backdrop {
+    padding: 0;
+  }
+
+  .essay-studio-shell {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .essay-studio-header {
+    padding: 0.7rem 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .essay-studio-brand {
+    font-size: 1.15rem;
+  }
+
+  .essay-view-btn {
+    padding: 0.35rem 0.55rem;
+    font-size: 0.65rem;
+  }
+
+  .md-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0.5rem 0.85rem;
+    scrollbar-width: none;
+  }
+
+  .md-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .md-tool-btn {
+    flex-shrink: 0;
+  }
+
+  .essay-write-pane {
+    padding: 1rem;
+  }
+
+  .essay-body-textarea {
+    min-height: 220px;
+  }
+
+  /* Slim Swipeable Bottom Staff Bar on Phones */
+  .admin-bar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .admin-bar-status {
+    justify-content: space-between;
+  }
+
+  .admin-bar-actions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .admin-bar-actions::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-bar-btn,
+  .admin-bar-actions .btn,
+  .admin-signout-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .studio-toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+
+  /* Filter tabs horizontal scroll on small phones */
+  .collection-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .filter-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab,
+  .endorsed-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .bag-drawer,
+  .mobile-drawer,
+  .admin-drawer {
+    width: 100%;
+    max-width: 100vw;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .pm-image-wrap img,
+  .lb-image-wrap img {
+    max-height: 260px;
+    min-height: 200px;
+  }
+}

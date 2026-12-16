@@ -621,6 +621,9 @@ function applyThemeColors(themeOverride) {
   root.setProperty('--stone-0', rgbaOf(t.stone, 0));
   root.setProperty('--ink-border', rgbaOf(t.espresso, 0.14));
   root.setProperty('--ink-border-soft', rgbaOf(t.espresso, 0.07));
+
+  const metaTheme = document.getElementById('metaThemeColor');
+  if (metaTheme) metaTheme.setAttribute('content', t.oxblood);
 }
 
 function renderSiteCopy() {
@@ -3214,6 +3217,34 @@ loadStudioContent().then(() => {
     triggerAdminAccess();
   }
 });
+
+// Discreet 5-tap gesture on footer copyright for mobile/PWA standalone staff access
+let footerTapCount = 0;
+let footerTapTimer = null;
+const footerBottomEl = document.querySelector('.footer-bottom');
+if (footerBottomEl) {
+  footerBottomEl.addEventListener('click', () => {
+    footerTapCount += 1;
+    clearTimeout(footerTapTimer);
+    if (footerTapCount >= 5) {
+      footerTapCount = 0;
+      triggerAdminAccess();
+    } else {
+      footerTapTimer = setTimeout(() => {
+        footerTapCount = 0;
+      }, 1500);
+    }
+  });
+}
+
+// Register PWA Service Worker for iPhone, Android, and iPad app installability
+if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {
+      // Ignore registration failure in restricted sandboxes
+    });
+  });
+}
 
 window.addEventListener('hashchange', () => {
   if (window.location.hash === '#admin') {
