@@ -560,13 +560,32 @@ async function loadStudioContent() {
   renderAllStudioSections();
 }
 
-function darkenHex(hex, factor = 0.72) {
+function hexToRgb(hex) {
   const clean = String(hex || '').replace('#', '');
-  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return '#380A10';
-  const r = Math.max(0, Math.round(parseInt(clean.slice(0, 2), 16) * factor));
-  const g = Math.max(0, Math.round(parseInt(clean.slice(2, 4), 16) * factor));
-  const b = Math.max(0, Math.round(parseInt(clean.slice(4, 6), 16) * factor));
-  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+  if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 77, g: 17, b: 25 };
+  return {
+    r: parseInt(clean.slice(0, 2), 16),
+    g: parseInt(clean.slice(2, 4), 16),
+    b: parseInt(clean.slice(4, 6), 16)
+  };
+}
+
+function rgbaOf(hex, alpha) {
+  const { r, g, b } = hexToRgb(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function isLightHex(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.55;
+}
+
+function darkenHex(hex, factor = 0.72) {
+  const { r, g, b } = hexToRgb(hex);
+  return `#${[r, g, b]
+    .map((c) => Math.max(0, Math.round(c * factor)).toString(16).padStart(2, '0'))
+    .join('')}`;
 }
 
 function applyThemeColors(themeOverride) {
@@ -576,13 +595,32 @@ function applyThemeColors(themeOverride) {
     ...(themeOverride || {})
   };
   const root = document.documentElement.style;
+  const accentDark = t.oxbloodDeep || darkenHex(t.oxblood, 0.72);
+  const onAccent = isLightHex(t.oxblood) ? '#1C1917' : '#F7F3EE';
+
   root.setProperty('--oxblood', t.oxblood);
-  root.setProperty('--oxblood-deep', t.oxbloodDeep || darkenHex(t.oxblood));
+  root.setProperty('--oxblood-deep', accentDark);
+  root.setProperty('--oxblood-soft', darkenHex(t.oxblood, 1.15));
   root.setProperty('--alabaster', t.alabaster);
   root.setProperty('--stone', t.stone);
   root.setProperty('--stone-card', t.stone);
+  root.setProperty('--sand', darkenHex(t.stone, 0.93));
   root.setProperty('--espresso', t.espresso);
   root.setProperty('--muted-ink', t.mutedInk);
+
+  root.setProperty('--on-accent', onAccent);
+  root.setProperty('--on-accent-muted', rgbaOf(onAccent, 0.78));
+  root.setProperty('--on-accent-rule', rgbaOf(onAccent, 0.28));
+  root.setProperty('--accent-soft', rgbaOf(t.oxblood, 0.06));
+  root.setProperty('--accent-border', rgbaOf(t.oxblood, 0.35));
+  root.setProperty('--header-bg', rgbaOf(t.alabaster, 0.94));
+  root.setProperty('--alabaster-glass', rgbaOf(t.alabaster, 0.94));
+  root.setProperty('--stone-96', rgbaOf(t.stone, 0.96));
+  root.setProperty('--stone-86', rgbaOf(t.stone, 0.86));
+  root.setProperty('--stone-20', rgbaOf(t.stone, 0.2));
+  root.setProperty('--stone-0', rgbaOf(t.stone, 0));
+  root.setProperty('--ink-border', rgbaOf(t.espresso, 0.14));
+  root.setProperty('--ink-border-soft', rgbaOf(t.espresso, 0.07));
 }
 
 function renderSiteCopy() {

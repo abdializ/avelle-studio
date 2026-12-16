@@ -16,6 +16,20 @@
   --muted-ink: #6a5d58;
   --white: #ffffff;
 
+  --on-accent: #f7f3ee;
+  --on-accent-muted: rgba(247, 243, 238, 0.78);
+  --on-accent-rule: rgba(247, 243, 238, 0.28);
+  --accent-soft: rgba(77, 17, 25, 0.06);
+  --accent-border: rgba(77, 17, 25, 0.35);
+  --header-bg: rgba(247, 243, 238, 0.94);
+  --alabaster-glass: rgba(247, 243, 238, 0.94);
+  --stone-96: rgba(239, 234, 227, 0.96);
+  --stone-86: rgba(239, 234, 227, 0.86);
+  --stone-20: rgba(239, 234, 227, 0.2);
+  --stone-0: rgba(239, 234, 227, 0);
+  --ink-border: rgba(35, 26, 23, 0.14);
+  --ink-border-soft: rgba(35, 26, 23, 0.07);
+
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -141,7 +155,7 @@ button {
 
 .btn-primary {
   background-color: var(--oxblood);
-  color: var(--white);
+  color: var(--on-accent);
   border-color: var(--oxblood);
 }
 
@@ -154,11 +168,11 @@ button {
 .btn-ghost {
   background-color: transparent;
   color: var(--oxblood);
-  border-color: rgba(77, 17, 25, 0.35);
+  border-color: var(--accent-border);
 }
 
 .btn-ghost:hover {
-  background-color: rgba(77, 17, 25, 0.06);
+  background-color: var(--accent-soft);
   border-color: var(--oxblood);
 }
 
@@ -177,7 +191,7 @@ button {
 .btn-text {
   padding: 0.5rem 0;
   color: var(--oxblood);
-  border-bottom: 1px solid rgba(77, 17, 25, 0.3);
+  border-bottom: 1px solid var(--accent-border);
 }
 
 .btn-text:hover {
@@ -196,7 +210,7 @@ button {
 /* Top Oxblood Ribbon */
 .studio-ribbon {
   background-color: var(--oxblood);
-  color: rgba(247, 243, 238, 0.88);
+  color: var(--on-accent-muted);
   padding: 0.55rem 0;
 }
 
@@ -211,7 +225,7 @@ button {
   flex: 1;
   max-width: 180px;
   height: 1px;
-  background-color: rgba(247, 243, 238, 0.28);
+  background-color: var(--on-accent-rule);
 }
 
 .ribbon-text {
@@ -228,9 +242,9 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(247, 243, 238, 0.94);
+  background-color: var(--header-bg);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(35, 26, 23, 0.08);
+  border-bottom: 1px solid var(--ink-border-soft);
   transition: box-shadow 0.3s ease;
 }
 
@@ -272,7 +286,7 @@ button {
 .wordmark-rule {
   width: 54px;
   height: 1px;
-  background-color: rgba(77, 17, 25, 0.28);
+  background-color: var(--accent-border);
 }
 
 .icon-btn {
@@ -406,10 +420,10 @@ button {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(242, 236, 229, 0.96) 0%,
-    rgba(242, 236, 229, 0.88) 38%,
-    rgba(242, 236, 229, 0.2) 66%,
-    rgba(242, 236, 229, 0) 100%
+    var(--stone-96) 0%,
+    var(--stone-86) 38%,
+    var(--stone-20) 66%,
+    var(--stone-0) 100%
   );
 }
 
@@ -538,10 +552,10 @@ button {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(239, 234, 227, 0.96) 0%,
-    rgba(239, 234, 227, 0.85) 38%,
-    rgba(239, 234, 227, 0.15) 68%,
-    rgba(239, 234, 227, 0) 100%
+    var(--stone-96) 0%,
+    var(--stone-86) 38%,
+    var(--stone-20) 68%,
+    var(--stone-0) 100%
   );
 }
 
@@ -681,7 +695,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  background-color: rgba(247, 243, 238, 0.95);
+  background-color: var(--alabaster-glass);
   color: var(--espresso);
   backdrop-filter: blur(8px);
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -689,7 +703,7 @@ button {
 
 .quick-btn:hover {
   background-color: var(--oxblood);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 .product-info {
@@ -993,7 +1007,7 @@ button {
 /* FOOTER */
 .site-footer {
   background-color: var(--oxblood);
-  color: var(--alabaster);
+  color: var(--on-accent);
   padding: 4.5rem 0 2.5rem;
 }
 
@@ -1013,7 +1027,7 @@ button {
   flex: 1;
   max-width: 240px;
   height: 1px;
-  background-color: rgba(247, 243, 238, 0.26);
+  background-color: var(--on-accent-rule);
 }
 
 .footer-wordmark {
@@ -1026,7 +1040,7 @@ button {
 .footer-tagline {
   margin: 0.75rem 0 0;
   font-size: 0.86rem;
-  color: rgba(247, 243, 238, 0.76);
+  color: var(--on-accent-muted);
   letter-spacing: 0.04em;
 }
 
@@ -1035,7 +1049,7 @@ button {
   grid-template-columns: repeat(3, 1fr);
   gap: 2.5rem;
   padding-bottom: 3rem;
-  border-bottom: 1px solid rgba(247, 243, 238, 0.16);
+  border-bottom: 1px solid var(--on-accent-rule);
 }
 
 .footer-col h4 {
@@ -1044,7 +1058,7 @@ button {
   font-weight: 500;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(247, 243, 238, 0.68);
+  color: var(--on-accent-muted);
 }
 
 .footer-col ul {
@@ -1061,7 +1075,7 @@ button {
   background: none;
   border: none;
   padding: 0;
-  color: var(--alabaster);
+  color: var(--on-accent);
   font-size: 0.9rem;
   opacity: 0.9;
   transition: opacity 0.2s ease;
@@ -1078,7 +1092,7 @@ button {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.75;
-  color: rgba(247, 243, 238, 0.88);
+  color: var(--on-accent-muted);
 }
 
 .footer-bottom {
@@ -1088,7 +1102,7 @@ button {
   justify-content: space-between;
   gap: 1rem;
   font-size: 0.78rem;
-  color: rgba(247, 243, 238, 0.68);
+  color: var(--on-accent-muted);
 }
 
 .footer-bottom p {
@@ -1143,8 +1157,8 @@ button {
   z-index: 5;
   width: 36px;
   height: 36px;
-  border: 1px solid rgba(35, 26, 23, 0.14);
-  background-color: rgba(247, 243, 238, 0.92);
+  border: 1px solid var(--ink-border);
+  background-color: var(--alabaster-glass);
   color: var(--espresso);
   font-size: 1.4rem;
   line-height: 1;
@@ -1155,7 +1169,7 @@ button {
 
 .modal-close:hover {
   background-color: var(--oxblood);
-  color: var(--white);
+  color: var(--on-accent);
 }
 
 /* Search Panel */
@@ -1658,18 +1672,18 @@ button {
   .hero-edit-gradient {
     background: linear-gradient(
       0deg,
-      rgba(242, 236, 229, 0.96) 0%,
-      rgba(242, 236, 229, 0.86) 45%,
-      rgba(242, 236, 229, 0.12) 100%
+      var(--stone-96) 0%,
+      var(--stone-86) 45%,
+      var(--stone-20) 100%
     );
   }
 
   .wardrobe-banner-fade {
     background: linear-gradient(
       0deg,
-      rgba(239, 234, 227, 0.96) 0%,
-      rgba(239, 234, 227, 0.82) 50%,
-      rgba(239, 234, 227, 0.1) 100%
+      var(--stone-96) 0%,
+      var(--stone-86) 50%,
+      var(--stone-0) 100%
     );
   }
 
@@ -2269,7 +2283,7 @@ button {
   top: 0.85rem;
   left: 0.85rem;
   padding: 0.28rem 0.65rem;
-  background-color: rgba(247, 243, 238, 0.94);
+  background-color: var(--alabaster-glass);
   color: var(--oxblood);
   font-size: 0.64rem;
   font-weight: 600;
@@ -2344,12 +2358,12 @@ button {
   display: inline-block;
   margin-top: 0.65rem;
   font-size: 0.88rem;
-  color: var(--alabaster);
-  border-bottom: 1px solid rgba(247, 243, 238, 0.35);
+  color: var(--on-accent);
+  border-bottom: 1px solid var(--on-accent-rule);
 }
 
 .footer-mailto:hover {
-  border-bottom-color: var(--white);
+  border-bottom-color: var(--on-accent);
 }
 
 .admin-tabs {
@@ -2636,8 +2650,8 @@ body.is-visual-editing .journal-card-media img {
    ========================================================================== */
 
 .admin-add-card {
-  border: 1.5px dashed rgba(77, 17, 25, 0.35);
-  background-color: rgba(239, 234, 227, 0.55);
+  border: 1.5px dashed var(--accent-border);
+  background-color: var(--stone-86);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2650,7 +2664,7 @@ body.is-visual-editing .journal-card-media img {
 }
 
 .admin-add-card:hover {
-  background-color: rgba(77, 17, 25, 0.06);
+  background-color: var(--accent-soft);
   border-color: var(--oxblood);
   transform: translateY(-2px);
 }
