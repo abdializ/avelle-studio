@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
 </head>
 <body>
   <!-- Top Oxblood Studio Ribbon -->
@@ -553,19 +553,20 @@
     <div class="modal-card essay-studio-shell">
       <header class="essay-studio-header">
         <div class="essay-studio-left">
+          <button type="button" class="essay-back-btn" id="essayBackBtn" aria-label="Exit essay editor">&larr; Close</button>
           <span class="essay-studio-brand">AVELLE</span>
           <span class="essay-studio-badge" id="essayEditorTitleLabel">Atelier Essay Editor</span>
         </div>
 
         <div class="essay-view-switch" role="tablist" aria-label="Editor layout mode">
           <button type="button" class="essay-view-btn" data-essay-view="write">Write</button>
-          <button type="button" class="essay-view-btn is-active" data-essay-view="split">Split View</button>
-          <button type="button" class="essay-view-btn" data-essay-view="preview">Full Preview</button>
+          <button type="button" class="essay-view-btn is-active essay-split-only" data-essay-view="split">Split View</button>
+          <button type="button" class="essay-view-btn" data-essay-view="preview">Preview</button>
         </div>
 
         <div class="essay-studio-actions">
           <button type="button" class="btn btn-primary btn-sm" id="essaySaveBtn">Save Essay</button>
-          <button type="button" class="icon-btn" id="closeEssayEditorBtn" aria-label="Close essay editor" style="font-size: 1.5rem;">&times;</button>
+          <button type="button" class="icon-btn desktop-only" id="closeEssayEditorBtn" aria-label="Close essay editor" style="font-size: 1.5rem;">&times;</button>
         </div>
       </header>
 
@@ -1263,6 +1264,6 @@
     </div>
   </aside>
 
-  <script src="./app.js?v=3"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

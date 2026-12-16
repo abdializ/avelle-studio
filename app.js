@@ -2410,7 +2410,7 @@ function openEssayStudio(editIdx = -1) {
   essayBodyInput.value = post ? post.body || '' : '';
   essayCoverFile.value = '';
 
-  setEssayViewMode('split');
+  setEssayViewMode(window.innerWidth <= 960 ? 'write' : 'split');
   syncEssayPreview();
   openModal(essayEditorModal);
   setTimeout(() => essayTitleInput.focus(), 60);
@@ -2613,6 +2613,9 @@ essayInlineImgFile.addEventListener('change', async (e) => {
 });
 
 document.getElementById('closeEssayEditorBtn').addEventListener('click', () => {
+  closeModal(essayEditorModal);
+});
+document.getElementById('essayBackBtn').addEventListener('click', () => {
   closeModal(essayEditorModal);
 });
 
