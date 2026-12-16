@@ -529,9 +529,130 @@
         <img id="jmCover" src="" alt="" />
       </div>
       <div class="jm-body">
-        <p class="eyebrow" id="jmMeta"></p>
-        <h3 class="display-md" id="jmTitle"></h3>
-        <div class="jm-content" id="jmContent"></div>
+        <div class="jm-meta-row">
+          <p class="eyebrow" id="jmMeta" style="margin:0;"></p>
+          <span class="jm-read-time" id="jmReadTime"></span>
+        </div>
+        <h3 class="display-lg" id="jmTitle" style="font-size: clamp(2rem, 3.8vw, 3rem); margin-top: 0.65rem;"></h3>
+        <p class="jm-excerpt-lead" id="jmExcerpt"></p>
+        <div class="jm-divider" aria-hidden="true"></div>
+        <div class="jm-content markdown-body" id="jmContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL-FEATURED AVELLE EDITORIAL ESSAY STUDIO (Markdown + Live Preview) -->
+  <div class="modal-backdrop essay-backdrop" id="essayEditorModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="essayEditorTitleLabel">
+    <div class="modal-card essay-studio-shell">
+      <header class="essay-studio-header">
+        <div class="essay-studio-left">
+          <span class="essay-studio-brand">AVELLE</span>
+          <span class="essay-studio-badge" id="essayEditorTitleLabel">Atelier Essay Editor</span>
+        </div>
+
+        <div class="essay-view-switch" role="tablist" aria-label="Editor layout mode">
+          <button type="button" class="essay-view-btn" data-essay-view="write">Write</button>
+          <button type="button" class="essay-view-btn is-active" data-essay-view="split">Split View</button>
+          <button type="button" class="essay-view-btn" data-essay-view="preview">Full Preview</button>
+        </div>
+
+        <div class="essay-studio-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="essaySaveBtn">Save Essay</button>
+          <button type="button" class="icon-btn" id="closeEssayEditorBtn" aria-label="Close essay editor" style="font-size: 1.5rem;">&times;</button>
+        </div>
+      </header>
+
+      <!-- Markdown Formatting Toolbar -->
+      <div class="md-toolbar" role="toolbar" aria-label="Markdown formatting tools">
+        <button type="button" class="md-tool-btn" data-md="h1" title="Large Heading (#)">H1</button>
+        <button type="button" class="md-tool-btn" data-md="h2" title="Section Heading (##)">H2</button>
+        <button type="button" class="md-tool-btn" data-md="h3" title="Subheading (###)">H3</button>
+        <span class="md-sep" aria-hidden="true"></span>
+        <button type="button" class="md-tool-btn" data-md="bold" title="Bold (Cmd/Ctrl+B)"><strong>B</strong></button>
+        <button type="button" class="md-tool-btn" data-md="italic" title="Italic (Cmd/Ctrl+I)"><em>I</em></button>
+        <button type="button" class="md-tool-btn" data-md="strike" title="Strikethrough (~~text~~)"><s>S</s></button>
+        <span class="md-sep" aria-hidden="true"></span>
+        <button type="button" class="md-tool-btn" data-md="quote" title="Editorial Pull Quote (&gt;)">&ldquo;Quote&rdquo;</button>
+        <button type="button" class="md-tool-btn" data-md="ul" title="Bullet List (-)">&bull; List</button>
+        <button type="button" class="md-tool-btn" data-md="ol" title="Numbered List (1.)">1. List</button>
+        <span class="md-sep" aria-hidden="true"></span>
+        <button type="button" class="md-tool-btn" data-md="link" title="Insert Link (Cmd/Ctrl+K)">Link</button>
+        <label class="md-tool-btn" title="Upload &amp; Insert Photo into Essay" style="cursor:pointer;">
+          <input type="file" id="essayInlineImgFile" accept="image/*" class="sr-only" />
+          + Photo
+        </label>
+        <button type="button" class="md-tool-btn" data-md="hr" title="Section Divider (---)">&mdash;</button>
+        <button type="button" class="md-tool-btn" data-md="code" title="Inline Highlight (`text`)">&lt;/&gt;</button>
+        <span class="md-toolbar-hint">Supports full Markdown</span>
+      </div>
+
+      <div class="essay-studio-workspace is-split" id="essayWorkspace">
+        <!-- Left Pane: Editorial Metadata + Markdown Writing Canvas -->
+        <div class="essay-write-pane">
+          <input type="hidden" id="essayEditIndex" value="-1" />
+
+          <div class="essay-cover-bar">
+            <label class="essay-cover-drop" id="essayCoverDrop">
+              <input type="file" id="essayCoverFile" accept="image/*" class="sr-only" />
+              <img id="essayCoverThumb" src="./assets/images/atelier-studio.jpg" alt="Essay cover" />
+              <div class="essay-cover-overlay">
+                <span>Change Cover Photo</span>
+                <small>Click or drag an image here</small>
+              </div>
+            </label>
+            <div class="essay-meta-inputs">
+              <div class="form-row">
+                <label class="essay-meta-label">Section Tag
+                  <input type="text" id="essayCategoryInput" value="Atelier Notes" placeholder="Atelier Notes" />
+                </label>
+                <label class="essay-meta-label">Date
+                  <input type="text" id="essayDateInput" value="December 2026" placeholder="December 2026" />
+                </label>
+              </div>
+              <label class="essay-meta-label" style="margin-top: 0.65rem;">Or Cover Photo Link
+                <input type="text" id="essayCoverUrlInput" placeholder="./assets/images/atelier-studio.jpg or https://..." />
+              </label>
+            </div>
+          </div>
+
+          <input type="text" id="essayTitleInput" class="essay-title-input" placeholder="Essay Headline..." />
+          <textarea id="essayExcerptInput" class="essay-excerpt-input" rows="2" placeholder="Write a poetic 1–2 sentence summary for the Journal grid..."></textarea>
+
+          <textarea id="essayBodyInput" class="essay-body-textarea" placeholder="Write your full story using Markdown...
+
+## Begin with a section heading
+
+Write rich paragraphs, *italics*, **bold emphasis**, or a pull quote:
+
+> True elegance lies in proportion, never excess.
+
+- List atelier materials or styling notes
+- Insert photos anywhere with + Photo above"></textarea>
+
+          <div class="essay-status-foot">
+            <span id="essayWordStats">0 words &bull; 1 min read</span>
+            <span>Markdown syntax: # Heading, **bold**, *italic*, &gt; quote, - list, [link](url)</span>
+          </div>
+        </div>
+
+        <!-- Right Pane: Live Luxury Magazine Preview -->
+        <div class="essay-preview-pane">
+          <article class="essay-preview-article">
+            <div class="essay-preview-cover" id="essayPreviewCoverWrap">
+              <img id="essayPreviewCover" src="./assets/images/atelier-studio.jpg" alt="" />
+            </div>
+            <div class="essay-preview-inner">
+              <div class="jm-meta-row">
+                <p class="eyebrow" id="essayPreviewMeta" style="margin:0;">ATELIER NOTES &bull; DECEMBER 2026</p>
+                <span class="jm-read-time" id="essayPreviewReadTime">1 min read</span>
+              </div>
+              <h2 class="display-lg" id="essayPreviewTitle" style="font-size: clamp(2rem, 3.2vw, 2.75rem); margin-top: 0.6rem;">Untitled Essay</h2>
+              <p class="jm-excerpt-lead" id="essayPreviewExcerpt"></p>
+              <div class="jm-divider" aria-hidden="true"></div>
+              <div class="jm-content markdown-body" id="essayPreviewBody"></div>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </div>

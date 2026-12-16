@@ -144,7 +144,8 @@ const DEFAULT_STUDIO_CONTENT = {
       coverImage: './assets/images/atelier-studio.jpg',
       excerpt:
         'Shortening a sleeve never fixes proportion. Inside how our studio recalibrates lapel break, armhole height, and waist stance from the first paper pattern.',
-      body: 'True petite tailoring is an architectural exercise rather than an alteration afterthought. When a standard-sized blazer is simply hemmed at the cuff and bottom edge, the pocket placement drops below the hip bone and the button stance pulls low against the torso.\n\nIn the AVELLE studio, every block begins with a higher armhole pitch, narrower shoulder extension, and a lifted waist apex. This allows double-faced ivory wool and fluid Italian crepe to skim naturally, lengthening the vertical line without stiffness.'
+      body:
+        '## Beyond Hemming\n\nTrue petite tailoring is an architectural exercise rather than an alteration afterthought. When a standard-sized blazer is simply hemmed at the cuff and bottom edge, the pocket placement drops below the hip bone and the button stance pulls low against the torso.\n\n> True elegance lies in proportion\u2014when a garment honours the natural shoulder and waist line, nothing requires compromise.\n\n## Three Rules of the AVELLE Block\n\nIn the AVELLE studio, every pattern begins from scratch:\n\n- **Elevated armhole pitch** so double-faced wool skims cleanly without excess underarm fabric.\n- **Balanced lapel break** calibrated to frame petite collarbones and elongate the neckline.\n- **10.5-inch high-rise trouser geometry** designed to lengthen the leg line naturally.'
     },
     {
       id: 'autumn-palette-oxblood',
@@ -154,7 +155,8 @@ const DEFAULT_STUDIO_CONTENT = {
       coverImage: './assets/images/hero-lookbook.jpg',
       excerpt:
         'Exploring tonal restraint across satin bias-cut evening dresses, ribbed Mongolian cashmere, and daylight gabardine.',
-      body: 'Rather than stark optical white against flat black, our Autumn / Winter studio palette pairs mineral alabaster and oatmeal stone with deep wine-toned oxblood.\n\nUnder natural afternoon light, matte ribbed cashmere softens structured tailoring; by evening, mulberry silk satin catches warm candlelight with quiet depth. Every piece in the collection is dyed to sit effortlessly beside the others.'
+      body:
+        '## Tonal Restraint\n\nRather than stark optical white against flat black, our Autumn / Winter studio palette pairs *mineral alabaster* and *oatmeal stone* with deep wine-toned **oxblood**.\n\n---\n\nUnder natural afternoon light, matte ribbed Mongolian cashmere softens structured tailoring; by evening, mulberry silk satin catches warm candlelight with quiet depth. Every piece in the collection is dyed to sit effortlessly beside the others.'
     }
   ],
   videos: [],
@@ -273,6 +275,170 @@ function slugify(text) {
       .replace(/^-+|-+$/g, '')
       .slice(0, 48) || `item-${Date.now()}`
   );
+}
+
+function sanitizeUrl(url, allowDataImage = false) {
+  const trimmed = String(url || '').trim();
+  if (!trimmed) return '#';
+  if (/^(https?:|mailto:|\/|\.\/|\.\.\/)/i.test(trimmed)) return trimmed;
+  if (allowDataImage && /^(data:image\/|blob:)/i.test(trimmed)) return trimmed;
+  return '#';
+}
+
+function formatInlineMarkdown(raw) {
+  let text = escapeHtml(raw);
+  const codeTokens = [];
+
+  // Preserve inline code spans first
+  text = text.replace(/`([^`]+)`/g, (_, code) => {
+    const idx = codeTokens.push(`<code>${code}</code>`) - 1;
+    return `@@CODE_${idx}@@`;
+  });
+
+  // Inline images ![alt](url)
+  text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+    const safeSrc = escapeHtml(sanitizeUrl(url, true));
+    return `<img src="${safeSrc}" alt="${alt}" style="max-width:100%;" />`;
+  });
+
+  // Links [label](url)
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+    const safeHref = escapeHtml(sanitizeUrl(url, false));
+    const isExternal = /^https?:/i.test(safeHref);
+    const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${safeHref}"${attrs}>${label}</a>`;
+  });
+
+  // Bold + Italic, Bold, Italic, Strikethrough
+  text = text.replace(/\*\*\*([^*]+)\*\*\*/g, '<strong><em>$1</em></strong>');
+  text = text.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  text = text.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+  text = text.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  text = text.replace(/\b_([^_]+)_\b/g, '<em>$1</em>');
+  text = text.replace(/~~([^~]+)~~/g, '<del>$1</del>');
+
+  // Restore inline code
+  text = text.replace(/@@CODE_(\d+)@@/g, (_, i) => codeTokens[Number(i)] || '');
+  return text;
+}
+
+function renderMarkdown(markdown) {
+  const lines = String(markdown || '').replace(/\r/g, '').split('\n');
+  const html = [];
+  let i = 0;
+
+  while (i < lines.length) {
+    const line = lines[i];
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    // Fenced code block
+    if (/^```/.test(trimmed)) {
+      const codeLines = [];
+      i += 1;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) {
+        codeLines.push(escapeHtml(lines[i]));
+        i += 1;
+      }
+      i += 1;
+      html.push(`<pre><code>${codeLines.join('\n')}</code></pre>`);
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^(?:---|\*\*\*|___)\s*$/.test(trimmed)) {
+      html.push('<hr />');
+      i += 1;
+      continue;
+    }
+
+    // Headings # .. ####
+    const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      html.push(`<h${level}>${formatInlineMarkdown(headingMatch[2])}</h${level}>`);
+      i += 1;
+      continue;
+    }
+
+    // Standalone image block ![caption](url)
+    const imgMatch = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (imgMatch) {
+      const safeSrc = escapeHtml(sanitizeUrl(imgMatch[2], true));
+      const alt = escapeHtml(imgMatch[1]);
+      html.push(
+        `<figure><img src="${safeSrc}" alt="${alt}" />${
+          alt ? `<figcaption>${alt}</figcaption>` : ''
+        }</figure>`
+      );
+      i += 1;
+      continue;
+    }
+
+    // Blockquote (> ...)
+    if (/^>\s?/.test(trimmed)) {
+      const quoteLines = [];
+      while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
+        quoteLines.push(formatInlineMarkdown(lines[i].trim().replace(/^>\s?/, '')));
+        i += 1;
+      }
+      html.push(`<blockquote><p>${quoteLines.join('<br />')}</p></blockquote>`);
+      continue;
+    }
+
+    // Unordered list (- or *)
+    if (/^[-*+]\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) {
+        items.push(`<li>${formatInlineMarkdown(lines[i].trim().replace(/^[-*+]\s+/, ''))}</li>`);
+        i += 1;
+      }
+      html.push(`<ul>${items.join('')}</ul>`);
+      continue;
+    }
+
+    // Ordered list (1. 2. ...)
+    if (/^\d+\.\s+/.test(trimmed)) {
+      const items = [];
+      while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+        items.push(`<li>${formatInlineMarkdown(lines[i].trim().replace(/^\d+\.\s+/, ''))}</li>`);
+        i += 1;
+      }
+      html.push(`<ol>${items.join('')}</ol>`);
+      continue;
+    }
+
+    // Paragraph (collect consecutive text lines until blank or block token)
+    const paraLines = [];
+    while (
+      i < lines.length &&
+      lines[i].trim() &&
+      !/^(#{1,4}\s|>\s?|[-*+]\s|\d+\.\s|```|---$|\*\*\*$)/.test(lines[i].trim()) &&
+      !/^!\[[^\]]*\]\([^)]+\)$/.test(lines[i].trim())
+    ) {
+      paraLines.push(formatInlineMarkdown(lines[i].trim()));
+      i += 1;
+    }
+    if (paraLines.length) {
+      html.push(`<p>${paraLines.join('<br />')}</p>`);
+    }
+  }
+
+  return html.join('');
+}
+
+function estimateWordStats(text) {
+  const words = String(text || '')
+    .replace(/[#>*_`~[\]()!-]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const mins = Math.max(1, Math.ceil(words / 200));
+  return { words, mins, label: `${mins} min read` };
 }
 
 function loadBag() {
@@ -839,11 +1005,14 @@ function openJournalModal(postId) {
   document.getElementById('jmMeta').textContent = `${post.category || 'Atelier Notes'} \u2022 ${
     post.date || ''
   }`;
+  document.getElementById('jmReadTime').textContent = estimateWordStats(
+    post.body || post.excerpt || ''
+  ).label;
   document.getElementById('jmTitle').textContent = post.title;
-  document.getElementById('jmContent').innerHTML = String(post.body || post.excerpt || '')
-    .split(/\n{2,}/)
-    .map((para) => `<p>${escapeHtml(para).replace(/\n/g, '<br />')}</p>`)
-    .join('');
+  const excerptEl = document.getElementById('jmExcerpt');
+  excerptEl.textContent = post.excerpt || '';
+  excerptEl.hidden = !post.excerpt;
+  document.getElementById('jmContent').innerHTML = renderMarkdown(post.body || post.excerpt || '');
 
   openModal(journalModal);
 }
@@ -1276,6 +1445,9 @@ async function publishToGitHub() {
       });
       studioContent.posts.forEach((post) => {
         if (post.coverImage === upload.previewUrl) post.coverImage = upload.publicPath;
+        if (post.body && post.body.includes(upload.previewUrl)) {
+          post.body = post.body.split(upload.previewUrl).join(upload.publicPath);
+        }
       });
       studioContent.videos.forEach((vid) => {
         if (vid.videoUrl === upload.previewUrl) vid.videoUrl = upload.publicPath;
@@ -1364,10 +1536,15 @@ document.addEventListener('click', (e) => {
     return;
   }
 
-  // Open Split-Preview Visual Composer from in-place "+ Add" cards or Edit pills
+  // Open Split-Preview Visual Composer or Full-Screen Essay Studio
   const openCompBtn = target.closest('[data-open-composer]');
   if (openCompBtn && adminSession.verified) {
-    openVisualComposer(openCompBtn.dataset.openComposer, -1);
+    const kind = openCompBtn.dataset.openComposer;
+    if (kind === 'post') {
+      openEssayStudio(-1);
+    } else {
+      openVisualComposer(kind, -1);
+    }
     return;
   }
 
@@ -1375,7 +1552,7 @@ document.addEventListener('click', (e) => {
   if (inlineEditPost && adminSession.verified) {
     e.preventDefault();
     e.stopPropagation();
-    openVisualComposer('post', Number(inlineEditPost.dataset.inlineEditPost));
+    openEssayStudio(Number(inlineEditPost.dataset.inlineEditPost));
     return;
   }
 
@@ -1927,10 +2104,294 @@ document.getElementById('quickAddEndorsedBtn').addEventListener('click', () => {
   openVisualComposer('endorsed', -1);
 });
 document.getElementById('quickAddPostBtn').addEventListener('click', () => {
-  openVisualComposer('post', -1);
+  openEssayStudio(-1);
 });
 document.getElementById('quickAddVideoBtn').addEventListener('click', () => {
   openVisualComposer('video', -1);
+});
+
+// ==========================================================================
+// FULL-SCREEN AVELLE ESSAY STUDIO (MARKDOWN + LIVE MAGAZINE PREVIEW)
+// ==========================================================================
+
+const essayEditorModal = document.getElementById('essayEditorModal');
+const essayWorkspace = document.getElementById('essayWorkspace');
+const essayCoverFile = document.getElementById('essayCoverFile');
+const essayCoverDrop = document.getElementById('essayCoverDrop');
+const essayCoverThumb = document.getElementById('essayCoverThumb');
+const essayCoverUrlInput = document.getElementById('essayCoverUrlInput');
+const essayTitleInput = document.getElementById('essayTitleInput');
+const essayCategoryInput = document.getElementById('essayCategoryInput');
+const essayDateInput = document.getElementById('essayDateInput');
+const essayExcerptInput = document.getElementById('essayExcerptInput');
+const essayBodyInput = document.getElementById('essayBodyInput');
+const essayInlineImgFile = document.getElementById('essayInlineImgFile');
+
+let essayStagedCoverFile = null;
+let essayCurrentCoverUrl = './assets/images/atelier-studio.jpg';
+
+function openEssayStudio(editIdx = -1) {
+  if (!adminSession.verified) return;
+  essayStagedCoverFile = null;
+  document.getElementById('essayEditIndex').value = String(editIdx);
+  document.getElementById('essayEditorTitleLabel').textContent =
+    editIdx >= 0 ? 'Editing Journal Essay' : 'New Atelier Essay';
+
+  const post = editIdx >= 0 ? studioContent.posts[editIdx] : null;
+  essayCurrentCoverUrl = post ? post.coverImage || '' : './assets/images/atelier-studio.jpg';
+  essayCoverThumb.src = essayCurrentCoverUrl || './assets/images/atelier-studio.jpg';
+  essayCoverUrlInput.value = essayCurrentCoverUrl;
+  essayTitleInput.value = post ? post.title : '';
+  essayCategoryInput.value = post ? post.category || 'Atelier Notes' : 'Atelier Notes';
+  essayDateInput.value = post ? post.date || 'December 2026' : 'December 2026';
+  essayExcerptInput.value = post ? post.excerpt || '' : '';
+  essayBodyInput.value = post ? post.body || '' : '';
+  essayCoverFile.value = '';
+
+  setEssayViewMode('split');
+  syncEssayPreview();
+  openModal(essayEditorModal);
+  setTimeout(() => essayTitleInput.focus(), 60);
+}
+
+function setEssayViewMode(mode) {
+  essayWorkspace.classList.remove('is-write', 'is-split', 'is-preview');
+  essayWorkspace.classList.add(`is-${mode}`);
+  document.querySelectorAll('.essay-view-btn').forEach((btn) => {
+    btn.classList.toggle('is-active', btn.dataset.essayView === mode);
+  });
+}
+
+function syncEssayPreview() {
+  const title = essayTitleInput.value.trim() || 'Untitled Essay';
+  const cat = essayCategoryInput.value.trim() || 'Atelier Notes';
+  const date = essayDateInput.value.trim() || 'December 2026';
+  const excerpt = essayExcerptInput.value.trim();
+  const body = essayBodyInput.value;
+
+  const stats = estimateWordStats(body);
+  document.getElementById('essayWordStats').textContent = `${stats.words} words \u2022 ${stats.label}`;
+  document.getElementById('essayPreviewReadTime').textContent = stats.label;
+  document.getElementById('essayPreviewMeta').textContent = `${cat.toUpperCase()} \u2022 ${date.toUpperCase()}`;
+  document.getElementById('essayPreviewTitle').textContent = title;
+
+  const previewExcerpt = document.getElementById('essayPreviewExcerpt');
+  previewExcerpt.textContent = excerpt;
+  previewExcerpt.hidden = !excerpt;
+
+  const coverWrap = document.getElementById('essayPreviewCoverWrap');
+  const coverImg = document.getElementById('essayPreviewCover');
+  if (essayCurrentCoverUrl) {
+    coverWrap.hidden = false;
+    coverImg.src = essayCurrentCoverUrl;
+  } else {
+    coverWrap.hidden = true;
+  }
+
+  document.getElementById('essayPreviewBody').innerHTML = renderMarkdown(
+    body || '*Start writing on the left to preview your formatted essay here...*'
+  );
+}
+
+function applyMarkdownAction(action) {
+  const ta = essayBodyInput;
+  const start = ta.selectionStart;
+  const end = ta.selectionEnd;
+  const value = ta.value;
+  const selected = value.slice(start, end);
+
+  const wrapInline = (prefix, suffix, placeholder) => {
+    const inner = selected || placeholder;
+    const replacement = `${prefix}${inner}${suffix}`;
+    ta.setRangeText(replacement, start, end, 'select');
+    if (!selected) {
+      ta.setSelectionRange(start + prefix.length, start + prefix.length + placeholder.length);
+    }
+  };
+
+  const prefixLines = (linePrefix, placeholder) => {
+    const lineStart = value.lastIndexOf('\n', start - 1) + 1;
+    const lineEndIdx = value.indexOf('\n', end);
+    const lineEnd = lineEndIdx === -1 ? value.length : lineEndIdx;
+    const block = value.slice(lineStart, lineEnd) || placeholder;
+    const updated = block
+      .split('\n')
+      .map((l, idx) =>
+        linePrefix === '1. ' ? `${idx + 1}. ${l.replace(/^\d+\.\s+/, '')}` : `${linePrefix}${l}`
+      )
+      .join('\n');
+    ta.setRangeText(updated, lineStart, lineEnd, 'end');
+  };
+
+  switch (action) {
+    case 'h1':
+      prefixLines('# ', 'Major Heading');
+      break;
+    case 'h2':
+      prefixLines('## ', 'Section Heading');
+      break;
+    case 'h3':
+      prefixLines('### ', 'Subheading');
+      break;
+    case 'bold':
+      wrapInline('**', '**', 'emphasized text');
+      break;
+    case 'italic':
+      wrapInline('*', '*', 'italicized text');
+      break;
+    case 'strike':
+      wrapInline('~~', '~~', 'crossed text');
+      break;
+    case 'code':
+      wrapInline('`', '`', 'atelier note');
+      break;
+    case 'quote':
+      prefixLines('> ', 'True elegance lies in proportion.');
+      break;
+    case 'ul':
+      prefixLines('- ', 'First atelier note');
+      break;
+    case 'ol':
+      prefixLines('1. ', 'First step');
+      break;
+    case 'hr': {
+      const insert = '\n\n---\n\n';
+      ta.setRangeText(insert, start, end, 'end');
+      break;
+    }
+    case 'link': {
+      const url = window.prompt('Enter the link URL (https://...):', 'https://');
+      if (url) {
+        const label = selected || 'link text';
+        ta.setRangeText(`[${label}](${url.trim()})`, start, end, 'end');
+      }
+      break;
+    }
+    default:
+      break;
+  }
+
+  ta.focus();
+  syncEssayPreview();
+}
+
+document.querySelectorAll('.essay-view-btn').forEach((btn) => {
+  btn.addEventListener('click', () => setEssayViewMode(btn.dataset.essayView));
+});
+
+document.querySelectorAll('.md-tool-btn[data-md]').forEach((btn) => {
+  btn.addEventListener('click', () => applyMarkdownAction(btn.dataset.md));
+});
+
+essayBodyInput.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && !e.shiftKey) {
+    const k = e.key.toLowerCase();
+    if (k === 'b') {
+      e.preventDefault();
+      applyMarkdownAction('bold');
+    } else if (k === 'i') {
+      e.preventDefault();
+      applyMarkdownAction('italic');
+    } else if (k === 'k') {
+      e.preventDefault();
+      applyMarkdownAction('link');
+    }
+  }
+});
+
+[essayTitleInput, essayCategoryInput, essayDateInput, essayExcerptInput, essayBodyInput].forEach(
+  (el) => el.addEventListener('input', syncEssayPreview)
+);
+
+essayCoverUrlInput.addEventListener('input', (e) => {
+  const val = e.target.value.trim();
+  if (val) {
+    essayStagedCoverFile = null;
+    essayCurrentCoverUrl = val;
+    essayCoverThumb.src = val;
+    syncEssayPreview();
+  }
+});
+
+function previewEssayCoverFile(file) {
+  if (!file || !file.type.startsWith('image/')) return;
+  essayStagedCoverFile = file;
+  const reader = new FileReader();
+  reader.onload = () => {
+    essayCurrentCoverUrl = String(reader.result || '');
+    essayCoverThumb.src = essayCurrentCoverUrl;
+    syncEssayPreview();
+  };
+  reader.readAsDataURL(file);
+}
+
+essayCoverFile.addEventListener('change', (e) => {
+  if (e.target.files && e.target.files[0]) previewEssayCoverFile(e.target.files[0]);
+});
+['dragenter', 'dragover'].forEach((evt) => {
+  essayCoverDrop.addEventListener(evt, (e) => e.preventDefault());
+});
+essayCoverDrop.addEventListener('drop', (e) => {
+  e.preventDefault();
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) previewEssayCoverFile(file);
+});
+
+essayInlineImgFile.addEventListener('change', async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const staged = await stageMediaUpload(file, 'posts');
+  const caption = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+  const snippet = `\n\n![${caption}](${staged.previewUrl})\n\n`;
+  const ta = essayBodyInput;
+  ta.setRangeText(snippet, ta.selectionStart, ta.selectionEnd, 'end');
+  ta.focus();
+  essayInlineImgFile.value = '';
+  syncEssayPreview();
+});
+
+document.getElementById('closeEssayEditorBtn').addEventListener('click', () => {
+  closeModal(essayEditorModal);
+});
+
+document.getElementById('essaySaveBtn').addEventListener('click', async () => {
+  if (!adminSession.verified) return;
+  const title = essayTitleInput.value.trim();
+  if (!title) {
+    showStudioToast('Please enter an essay headline before saving.');
+    essayTitleInput.focus();
+    return;
+  }
+
+  let coverImage = essayCurrentCoverUrl || './assets/images/atelier-studio.jpg';
+  if (essayStagedCoverFile) {
+    const staged = await stageMediaUpload(essayStagedCoverFile, 'posts');
+    coverImage = staged.previewUrl;
+  }
+
+  const editIdx = Number(document.getElementById('essayEditIndex').value);
+  const postObj = {
+    id:
+      editIdx >= 0 && studioContent.posts[editIdx]
+        ? studioContent.posts[editIdx].id
+        : `${slugify(title)}-${Date.now().toString(36)}`,
+    title,
+    category: essayCategoryInput.value.trim() || 'Atelier Notes',
+    date: essayDateInput.value.trim() || 'December 2026',
+    coverImage,
+    excerpt: essayExcerptInput.value.trim(),
+    body: essayBodyInput.value.trim()
+  };
+
+  if (editIdx >= 0 && studioContent.posts[editIdx]) {
+    studioContent.posts[editIdx] = postObj;
+  } else {
+    studioContent.posts.unshift(postObj);
+  }
+
+  closeModal(essayEditorModal);
+  markDraftDirty();
+  showStudioToast('Essay saved! Click "Save & Publish Live" when ready.');
 });
 
 // ==========================================================================
@@ -2400,7 +2861,8 @@ document.getElementById('closeAtelierModal').addEventListener('click', () => clo
   atelierModal,
   adminLoginModal,
   imageSwapModal,
-  composerModal
+  composerModal,
+  essayEditorModal
 ].forEach((modal) => {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal(modal);
@@ -2422,7 +2884,8 @@ document.addEventListener('keydown', (e) => {
       atelierModal,
       adminLoginModal,
       imageSwapModal,
-      composerModal
+      composerModal,
+      essayEditorModal
     ].forEach(closeModal);
     closeBagDrawer();
     closeMobileMenu();
