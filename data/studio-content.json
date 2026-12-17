@@ -1,6 +1,5 @@
 {
   "site": {
-    "ribbonText": "AVELLE DESIGN STUDIO — All Season PETITE COLLECTION & BESPOKE ATELIER",
     "brandName": "AVELLE",
     "navAtelier": "Atelier",
     "navTopLookbook": "Lookbook",
@@ -10,6 +9,7 @@
     "navLookbook": "Lookbook",
     "navJournal": "Journal & Film",
     "navStudio": "Design Studio",
+    "ribbonText": "AVELLE DESIGN STUDIO — All Season PETITE COLLECTION & BESPOKE ATELIER",
     "editEyebrow": "THE AVELLE EDIT",
     "editHeadline": "Polished\npetite style",
     "editLead": "Architectural tailoring and tactile natural fibres, sculpted from our design studio for frames 5′4″ and under.",
@@ -29,10 +29,26 @@
     "lookbookHeadline": "Lookbook",
     "lookbookLead": "From sunlit boulevards to candlelit salons — silhouettes balanced for effortless movement and quiet presence.",
     "lookbookCta": "Inspect Editorial Notes",
+    "pillarKnitsLabel": "Refined Knits",
+    "pillarEssentialsLabel": "Modern Essentials",
+    "pillarTailoringLabel": "Petite Tailoring",
+    "endorsedEyebrow": "CURATED COMPANIONS",
+    "endorsedTitle": "Endorsed & Suggested\nby AVELLE",
+    "endorsedNote": "Watches, fine timepieces, and companion clothing from independent houses our studio recommends to pair with your wardrobe.",
+    "dayLookMeta": "CHAPTER I • 09:00 – 17:00",
+    "dayLookTitle": "Day Looks",
+    "eveningLookMeta": "CHAPTER II • 19:00 – LATE",
+    "eveningLookTitle": "Evening Looks",
+    "journalEyebrow": "ATELIER DISPATCH",
+    "journalTitle": "Journal & Studio Films",
+    "journalNote": "Essays on proportion, fabric provenance, and seasonal runway motion.",
     "videoEyebrow": "STUDIO MOTION",
     "videoTitle": "Runway & Atelier Films",
     "studioBadgeEyebrow": "ATELIER EDITION",
     "studioBadgeTitle": "5′0″ – 5′4″ CALIBRATION",
+    "studioEyebrow": "FASHION & DESIGN STUDIO",
+    "studioHeadline": "Proportion as\nan exact art.",
+    "studioProse": "At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch — honouring natural proportion so nothing requires compromise.",
     "prop1Title": "Elevated Waist & Rise Geometry",
     "prop1Body": "Tailored trousers engineered with a calibrated 10.5″ front rise and clean leg line to elongate without hemming distortion.",
     "prop2Title": "Sculpted Shoulder & Sleeve Pitch",
@@ -47,8 +63,9 @@
     "footerCol1Title": "Collections",
     "footerCol2Title": "Design Studio",
     "footerCol3Title": "Atelier Salons",
+    "footerTagline": "Fashion & Design Studio — Considered Pieces, Perfectly Proportioned.",
+    "footerAddress": "18 Rue Saint-Roch, Studio III\nParis • London • By Appointment\ninfo@avellestyle.com",
     "footerNote": "Crafted with quiet precision.",
-    "hiddenSections": [],
     "theme": {
       "oxblood": "#4D1119",
       "oxbloodDeep": "#380A10",
@@ -57,11 +74,6 @@
       "espresso": "#231A17",
       "mutedInk": "#6A5D58"
     },
-    "studioEyebrow": "FASHION & DESIGN STUDIO",
-    "studioHeadline": "Proportion as\nan exact art.",
-    "studioProse": "At AVELLE, petite design is never a shortened standard pattern. Our studio drafts every lapel break, shoulder pitch, rise, and trouser drape from scratch — honouring natural proportion so nothing requires compromise.",
-    "footerTagline": "Fashion & Design Studio — Considered Pieces, Perfectly Proportioned.",
-    "footerAddress": "18 Rue Saint-Roch, Studio III\nParis • London • By Appointment\ninfo@avellestyle.com",
     "images": {
       "heroEdit": "./assets/images/hero-edit.jpg",
       "pillarKnits": "./assets/images/cat-knits.jpg",
@@ -69,8 +81,13 @@
       "pillarTailoring": "./assets/images/cat-tailoring.jpg",
       "wardrobeBanner": "./assets/images/hero-wardrobe.jpg",
       "lookbookHero": "./assets/images/hero-lookbook.jpg",
+      "dayLook": "./assets/images/look-day.jpg",
+      "eveningLook": "./assets/images/look-evening.jpg",
       "studioAtelier": "./assets/images/atelier-studio.jpg"
-    }
+    },
+    "hiddenSections": [
+      "invitation"
+    ]
   },
   "products": [
     {
