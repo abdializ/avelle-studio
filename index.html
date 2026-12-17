@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <!-- Top Oxblood Studio Ribbon -->
@@ -51,7 +51,6 @@
       </a>
 
       <div class="header-right">
-        <a href="#lookbook" class="text-link-btn desktop-only" data-site="navTopLookbook">Lookbook</a>
         <button class="icon-btn bag-btn" id="openBagBtn" aria-label="Open shopping bag">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 8h12l1 12H5L6 8z"></path>
@@ -115,7 +114,7 @@
             Architectural tailoring and tactile natural fibres, sculpted from our design studio for frames 5&prime;4&Prime; and under.
           </p>
           <div class="hero-actions">
-            <a href="#wardrobe" class="btn btn-primary" data-site="editCtaPrimary">Explore the Edit</a>
+            <a href="#wardrobe" class="btn btn-primary" data-site="editCtaPrimary">Shop the Collection</a>
             <a href="#lookbook" class="btn btn-ghost" data-site="editCtaSecondary">View Lookbook</a>
           </div>
         </div>
@@ -396,11 +395,11 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h4 data-site="footerCol3Title">Atelier Salons</h4>
+        <h4 data-site="footerCol3Title">Atelier Studio</h4>
         <p class="footer-address" data-site-multiline="footerAddress">
-          18 Rue Saint-Roch, Studio III<br />
-          Paris &bull; London &bull; By Appointment<br />
-          info@avellestyle.com
+          AVELLE Design Studio<br />
+          Private Fittings By Appointment<br />
+          Online Worldwide
         </p>
         <a href="mailto:info@avellestyle.com" class="footer-mailto">info@avellestyle.com</a>
       </div>
@@ -497,22 +496,22 @@
       <form id="atelierForm" class="atelier-form">
         <div class="form-row">
           <label>Full Name
-            <input type="text" required placeholder="Claire Beaumont" />
+            <input type="text" id="atelierNameInput" name="name" required placeholder="Your full name" />
           </label>
           <label>Email Address
-            <input type="email" required placeholder="claire@example.com" />
+            <input type="email" id="atelierEmailInput" name="email" required placeholder="you@example.com" />
           </label>
         </div>
         <div class="form-row">
-          <label>Preferred Salon
-            <select>
-              <option>Paris &mdash; Rue Saint-Roch</option>
-              <option>London &mdash; Marylebone Studio</option>
-              <option>Private Virtual Fitting</option>
+          <label>Appointment Type
+            <select id="atelierTypeSelect" name="appointmentType">
+              <option>In-Studio Private Fitting</option>
+              <option>Virtual Video Consultation</option>
+              <option>Custom Petite Measurements</option>
             </select>
           </label>
           <label>Focus
-            <select>
+            <select id="atelierFocusSelect" name="focus">
               <option>The Petite Wardrobe Edit</option>
               <option>Bespoke Tailoring &amp; Suits</option>
               <option>Evening &amp; Silk Silhouettes</option>
@@ -520,7 +519,7 @@
           </label>
         </div>
         <label>Notes on Fit or Occasion
-          <textarea rows="3" placeholder="Share your preferred silhouette, height, or upcoming occasion..."></textarea>
+          <textarea id="atelierNotesInput" name="notes" rows="3" placeholder="Share your preferred silhouette, height, or upcoming occasion..."></textarea>
         </label>
         <button type="submit" class="btn btn-primary btn-full">Request Private Appointment</button>
         <p class="form-feedback" id="atelierFeedback" aria-live="polite"></p>
@@ -854,7 +853,7 @@
                 <label>Piece Name
                   <input type="text" id="compProdName" placeholder="e.g. Silk Bias Midi Skirt" />
                 </label>
-                <label>Price (&pound;)
+                <label>Price (<span class="currency-label">$</span>)
                   <input type="number" id="compProdPrice" min="1" placeholder="145" />
                 </label>
               </div>
@@ -903,7 +902,7 @@
                   <input type="text" id="compEndName" placeholder="e.g. Vermeil Dress Watch" />
                 </label>
                 <label>Price
-                  <input type="text" id="compEndPrice" placeholder="&pound;480" />
+                  <input type="text" id="compEndPrice" placeholder="$480" />
                 </label>
               </div>
 
@@ -1081,7 +1080,7 @@
             <label>Piece Name
               <input type="text" id="prodNameInput" required placeholder="Silk Bias Midi Skirt" />
             </label>
-            <label>Price (&pound;)
+            <label>Price (<span class="currency-label">$</span>)
               <input type="number" id="prodPriceInput" required min="1" placeholder="145" />
             </label>
           </div>
@@ -1148,7 +1147,7 @@
               <input type="text" id="endMakerInput" required placeholder="Maison Lépine" />
             </label>
             <label>Price Label
-              <input type="text" id="endPriceInput" placeholder="&pound;480" />
+              <input type="text" id="endPriceInput" placeholder="$480" />
             </label>
           </div>
           <label>AVELLE Styling Note
@@ -1271,15 +1270,20 @@
       <div class="bag-perk">
         Complimentary petite hem calibration &amp; garment bag included with every order.
       </div>
-      <div class="bag-subtotal-row">
-        <span>Subtotal</span>
-        <strong id="bagSubtotal">&pound;0</strong>
-      </div>
-      <button class="btn btn-primary btn-full" id="checkoutBtn" type="button">Proceed to Studio Checkout</button>
+      <form id="bagCheckoutForm" class="bag-checkout-form">
+        <input type="text" id="checkoutName" required placeholder="Full name for order" />
+        <input type="email" id="checkoutEmail" required placeholder="Email for invoice &amp; sizing confirmation" />
+        <input type="text" id="checkoutNote" placeholder="Shipping city or petite hem note (optional)" />
+        <div class="bag-subtotal-row">
+          <span>Subtotal</span>
+          <strong id="bagSubtotal">$0</strong>
+        </div>
+        <button class="btn btn-primary btn-full" id="checkoutBtn" type="submit">Request Studio Order</button>
+      </form>
       <p class="form-feedback" id="checkoutFeedback" aria-live="polite"></p>
     </div>
   </aside>
 
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>

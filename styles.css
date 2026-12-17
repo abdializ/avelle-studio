@@ -3999,3 +3999,29 @@ textarea,
     display: none;
   }
 }
+
+/* Bag Checkout Form */
+.bag-checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.bag-checkout-form[hidden] {
+  display: none;
+}
+
+.bag-checkout-form input {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  border: 1px solid var(--ink-border);
+  background-color: var(--white);
+  font-family: inherit;
+  font-size: 0.86rem;
+  color: var(--espresso);
+}
+
+.bag-checkout-form input:focus {
+  outline: none;
+  border-color: var(--oxblood);
+}

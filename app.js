@@ -5,8 +5,8 @@
 const DEFAULT_STUDIO_CONTENT = {
   site: {
     brandName: 'AVELLE',
+    currency: '$',
     navAtelier: 'Atelier',
-    navTopLookbook: 'Lookbook',
     navEdit: 'The Edit',
     navClothing: 'Clothing',
     navEndorsed: 'Endorsed',
@@ -18,7 +18,7 @@ const DEFAULT_STUDIO_CONTENT = {
     editHeadline: 'Polished\npetite style',
     editLead:
       'Architectural tailoring and tactile natural fibres, sculpted from our design studio for frames 5\u20324\u2033 and under.',
-    editCtaPrimary: 'Explore the Edit',
+    editCtaPrimary: 'Shop the Collection',
     editCtaSecondary: 'View Lookbook',
     wardrobeEyebrow: 'CURATED CAPSULE',
     wardrobeHeadline: 'The Petite\nWardrobe',
@@ -73,10 +73,9 @@ const DEFAULT_STUDIO_CONTENT = {
     inviteButton: 'Join the Studio',
     footerCol1Title: 'Collections',
     footerCol2Title: 'Design Studio',
-    footerCol3Title: 'Atelier Salons',
+    footerCol3Title: 'Atelier Studio',
     footerTagline: 'Fashion & Design Studio \u2014 Considered Pieces, Perfectly Proportioned.',
-    footerAddress:
-      '18 Rue Saint-Roch, Studio III\nParis \u2022 London \u2022 By Appointment\ninfo@avellestyle.com',
+    footerAddress: 'AVELLE Design Studio\nPrivate Fittings By Appointment\nOnline Worldwide',
     footerNote: 'Crafted with quiet precision.',
     hiddenSections: [],
     theme: {
@@ -217,7 +216,7 @@ const DEFAULT_STUDIO_CONTENT = {
       maker: 'Maison L\u00e9pine Horlogerie',
       type: 'watches',
       typeLabel: 'Suggested Watch',
-      price: '\u00a3480',
+      price: '$480',
       image: './assets/images/endorsed-watch-gold.svg',
       note: 'Warm 18k champagne vermeil case with an oxblood leather strap\u2014proportioned at 22mm to sit effortlessly beneath tailored blazer cuffs.',
       link: ''
@@ -228,7 +227,7 @@ const DEFAULT_STUDIO_CONTENT = {
       maker: 'Calibre Geneve',
       type: 'watches',
       typeLabel: 'Suggested Watch',
-      price: '\u00a3620',
+      price: '$620',
       image: './assets/images/endorsed-watch-steel.jpg',
       note: 'Mother-of-pearl dial in a petite 28mm case balanced for slender wrists, pairing cleanly with ivory wool and silk shirting.',
       link: ''
@@ -239,7 +238,7 @@ const DEFAULT_STUDIO_CONTENT = {
       maker: 'Hawick Knitwear Collective',
       type: 'clothing',
       typeLabel: 'Endorsed Clothing',
-      price: '\u00a3165',
+      price: '$165',
       image: './assets/images/cat-knits.jpg',
       note: 'Deep espresso extra-fine merino spun light enough to drape over our Petite Midi Dress without bulk.',
       link: ''
@@ -250,7 +249,7 @@ const DEFAULT_STUDIO_CONTENT = {
       maker: 'Atelier Nord',
       type: 'clothing',
       typeLabel: 'Endorsed Clothing',
-      price: '\u00a3290',
+      price: '$290',
       image: './assets/images/look-day.jpg',
       note: 'An unstructured daytime layer in warm stone-camel that frames petite shoulders and transitions seamlessly over wide-leg trousers.',
       link: ''
@@ -521,6 +520,14 @@ function saveBag() {
   }
 }
 
+function getCurrency() {
+  return (studioContent.site && studioContent.site.currency) || '$';
+}
+
+function formatMoney(amount) {
+  return `${getCurrency()}${Number(amount || 0).toLocaleString()}`;
+}
+
 function getProducts() {
   return studioContent.products || [];
 }
@@ -704,6 +711,10 @@ function renderSiteCopy() {
     }
   });
 
+  document.querySelectorAll('.currency-label').forEach((el) => {
+    el.textContent = getCurrency();
+  });
+
   syncVisualEditableState();
 }
 
@@ -745,7 +756,7 @@ function renderProducts(category = activeCategory) {
         </div>
         <div class="product-info">
           <h3 class="product-name" data-quick-view="${escapeHtml(item.id)}">${escapeHtml(item.name)}</h3>
-          <p class="product-price">&pound;${Number(item.price) || 0}</p>
+          <p class="product-price">${escapeHtml(formatMoney(item.price))}</p>
         </div>
         <p class="product-sub">${escapeHtml(item.subtitle)}</p>
       </article>
@@ -1005,6 +1016,7 @@ function removeBagItem(index) {
 function renderBag() {
   const totalCount = bag.reduce((sum, entry) => sum + entry.qty, 0);
   bagCountEl.textContent = String(totalCount);
+  const checkoutForm = document.getElementById('bagCheckoutForm');
 
   if (bag.length === 0) {
     bagItemsEl.innerHTML = `
@@ -1013,11 +1025,13 @@ function renderBag() {
         <p>Explore The Petite Wardrobe to add tailored pieces.</p>
       </div>
     `;
-    bagSubtotalEl.innerHTML = '&pound;0';
+    bagSubtotalEl.textContent = formatMoney(0);
+    if (checkoutForm) checkoutForm.hidden = true;
     bagFooterEl.style.opacity = '0.65';
     return;
   }
 
+  if (checkoutForm) checkoutForm.hidden = false;
   bagFooterEl.style.opacity = '1';
   let subtotal = 0;
 
@@ -1031,7 +1045,7 @@ function renderBag() {
           <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" />
           <div>
             <h4 class="bag-item-title">${escapeHtml(product.name)}</h4>
-            <p class="bag-item-meta">Size: ${escapeHtml(entry.size)} &bull; &pound;${product.price}</p>
+            <p class="bag-item-meta">Size: ${escapeHtml(entry.size)} &bull; ${escapeHtml(formatMoney(product.price))}</p>
             <div class="bag-item-controls">
               <div class="qty-box">
                 <button type="button" data-qty-minus="${idx}" aria-label="Decrease quantity">&minus;</button>
@@ -1046,7 +1060,7 @@ function renderBag() {
     })
     .join('');
 
-  bagSubtotalEl.innerHTML = `&pound;${subtotal.toLocaleString()}`;
+  bagSubtotalEl.textContent = formatMoney(subtotal);
 }
 
 function openModal(modalEl) {
@@ -1111,7 +1125,7 @@ function openProductModal(productId) {
   document.getElementById('pmCategory').textContent =
     product.categoryLabel || CATEGORY_LABELS[product.category] || 'Studio Edit';
   document.getElementById('pmTitle').textContent = product.name;
-  document.getElementById('pmPrice').innerHTML = `&pound;${product.price}`;
+  document.getElementById('pmPrice').textContent = formatMoney(product.price);
   document.getElementById('pmDesc').textContent = product.description || product.subtitle;
   document.getElementById('pmFabric').textContent = product.fabric || 'Atelier Natural Fibre';
   document.getElementById('pmFit').textContent = product.fit || 'Calibrated Petite Proportion';
@@ -1147,7 +1161,7 @@ function openLookbookModal(chapterKey = 'day') {
       <div class="lb-piece-row">
         <div>
           <span>${escapeHtml(item.name)}</span>
-          <small style="display:block; color: var(--muted-ink);">&pound;${item.price}</small>
+          <small style="display:block; color: var(--muted-ink);">${escapeHtml(formatMoney(item.price))}</small>
         </div>
         <button type="button" class="btn btn-ghost btn-sm" data-lb-add="${escapeHtml(item.id)}">Add Piece</button>
       </div>
@@ -1220,7 +1234,7 @@ function renderSearchResults(query = '') {
         <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />
         <div>
           <strong>${escapeHtml(item.name)}</strong>
-          <span>&pound;${item.price} &bull; ${escapeHtml(item.categoryLabel || '')}</span>
+          <span>${escapeHtml(formatMoney(item.price))} &bull; ${escapeHtml(item.categoryLabel || '')}</span>
         </div>
       </button>
     `
@@ -1465,7 +1479,7 @@ function populateAdminForms() {
       <div class="admin-list-row">
         <div>
           <strong>${escapeHtml(item.name)}</strong>
-          <small>&pound;${item.price} &bull; ${escapeHtml(item.categoryLabel || item.category)}</small>
+          <small>${escapeHtml(formatMoney(item.price))} &bull; ${escapeHtml(item.categoryLabel || item.category)}</small>
         </div>
         <div class="admin-row-actions">
           <button type="button" class="admin-mini-btn" data-edit-prod="${idx}">Edit</button>
@@ -2922,7 +2936,7 @@ function renderComposerLivePreview() {
       <div class="composer-live-body">
         <div class="product-info" style="padding-top:0;">
           <h3 class="product-name">${escapeHtml(name)}</h3>
-          <p class="product-price">&pound;${escapeHtml(price)}</p>
+          <p class="product-price">${escapeHtml(formatMoney(price))}</p>
         </div>
         <p class="product-sub">${escapeHtml(sub)}</p>
       </div>
@@ -3316,29 +3330,111 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+// Real Email Delivery to info@avellestyle.com via FormSubmit (with graceful mailto fallback)
+async function submitToStudioEmail(subject, fields) {
+  try {
+    const res = await fetch('https://formsubmit.co/ajax/info@avellestyle.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json'
+      },
+      body: JSON.stringify({
+        _subject: subject,
+        _template: 'table',
+        ...fields
+      })
+    });
+    if (!res.ok) throw new Error('Network error');
+    const json = await res.json();
+    return json && (json.success === 'true' || json.success === true);
+  } catch {
+    return false;
+  }
+}
+
 // Forms
-document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+document.getElementById('newsletterForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = document.getElementById('newsletterEmail').value.trim();
-  document.getElementById('newsletterFeedback').textContent =
-    `Thank you \u2014 ${email} has been added to The AVELLE Private List.`;
+  const feedback = document.getElementById('newsletterFeedback');
+  feedback.textContent = 'Adding you to The Private List...';
+
+  const sent = await submitToStudioEmail('AVELLE Private List Signup', { email });
+  feedback.textContent = sent
+    ? `Welcome \u2014 ${email} has been added to The AVELLE Private List.`
+    : `Recorded for ${email} \u2014 you can also reach us anytime at info@avellestyle.com.`;
   e.target.reset();
 });
 
-document.getElementById('atelierForm').addEventListener('submit', (e) => {
+document.getElementById('atelierForm').addEventListener('submit', async (e) => {
   e.preventDefault();
-  document.getElementById('atelierFeedback').textContent =
-    'Your private studio fitting request has been received. Our concierge will reply within 24 hours.';
-  e.target.reset();
+  const feedback = document.getElementById('atelierFeedback');
+  const payload = {
+    name: document.getElementById('atelierNameInput').value.trim(),
+    email: document.getElementById('atelierEmailInput').value.trim(),
+    appointmentType: document.getElementById('atelierTypeSelect').value,
+    focus: document.getElementById('atelierFocusSelect').value,
+    notes: document.getElementById('atelierNotesInput').value.trim()
+  };
+  feedback.textContent = 'Sending fitting request to info@avellestyle.com...';
+
+  const sent = await submitToStudioEmail(`AVELLE Fitting Request: ${payload.name}`, payload);
+  if (sent) {
+    feedback.textContent =
+      'Your private fitting request has been sent to info@avellestyle.com. We will reply within 24 hours.';
+    e.target.reset();
+  } else {
+    feedback.innerHTML =
+      'Unable to reach email relay right now. <a href="mailto:info@avellestyle.com?subject=AVELLE%20Atelier%20Fitting%20Request" style="color:var(--oxblood);text-decoration:underline;">Tap here to email info@avellestyle.com directly</a>.';
+  }
 });
 
-document.getElementById('checkoutBtn').addEventListener('click', () => {
+document.getElementById('bagCheckoutForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
   if (bag.length === 0) return;
-  checkoutFeedback.textContent =
-    'Studio reservation confirmed \u2014 bespoke garment preparation details sent to your concierge.';
-  bag = [];
-  saveBag();
-  setTimeout(renderBag, 400);
+
+  const customerName = document.getElementById('checkoutName').value.trim();
+  const customerEmail = document.getElementById('checkoutEmail').value.trim();
+  const shippingNote = document.getElementById('checkoutNote').value.trim();
+
+  let subtotal = 0;
+  const lines = bag
+    .map((entry) => {
+      const product = getProducts().find((p) => p.id === entry.id);
+      if (!product) return null;
+      subtotal += Number(product.price) * entry.qty;
+      return `${product.name} (Size ${entry.size}) x${entry.qty} — ${formatMoney(
+        Number(product.price) * entry.qty
+      )}`;
+    })
+    .filter(Boolean);
+
+  checkoutFeedback.textContent = 'Submitting studio order request to info@avellestyle.com...';
+  const sent = await submitToStudioEmail(`AVELLE Order Request: ${customerName}`, {
+    customerName,
+    customerEmail,
+    shippingNote: shippingNote || 'None',
+    items: lines.join(' | '),
+    subtotal: formatMoney(subtotal)
+  });
+
+  if (sent) {
+    checkoutFeedback.textContent = `Order request sent to info@avellestyle.com for ${customerName}. Our studio will send payment & sizing confirmation shortly.`;
+    bag = [];
+    saveBag();
+    e.target.reset();
+    setTimeout(renderBag, 500);
+  } else {
+    const mailBody = encodeURIComponent(
+      `Name: ${customerName}\nEmail: ${customerEmail}\nNote: ${shippingNote}\n\nItems:\n${lines.join(
+        '\n'
+      )}\nSubtotal: ${formatMoney(subtotal)}`
+    );
+    checkoutFeedback.innerHTML = `<a href="mailto:info@avellestyle.com?subject=AVELLE%20Studio%20Order&body=${mailBody}" style="color:var(--oxblood);text-decoration:underline;">Tap here to send your bag (${formatMoney(
+      subtotal
+    )}) to info@avellestyle.com</a>.`;
+  }
 });
 
 // Header Scroll Elevation & Reveal Observer
