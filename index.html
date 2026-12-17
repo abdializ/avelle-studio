@@ -19,11 +19,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=4" />
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <!-- Top Oxblood Studio Ribbon -->
-  <div class="studio-ribbon">
+  <div class="studio-ribbon" data-section-id="ribbon">
     <div class="container ribbon-inner">
       <span class="ribbon-line" aria-hidden="true"></span>
       <p class="ribbon-text" data-site="ribbonText">AVELLE DESIGN STUDIO &mdash; AUTUMN / WINTER PETITE COLLECTION &amp; BESPOKE ATELIER</p>
@@ -101,7 +101,7 @@
 
   <main>
     <!-- SECTION 1: THE AVELLE EDIT HERO (Panel 1 Inspiration) -->
-    <section class="hero-edit" id="the-edit">
+    <section class="hero-edit" id="the-edit" data-section-id="hero">
       <div class="hero-edit-media">
         <img src="./assets/images/hero-edit.jpg" data-site-image="heroEdit" alt="Model wearing oxblood ribbed knit turtleneck and cream pleated tailored trousers" />
         <div class="hero-edit-gradient" aria-hidden="true"></div>
@@ -123,7 +123,7 @@
     </section>
 
     <!-- SECTION 2: THREE EDITORIAL PILLARS (Panel 1 Lower Grid) -->
-    <section class="section pillars-section">
+    <section class="section pillars-section" data-section-id="pillars">
       <div class="container">
         <div class="pillars-grid">
           <article class="pillar-card reveal" data-filter="knitwear">
@@ -163,7 +163,7 @@
     </section>
 
     <!-- SECTION 3: THE PETITE WARDROBE BANNER (Panel 2 Hero) -->
-    <section class="wardrobe-banner" id="wardrobe">
+    <section class="wardrobe-banner" id="wardrobe" data-section-id="wardrobeBanner">
       <div class="wardrobe-banner-inner">
         <div class="wardrobe-banner-media">
           <img src="./assets/images/hero-wardrobe.jpg" data-site-image="wardrobeBanner" alt="Model seated in cream tailored blazer on oxblood velvet chair" loading="lazy" />
@@ -181,7 +181,7 @@
     </section>
 
     <!-- SECTION 4: SHOPPABLE STUDIO COLLECTION (Panel 2 Product Grid + Studio Depth) -->
-    <section class="section collection-section">
+    <section class="section collection-section" data-section-id="collection">
       <div class="container">
         <div class="collection-toolbar">
           <div class="filter-tabs" role="tablist" aria-label="Filter wardrobe pieces">
@@ -200,7 +200,7 @@
     </section>
 
     <!-- SECTION 4B: ENDORSED & SUGGESTED BY AVELLE -->
-    <section class="section endorsed-section" id="endorsed">
+    <section class="section endorsed-section" id="endorsed" data-section-id="endorsed">
       <div class="container">
         <div class="section-header-row">
           <div>
@@ -228,7 +228,7 @@
     </section>
 
     <!-- SECTION 5: THE SEASONAL LOOKBOOK (Panel 3 Full-Bleed Hero + Split) -->
-    <section class="lookbook-section" id="lookbook">
+    <section class="lookbook-section" id="lookbook" data-section-id="lookbook">
       <div class="lookbook-hero">
         <img src="./assets/images/hero-lookbook.jpg" data-site-image="lookbookHero" alt="Model in deep burgundy satin dress with cream wool overcoat draped over shoulders" loading="lazy" />
         <div class="lookbook-scrim" aria-hidden="true"></div>
@@ -273,7 +273,7 @@
     </section>
 
     <!-- SECTION 6: PETITE FIT ARCHITECTURE & DESIGN STUDIO -->
-    <section class="section studio-section" id="petite-fit">
+    <section class="section studio-section" id="petite-fit" data-section-id="studio">
       <div class="container">
         <div class="studio-grid" id="studio">
           <div class="studio-media reveal">
@@ -326,7 +326,7 @@
     </section>
 
     <!-- SECTION 6B: STUDIO JOURNAL & FILMS -->
-    <section class="section journal-section" id="journal">
+    <section class="section journal-section" id="journal" data-section-id="journal">
       <div class="container">
         <div class="section-header-row">
           <div>
@@ -351,7 +351,7 @@
     </section>
 
     <!-- SECTION 7: PRIVATE INVITATION / NEWSLETTER -->
-    <section class="section invitation-section">
+    <section class="section invitation-section" data-section-id="invitation">
       <div class="container invitation-box reveal">
         <p class="eyebrow" data-site="inviteEyebrow">THE PRIVATE LIST</p>
         <h2 class="display-md" data-site-multiline="inviteHeadline">Receive seasonal lookbooks<br />&amp; atelier previews.</h2>
@@ -706,9 +706,25 @@
         <button type="button" class="admin-bar-btn" id="quickAddPostBtn">+ Write Post</button>
         <button type="button" class="admin-bar-btn" id="quickAddVideoBtn">+ Post Video</button>
         <button type="button" class="admin-bar-btn" id="openThemeModalBtn">Colors</button>
+        <button type="button" class="admin-bar-btn" id="openSectionsModalBtn">Sections</button>
         <button type="button" class="admin-bar-btn" id="openAdminPanelBtn">Studio Manager</button>
         <button type="button" class="btn btn-sm btn-primary-light" id="publishLiveBtn">Save &amp; Publish Live</button>
         <button type="button" class="admin-signout-btn" id="adminSignOutBtn">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MANAGE SECTIONS MODAL (Remove or Restore any section on the site) -->
+  <div class="modal-backdrop" id="sectionsModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="sectionsModalTitle">
+    <div class="modal-card atelier-modal-card theme-modal-card">
+      <button class="modal-close" id="closeSectionsModal" aria-label="Close sections manager">&times;</button>
+      <p class="eyebrow">PAGE STRUCTURE</p>
+      <h3 class="display-md" id="sectionsModalTitle">Show or Remove Sections</h3>
+      <p class="atelier-modal-lead">Turn any section off to remove it from your website, or switch it back on anytime. Navigation links update automatically.</p>
+      <div class="sections-toggle-list" id="sectionsToggleList"></div>
+      <div class="composer-actions" style="margin-top: 1.25rem;">
+        <button type="button" class="btn btn-primary" id="sectionsDoneBtn" style="flex: 1;">Done</button>
+        <button type="button" class="btn btn-ghost" id="restoreAllSectionsBtn">Restore All</button>
       </div>
     </div>
   </div>
@@ -1264,6 +1280,6 @@
     </div>
   </aside>
 
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

@@ -78,6 +78,7 @@ const DEFAULT_STUDIO_CONTENT = {
     footerAddress:
       '18 Rue Saint-Roch, Studio III\nParis \u2022 London \u2022 By Appointment\ninfo@avellestyle.com',
     footerNote: 'Crafted with quiet precision.',
+    hiddenSections: [],
     theme: {
       oxblood: '#4D1119',
       oxbloodDeep: '#380A10',
@@ -286,6 +287,19 @@ const ENDORSED_LABELS = {
   watches: 'Suggested Watch',
   clothing: 'Endorsed Clothing'
 };
+
+const SITE_SECTIONS = [
+  { id: 'ribbon', name: 'Top Announcement Ribbon', desc: 'Narrow studio banner at the very top of the page', hrefs: [] },
+  { id: 'hero', name: 'The Avelle Edit Hero', desc: 'Main opening editorial banner & CTA buttons', hrefs: ['#the-edit'] },
+  { id: 'pillars', name: 'Three Editorial Pillars', desc: 'Refined Knits, Modern Essentials & Petite Tailoring cards', hrefs: [] },
+  { id: 'wardrobeBanner', name: 'The Petite Wardrobe Banner', desc: 'Full-width capsule showcase banner', hrefs: [] },
+  { id: 'collection', name: 'Clothing Collection Grid', desc: 'Filterable wardrobe pieces & Add to Bag cards', hrefs: ['#wardrobe'] },
+  { id: 'endorsed', name: 'Endorsed & Suggested by AVELLE', desc: 'Curated watches & companion clothing recommendations', hrefs: ['#endorsed'] },
+  { id: 'lookbook', name: 'The Seasonal Lookbook', desc: 'Architectural hero + Day & Evening Looks cards', hrefs: ['#lookbook'] },
+  { id: 'studio', name: 'Design Studio & Petite Fit', desc: 'Atelier photo, calibration badge & proportion notes', hrefs: ['#studio', '#petite-fit'] },
+  { id: 'journal', name: 'Journal & Studio Films', desc: 'Written editorial essays & runway/studio videos', hrefs: ['#journal'] },
+  { id: 'invitation', name: 'Private List Newsletter', desc: 'Email signup invitation block above the footer', hrefs: [] }
+];
 
 // Runtime State
 let studioContent = structuredClone(DEFAULT_STUDIO_CONTENT);
@@ -626,9 +640,47 @@ function applyThemeColors(themeOverride) {
   if (metaTheme) metaTheme.setAttribute('content', t.oxblood);
 }
 
+function applySectionVisibility() {
+  const hidden = Array.isArray(studioContent.site && studioContent.site.hiddenSections)
+    ? studioContent.site.hiddenSections
+    : [];
+  const hiddenSet = new Set(hidden);
+
+  document.querySelectorAll('[data-section-id]').forEach((sec) => {
+    const id = sec.dataset.sectionId;
+    sec.hidden = hiddenSet.has(id);
+  });
+
+  // Hide nav & footer links targeting removed sections
+  SITE_SECTIONS.forEach((sec) => {
+    if (!sec.hrefs.length) return;
+    const isHidden =
+      sec.id === 'collection'
+        ? hiddenSet.has('collection') && hiddenSet.has('wardrobeBanner')
+        : hiddenSet.has(sec.id);
+    sec.hrefs.forEach((href) => {
+      document.querySelectorAll(`nav a[href="${href}"], .mobile-nav-list a[href="${href}"], .footer-col a[href="${href}"]`).forEach((link) => {
+        const li = link.closest('li');
+        if (li) {
+          li.hidden = isHidden;
+        } else {
+          link.hidden = isHidden;
+        }
+      });
+    });
+  });
+
+  // Keep wardrobe link alive if collection is visible even when banner is hidden
+  if (hiddenSet.has('wardrobeBanner') && !hiddenSet.has('collection')) {
+    const colEl = document.querySelector('.collection-section');
+    if (colEl && !colEl.id) colEl.id = 'wardrobe-grid';
+  }
+}
+
 function renderSiteCopy() {
   const site = studioContent.site || DEFAULT_STUDIO_CONTENT.site;
   applyThemeColors(site.theme);
+  applySectionVisibility();
 
   document.querySelectorAll('[data-site]').forEach((el) => {
     const key = el.dataset.site;
@@ -1331,6 +1383,20 @@ function syncVisualEditableState() {
       el.removeAttribute('spellcheck');
     }
   });
+
+  // Inject or remove inline "Remove Section" buttons in Visual Edit mode
+  document.querySelectorAll('.admin-remove-section-btn').forEach((btn) => btn.remove());
+  if (active) {
+    document.querySelectorAll('[data-section-id]').forEach((sec) => {
+      if (sec.hidden) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'admin-remove-section-btn';
+      btn.dataset.removeSection = sec.dataset.sectionId;
+      btn.textContent = 'Remove Section';
+      sec.appendChild(btn);
+    });
+  }
 }
 
 function openAdminTab(tabKey) {
@@ -1626,6 +1692,23 @@ document.addEventListener('click', (e) => {
       renderProducts(filter);
       document.getElementById('wardrobe').scrollIntoView({ behavior: 'smooth' });
     }
+  }
+
+  // Remove Section directly on the page in Visual Edit mode
+  const removeSecBtn = target.closest('[data-remove-section]');
+  if (removeSecBtn && adminSession.verified && visualEditEnabled) {
+    e.preventDefault();
+    e.stopPropagation();
+    const secId = removeSecBtn.dataset.removeSection;
+    if (!Array.isArray(studioContent.site.hiddenSections)) {
+      studioContent.site.hiddenSections = [];
+    }
+    if (!studioContent.site.hiddenSections.includes(secId)) {
+      studioContent.site.hiddenSections.push(secId);
+    }
+    markDraftDirty();
+    showStudioToast('Section removed! Restore anytime from "Sections" in the Studio bar.');
+    return;
   }
 
   // Let staff edit header nav links, brand wordmark, filter tabs, and buttons directly without triggering navigation
@@ -2370,6 +2453,73 @@ document.getElementById('themeColorForm').addEventListener('submit', (e) => {
   closeModal(themeModal);
   markDraftDirty();
   showStudioToast('Website colors updated! Click "Save & Publish Live" when ready.');
+});
+
+// ==========================================================================
+// MANAGE SECTIONS (REMOVE OR RESTORE ANY SECTION)
+// ==========================================================================
+
+const sectionsModal = document.getElementById('sectionsModal');
+const sectionsToggleList = document.getElementById('sectionsToggleList');
+
+function renderSectionsModalList() {
+  const hidden = new Set(
+    Array.isArray(studioContent.site && studioContent.site.hiddenSections)
+      ? studioContent.site.hiddenSections
+      : []
+  );
+  sectionsToggleList.innerHTML = SITE_SECTIONS.map(
+    (sec) => `
+    <div class="section-toggle-row">
+      <div>
+        <strong>${escapeHtml(sec.name)}</strong>
+        <small>${escapeHtml(sec.desc)}</small>
+      </div>
+      <label class="avelle-switch" aria-label="Toggle ${escapeHtml(sec.name)}">
+        <input type="checkbox" data-toggle-section="${escapeHtml(sec.id)}" ${
+      hidden.has(sec.id) ? '' : 'checked'
+    } />
+        <span class="avelle-switch-slider"></span>
+      </label>
+    </div>
+  `
+  ).join('');
+}
+
+sectionsToggleList.addEventListener('change', (e) => {
+  if (!adminSession.verified) return;
+  const input = e.target.closest('[data-toggle-section]');
+  if (!input) return;
+  const secId = input.dataset.toggleSection;
+  if (!Array.isArray(studioContent.site.hiddenSections)) {
+    studioContent.site.hiddenSections = [];
+  }
+  if (input.checked) {
+    studioContent.site.hiddenSections = studioContent.site.hiddenSections.filter((id) => id !== secId);
+  } else if (!studioContent.site.hiddenSections.includes(secId)) {
+    studioContent.site.hiddenSections.push(secId);
+  }
+  markDraftDirty();
+  showStudioToast(
+    input.checked
+      ? 'Section restored! Click "Save & Publish Live" when ready.'
+      : 'Section hidden! Click "Save & Publish Live" when ready.'
+  );
+});
+
+document.getElementById('openSectionsModalBtn').addEventListener('click', () => {
+  if (!adminSession.verified) return;
+  renderSectionsModalList();
+  openModal(sectionsModal);
+});
+document.getElementById('closeSectionsModal').addEventListener('click', () => closeModal(sectionsModal));
+document.getElementById('sectionsDoneBtn').addEventListener('click', () => closeModal(sectionsModal));
+document.getElementById('restoreAllSectionsBtn').addEventListener('click', () => {
+  if (!adminSession.verified) return;
+  studioContent.site.hiddenSections = [];
+  renderSectionsModalList();
+  markDraftDirty();
+  showStudioToast('All sections restored! Click "Save & Publish Live" when ready.');
 });
 
 // ==========================================================================
@@ -3128,7 +3278,8 @@ document.getElementById('closeAtelierModal').addEventListener('click', () => clo
   imageSwapModal,
   composerModal,
   essayEditorModal,
-  themeModal
+  themeModal,
+  sectionsModal
 ].forEach((modal) => {
   modal.addEventListener('click', (e) => {
     if (e.target === modal) {
@@ -3156,7 +3307,8 @@ document.addEventListener('keydown', (e) => {
       imageSwapModal,
       composerModal,
       essayEditorModal,
-      themeModal
+      themeModal,
+      sectionsModal
     ].forEach(closeModal);
     closeBagDrawer();
     closeMobileMenu();

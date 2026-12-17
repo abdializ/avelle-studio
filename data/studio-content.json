@@ -48,6 +48,7 @@
     "footerCol2Title": "Design Studio",
     "footerCol3Title": "Atelier Salons",
     "footerNote": "Crafted with quiet precision.",
+    "hiddenSections": [],
     "theme": {
       "oxblood": "#4D1119",
       "oxbloodDeep": "#380A10",
